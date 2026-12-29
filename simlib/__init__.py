@@ -97,6 +97,9 @@ def quote_re(text):
     return re.sub(r"([.^$*+?{}\[\]\\|()])", r"\\\1", text)
 
 
+CALLS = threading.local()        # what the check that runs in this thread has called
+
+
 class ClientType:
     def __init__(self, d):
         self.name, self.version, meta = d["name"], d.get("version", ""), d.get("meta") or {}
@@ -113,14 +116,22 @@ class Node:
 
     def __init__(self, suite, test, ctype, d):
         self.suite, self.test, self.type, self.name = suite, test, ctype, ctype.name
+        self.path = f"{test}/node/{d['id']}"
+        self.found(d)
+
+    def found(self, d):
         self.id, self.ip = d["id"], d.get("ip", "")
         in_container = os.path.exists("/.dockerenv") and self.ip
         self.url = f"http://{self.ip}:8545" if in_container or not d.get("rpc") else d["rpc"]
         self.engine_url = f"http://{self.ip}:8551" if in_container or not d.get("engine") else d["engine"]
-        self.path = f"{test}/node/{self.id}"
 
     def rpc(self, method, *params, **kw):
-        return rpc_call(self.url, method, list(params), **kw)
+        start = time.time()
+        try:
+            return rpc_call(self.url, method, list(params), **kw)
+        finally:
+            if hasattr(CALLS, "slow"):
+                CALLS.slow.append((time.time() - start, f"{self.name} {method}"))
 
     def head(self):
         return num(self.rpc("eth_blockNumber"))
@@ -151,6 +162,11 @@ class Node:
         self._api("DELETE", "/pause")
         self.paused = False
 
+    def crash(self):
+        """SIGKILL. The data directory stays for start_again()."""
+        self._api("POST", "/kill")
+
+    def start_again(self): self.found(self._api("POST", "/start"))
     def stop(self): self._api("DELETE")
 
     def enode(self):
@@ -207,6 +223,7 @@ class Suite:
         test = self.start_test(f"{name} ({who})", description, name, category)
         for n in nodes:
             self.sim.api("POST", f"{n.path}/register/{test.rsplit('/', 1)[1]}")
+        outer, CALLS.slow = getattr(CALLS, "slow", None), []          # a check may run others
         try:
             out = fn()
             status, details = "PASS", "" if out is None else out if isinstance(out, str) else json.dumps(out)
@@ -218,6 +235,11 @@ class Suite:
         details += f"\n\nrepeat: python3 neo.py --sim {os.environ.get('NEO_SIM_NAME', '')} " \
                    f"--client {shlex.quote(args)} --sim.limit {shlex.quote(limit)}"
         details += f"\n{repro}" if repro else ""
+        slow = [x for x in sorted(CALLS.slow, reverse=True)[:5] if x[0] > 0.5]
+        del CALLS.slow
+        if outer is not None:
+            CALLS.slow = outer
+        details += "\nslow calls: " + ", ".join(f"{name} {t:.1f}s" for t, name in slow) if slow else ""
         self.end_test(test, status, details)
         return status
 
@@ -230,6 +252,11 @@ class Group:
         config = {"client": ctype.name, "environment": env or {}, "networks": list(networks)}
         d = self.suite.sim.upload(self.test + "/node", config, files or {})
         return Node(self.suite, self.test, ctype, d)
+
+    def start_all(self, calls):
+        """Several clients at the same time. `calls`: the arguments of start(), for each one."""
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            return list(pool.map(lambda a: self.start(*a), calls))
 
 
 def grade(e):
@@ -256,6 +283,8 @@ class Simulation:
         self.suite_re, self.test_re = re.compile(suite), re.compile(test)
         self.parallelism = int(os.environ.get("HIVE_PARALLELISM") or 1)
         self.reference = os.environ.get("NEO_REFERENCE", "")
+        self.settings = json.loads(os.environ.get("NEO_SETTINGS") or "{}")
+        self.seed = int(os.environ.get("HIVE_RANDOM_SEED") or 1)
 
     def api(self, method, path, body=None, headers=None, raw=None):
         data = raw if raw is not None else None if body is None else json.dumps(body).encode()
@@ -270,6 +299,20 @@ class Simulation:
             except (ValueError, KeyError):
                 msg = f"HTTP {e.code}"
             raise TransportError(msg)
+
+    def setting(self, name, default):
+        """The value of --set name=..., in the type of the default."""
+        v = self.settings.get(name)
+        return default if v is None else type(default)(v)
+
+    def save(self, name, data):
+        """Keep a finding next to the results, so that it can be run again. Returns its path."""
+        folder = os.environ.get("NEO_FINDINGS") or "findings"
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, name)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=1)
+        return path
 
     def upload(self, path, config, files):
         b = uuid.uuid4().hex

@@ -2,7 +2,7 @@
 
 Not constant-time. For test keys only.
 """
-import hashlib, hmac
+import functools, hashlib, hmac
 
 M64 = (1 << 64) - 1
 RC, _r = [], 1
@@ -16,23 +16,29 @@ for _ in range(24):
 del _r
 
 
-def _f(a):
-    rot = lambda x, n: ((x << n) | (x >> (64 - n))) & M64 if n else x
-    for rc in RC:
-        c = [a[x] ^ a[x + 5] ^ a[x + 10] ^ a[x + 15] ^ a[x + 20] for x in range(5)]
-        d = [c[(x - 1) % 5] ^ rot(c[(x + 1) % 5], 1) for x in range(5)]
-        a = [a[i] ^ d[i % 5] for i in range(25)]
-        x, y, cur = 1, 0, a[1]
-        for t in range(24):
-            x, y = y, (2 * x + 3 * y) % 5
-            i = x + 5 * y
-            cur, a[i] = a[i], rot(cur, (t + 1) * (t + 2) // 2 % 64)
-        for y in range(0, 25, 5):
-            r = a[y:y + 5]
-            for x in range(5):
-                a[y + x] = r[x] ^ (~r[(x + 1) % 5] & M64 & r[(x + 2) % 5])
-        a[0] ^= rc
-    return a
+def _unrolled():
+    """Source of the permutation with every index worked out: five times faster than loops."""
+    out = ["def _f(a):", "    " + ",".join(f"a{i}" for i in range(25)) + " = a", "    for rc in RC:"]
+    line = lambda x: out.append("        " + x)
+    rot = lambda v, n: f"(({v} << {n}) & M64 | {v} >> {64 - n})" if n else v
+    for x in range(5):
+        line(f"c{x} = " + " ^ ".join(f"a{x + 5 * y}" for y in range(5)))
+    for x in range(5):
+        line(f"d{x} = c{(x - 1) % 5} ^ " + rot(f"c{(x + 1) % 5}", 1))
+    line("; ".join(f"a{i} ^= d{i % 5}" for i in range(25)))
+    x, y, at = 1, 0, 1
+    line("b0 = a0")
+    for t in range(24):
+        x, y = y, (2 * x + 3 * y) % 5
+        line(f"b{x + 5 * y} = " + rot(f"a{at}", (t + 1) * (t + 2) // 2 % 64))
+        at = x + 5 * y
+    for i in range(25):
+        x, y = i % 5, i - i % 5
+        line(f"a{i} = b{i} ^ (~b{y + (x + 1) % 5} & b{y + (x + 2) % 5})" + (" ^ rc" if not i else ""))
+    return "\n".join(out + ["    return [" + ",".join(f"a{i}" for i in range(25)) + "]"])
+
+
+exec(_unrolled())         # defines _f
 
 
 def keccak(data):
@@ -80,13 +86,64 @@ def _add(p, q):
     return x, (m * (p[0] - x) - p[1]) % P
 
 
+def _jadd(p, q):
+    """Jacobian p plus affine q. No inversion, which is the slow part."""
+    if p is None:
+        return q[0], q[1], 1
+    x, y, z = p
+    zz = z * z % P
+    h, r = (q[0] * zz - x) % P, (q[1] * zz * z - y) % P
+    if not h:
+        return _jdouble(p) if not r else None
+    hh = h * h % P
+    hhh, v = h * hh % P, x * hh % P
+    nx = (r * r - hhh - 2 * v) % P
+    return nx, (r * (v - nx) - y * hhh) % P, z * h % P
+
+
+def _jdouble(p):
+    if p is None:
+        return None
+    x, y, z = p
+    yy = y * y % P
+    s, m = 4 * x * yy % P, 3 * x * x % P
+    nx = (m * m - 2 * s) % P
+    return nx, (m * (s - nx) - 8 * yy * yy) % P, 2 * y * z % P
+
+
+def _affine(p):
+    if p is None:
+        return None
+    i = pow(p[2], -1, P)
+    return p[0] * i * i % P, p[1] * i * i * i % P
+
+
+@functools.lru_cache(None)
+def _table():
+    """i * 16**w * G for every digit i and place w, made once: signing then needs 64 additions."""
+    out, base = [], G
+    for _ in range(64):
+        row = [None, base]
+        for _ in range(14):
+            row.append(_add(row[-1], base))
+        out.append(row)
+        base = _add(row[-1], base)
+    return out
+
+
 def _mul(k, p=G):
     out = None
-    while k:
-        if k & 1:
-            out = _add(out, p)
-        p, k = _add(p, p), k >> 1
-    return out
+    if p == G:
+        for row in _table():
+            if k & 15:
+                out = _jadd(out, row[k & 15])
+            k >>= 4
+        return _affine(out)
+    for bit in bin(k)[2:] if k else "":
+        out = _jdouble(out)
+        if bit == "1":
+            out = _jadd(out, p)
+    return _affine(out)
 
 
 def address(key):
@@ -126,6 +183,25 @@ def legacy_tx(key, chain_id, nonce, to, value=0, gas=21000, gas_price=10**10, da
     odd, r, s = sign(keccak(rlp(body + [chain_id, 0, 0])), key)
     raw = rlp(body + [chain_id * 2 + 35 + odd, r, s])
     return "0x" + raw.hex(), "0x" + keccak(raw).hex()
+
+
+def typed_tx(key, chain_id, nonce, to, value=0, gas=21000, fee_cap=10**10, tip=None, data=b"", access=(), auths=None):
+    """(raw transaction, hash). EIP-7702 if there are `auths`, EIP-1559 if there is a `tip`, else
+    EIP-2930. `access` is a list of (address, [slot, ...]); `auths` come from authorization()."""
+    kind = 4 if auths is not None else 1 if tip is None else 2
+    fees = [fee_cap] if kind == 1 else [tip or 0, fee_cap]
+    body = [chain_id, nonce, *fees, gas, bytes.fromhex(to[2:]) if to else b"", value, data,
+            [[bytes.fromhex(a[2:]), [word(s) for s in slots]] for a, slots in access]]
+    body += [auths] if kind == 4 else []
+    odd, r, s = sign(keccak(bytes([kind]) + rlp(body)), key)
+    raw = bytes([kind]) + rlp(body + [odd, r, s])
+    return "0x" + raw.hex(), "0x" + keccak(raw).hex()
+
+
+def authorization(key, chain_id, target, nonce):
+    """The key's account agrees to run the code of `target` (EIP-7702)."""
+    body = [chain_id, bytes.fromhex(target[2:]), nonce]
+    return body + list(sign(keccak(b"\5" + rlp(body)), key))
 
 
 def word(x):
