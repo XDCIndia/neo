@@ -8,6 +8,8 @@ args=(--datadir "$data" --port "${NEO_P2P_PORT:-30303}" --nodiscover --verbosity
   --http --http.addr "$ip" --http.port "${NEO_RPC_PORT:-8545}" --http.vhosts '*'
   --http.api eth,net,web3,admin,debug,txpool,XDPoS
   --authrpc.addr "$ip" --authrpc.port "${NEO_ENGINE_PORT:-8551}")
+# This fork reports every XDPoS node to a public stats server unless it gets another address.
+args+=(--ethstats "neo:none@127.0.0.1:9")
 [ -n "$NEO_IP" ] && args+=(--nat "extip:$ip" --netrestrict 127.0.0.0/8)
 [ -n "$HIVE_NETWORK_ID" ] && args+=(--networkid "$HIVE_NETWORK_ID")
 exec "$bin" "${args[@]}"

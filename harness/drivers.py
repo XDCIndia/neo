@@ -125,7 +125,7 @@ class ProcessDriver:
 
     def __init__(self, base):
         self.base = base          # must be a native disk: xOne puts a Unix socket in its data directory
-        self.lock, self.count = threading.Lock(), 0
+        self.lock, self.count, self.nodes = threading.Lock(), 0, []
         self.own_ip = platform.system() == "Linux"
 
     def prepare(self, client):
@@ -142,6 +142,10 @@ class ProcessDriver:
         client.version = (named or lines or [""])[0]
 
     def cleanup(self):
+        """Also stops clients that were still starting when the run was interrupted."""
+        for n in self.nodes:
+            if n.alive():
+                n.stop()
         shutil.rmtree(self.base, ignore_errors=True)
 
     def address(self):
@@ -181,6 +185,7 @@ class ProcessDriver:
                                 stderr=log, stdin=subprocess.DEVNULL, cwd=workdir, start_new_session=True)
         log.close()
         n = ProcessNode(client, proc, full, workdir)
+        self.nodes.append(n)
         n.ip, n.rpc, n.engine = ip, f"http://{ip}:{ports[0]}", f"http://{ip}:{ports[2]}"
         try:
             live = int(env.get("HIVE_CHECK_LIVE_PORT", "8545"))

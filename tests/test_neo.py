@@ -106,6 +106,22 @@ class Pieces(unittest.TestCase):
             self.assertTrue(c.rpc or os.path.isfile(os.path.join(c.dir, "start.sh")), n)
         self.assertTrue(all(s.description for s in inventory.simulators()))
 
+    @unittest.skipIf(os.name == "nt", "the process driver needs a Unix system")
+    def test_cleanup_stops_a_client_that_is_still_starting(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "start.sh"), "w") as f:
+                f.write("sleep 300 & sleep 300\n")
+            c = inventory.Client("slow", {"binary": "sleep"}, d)
+            c.binary = "sleep"
+            p = drivers.ProcessDriver(os.path.join(d, "nodes"))
+            t = threading.Thread(target=lambda: self.assertRaises(drivers.LaunchError, p.start, c, {}, {}, [], os.path.join(d, "log"), 60))
+            t.start()
+            while not p.nodes:
+                pass
+            p.cleanup()
+            t.join(10)
+            self.assertFalse(t.is_alive() or p.nodes[0].alive())
+
     def test_docker_commands(self):
         """The driver against a fake `docker`. This does not replace a run on a Docker host."""
         calls = []
