@@ -1,0 +1,183 @@
+"""Compares clients that are on the same chain, block by block and field by field.
+
+The reference is --reference, else the `reference` in a client.json, else the first
+client in the run that is on the same chain. No client is assumed to be right: a FAIL
+means that the two differ, and a person has to find out which one is wrong.
+"""
+import json
+
+from simlib import Fail, NotApplicable, RPCError, Simulation, Unclear, num
+
+sim = Simulation()
+HEADER = ("hash", "parentHash", "stateRoot", "transactionsRoot", "receiptsRoot", "logsBloom", "gasUsed", "gasLimit",
+          "timestamp", "extraData", "miner", "difficulty", "nonce", "mixHash", "baseFeePerGas", "size")
+RECEIPT = ("transactionHash", "status", "gasUsed", "cumulativeGasUsed", "contractAddress", "logsBloom", "effectiveGasPrice", "type")
+TX = ("hash", "nonce", "from", "to", "value", "gas", "input", "type", "v", "r", "s")
+
+
+def norm(v):
+    """XDC may write addresses with an xdc prefix. That is not a difference in data."""
+    if isinstance(v, str):
+        v = v.lower()
+        return "0x" + v[3:] if v.startswith("xdc") and len(v) == 43 else v
+    return v
+
+
+def compare(a, b, keys, where):
+    diff = {k: [a.get(k), b.get(k)] for k in keys if k in a and k in b and norm(a[k]) != norm(b[k])}
+    if diff:
+        raise Fail(f"{where}: [this client, reference] {json.dumps(diff)[:1500]}")
+
+
+def sample(node, ref):
+    """Settled blocks near the head, and a few old ones."""
+    top = max(0, min(node.head(), ref.head()) - 10)
+    return sorted({top, max(0, top - 1), max(0, top - 2), max(0, top - 900), top // 2, min(1, top), 0}, reverse=True)
+
+
+def headers(node, ref, blocks):
+    for n in blocks:
+        compare(node.block(n), ref.block(n), HEADER, f"block {n}")
+    return f"blocks {blocks}"
+
+
+def recent_with_tx(node, blocks):
+    for n in range(blocks[0], max(-1, blocks[0] - 60), -1):
+        b = node.block(n, True)
+        if b["transactions"]:
+            return n, b
+    raise Unclear("no transactions in the last 60 blocks")
+
+
+def transactions(node, ref, blocks):
+    n, b = recent_with_tx(ref, blocks)
+    mine = node.block(n, True)["transactions"]
+    if len(mine) != len(b["transactions"]):
+        raise Fail(f"block {n}: {len(mine)} transactions, reference {len(b['transactions'])}")
+    for x, y in zip(mine, b["transactions"]):
+        compare(x, y, TX, f"block {n} tx {y['hash']}")
+    return f"block {n}: {len(mine)} transactions"
+
+
+def receipts(node, ref, blocks):
+    n, b = recent_with_tx(ref, blocks)
+    for t in b["transactions"][:15]:
+        x, y = (z.rpc("eth_getTransactionReceipt", t["hash"]) for z in (node, ref))
+        if x is None or y is None:
+            raise (Fail if y else Unclear)(f"block {n}: no receipt of {t['hash']}")
+        compare(x, y, RECEIPT, f"receipt of {t['hash']}")
+        if [(norm(l["address"]), l["topics"], l["data"]) for l in x["logs"]] != [(norm(l["address"]), l["topics"], l["data"]) for l in y["logs"]]:
+            raise Fail(f"logs of {t['hash']} differ")
+    return f"block {n}: {min(15, len(b['transactions']))} receipts"
+
+
+def balances(node, ref, blocks):
+    n, b = recent_with_tx(ref, blocks)
+    who = {b["miner"], *(t["from"] for t in b["transactions"][:5]), *(t["to"] for t in b["transactions"][:5] if t["to"])}
+    for a in sorted(who):
+        x, y = (z.rpc("eth_getBalance", a, hex(n)) for z in (node, ref))
+        if num(x) != num(y):
+            raise Fail(f"balance of {a} at block {n}: {x}, reference {y}")
+    return f"{len(who)} accounts at block {n}"
+
+
+# ---- reply shapes
+
+def kind(v):
+    return ("null" if v is None else "bool" if isinstance(v, bool) else "number" if isinstance(v, (int, float)) else
+            "hex" if isinstance(v, str) and v.startswith("0x") else "string" if isinstance(v, str) else type(v).__name__)
+
+
+def shape_diff(a, b, at=""):
+    """Fields that the reference has and this client lacks, or gives in another type."""
+    if a is None or b is None:
+        return [], []
+    if kind(a) != kind(b):
+        # an empty map and an empty list both only say "nothing"
+        return ([] if a in ([], {}) and b in ([], {}) else [f"{at or 'result'} is {kind(a)}, reference {kind(b)}"]), []
+    if isinstance(b, dict):
+        if b and all(k[:1].isdigit() or k.startswith("0x") for k in b):
+            return [], []                         # keyed by data (addresses, rounds), not by name
+        bad = [f"{at}.{k} is missing".lstrip(".") for k in b if k not in a]
+        extra = [f"{at}.{k}".lstrip(".") for k in a if k not in b]
+        for k in b:
+            if k in a:
+                x, y = shape_diff(a[k], b[k], f"{at}.{k}".lstrip("."))
+                bad, extra = bad + x, extra + y
+        return bad, extra
+    if isinstance(b, list) and a and b:
+        return shape_diff(a[0], b[0], at + "[0]")
+    return [], []
+
+
+SHAPES = [("eth_getBlockByNumber", lambda n, t: [n, False]), ("eth_getTransactionByHash", lambda n, t: [t]),
+          ("eth_getTransactionReceipt", lambda n, t: [t]), ("eth_feeHistory", lambda n, t: ["0x2", n, [50]]),
+          ("eth_getProof", lambda n, t: ["0x" + "0" * 40, [], "latest"])]
+XDPOS = [("XDPoS_getMasternodesByNumber", lambda n, t: [n]), ("XDPoS_getV2BlockByNumber", lambda n, t: [n]),
+         ("XDPoS_getLatestPoolStatus", lambda n, t: []), ("XDPoS_networkInformation", lambda n, t: []),
+         ("XDPoS_getMissedRoundsInEpochByBlockNum", lambda n, t: [n]), ("XDPoS_getSigners", lambda n, t: ["latest"])]
+
+
+def shapes(node, ref, method, params):
+    try:
+        want = ref.rpc(method, *params)
+    except RPCError as e:
+        raise NotApplicable(f"the reference does not answer this call: {e}")
+    try:
+        got = node.rpc(method, *params)
+    except RPCError as e:
+        if e.no_method:
+            raise
+        raise Fail(f"{e}. The reference answers: {json.dumps(want)[:300]}")
+    bad, extra = shape_diff(got, want)
+    note = f"\nfields that only this client has: {', '.join(extra)}" if extra else ""
+    if bad:
+        raise Fail(f"{len(bad)} differences: {'; '.join(bad)}{note}\nthis client: {json.dumps(got)[:500]}\nreference:   {json.dumps(want)[:500]}")
+    return "same fields and types" + note
+
+
+def pair(suite, node, ref, xdpos):
+    blocks = sample(node, ref)
+    for name, fn in (("block headers match", headers), ("transactions match", transactions),
+                     ("receipts and logs match", receipts), ("balances match", balances)):
+        suite.check(node, name, lambda: fn(node, ref, blocks), "data", f"Compared with {ref.name}.", also=[ref.type.arg])
+    n, tx = hex(blocks[0]), None
+    try:
+        tx = recent_with_tx(ref, blocks)[1]["transactions"][0]["hash"]
+    except Unclear:
+        pass
+    for method, make in SHAPES + (XDPOS if xdpos else []):
+        params = make(n, tx)
+        if None in params:
+            continue
+        suite.check(node, f"{method} reply fields", lambda: shapes(node, ref, method, params), "shape",
+                    f"Compared with {ref.name}.", repro=node.curl(method, *params), also=[ref.type.arg])
+
+
+def main():
+    with sim.suite("differential", "Data and reply shapes, compared between clients on one chain.") as suite:
+        with suite.group("client launch") as g:
+            nodes = [g.start(c) for c in sim.clients("live")]
+            chain = {}
+            for n in nodes:
+                chain[n.name] = (num(n.rpc("eth_chainId")), n.block(0)["hash"])
+            by_name = {n.name: n for n in nodes}
+
+            def one(node):
+                want = node.type.reference or sim.reference
+                same = [n for n in nodes if chain[n.name] == chain[node.name]]
+                ref = by_name.get(want) if want in by_name and chain[want] == chain[node.name] else same[0]
+                if ref is node:
+                    if len(same) > 1:
+                        return                    # it is the reference of the others
+                    suite.check(node, "block headers match", lambda: na(node), "data")
+                    return
+                pair(suite, node, ref, node.type.has("xdpos") and ref.type.has("xdpos"))
+
+            def na(node):
+                raise NotApplicable(f"no other client in this run is on chain {chain[node.name][0]}")
+
+            sim.each(nodes, one)
+
+
+main()

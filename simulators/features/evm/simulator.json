@@ -1,0 +1,1 @@
+{"description": "Which opcodes, precompiles and system contracts are live?", "run": ["python3", "main.py"]}

@@ -1,0 +1,1 @@
+{"description": "Do clients on one chain return the same blocks, receipts and reply shapes?", "run": ["python3", "main.py"]}

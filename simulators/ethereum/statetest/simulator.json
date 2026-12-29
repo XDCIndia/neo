@@ -1,0 +1,1 @@
+{"description": "Official Ethereum state tests, run by the client's own runner", "run": ["python3", "main.py"]}

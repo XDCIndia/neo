@@ -1,0 +1,7 @@
+{
+  "description": "XDCIndia's go-ethereum fork with XDPoS",
+  "roles": ["eth1", "xdpos"],
+  "binary": "geth-xdc",
+  "binary_env": "NEO_GETH_XDC_BIN",
+  "version_args": ["version"]
+}

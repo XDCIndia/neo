@@ -1,0 +1,1 @@
+{"description": "Read-only XDPoS checks: finality, rounds, quorum certificates, committee", "run": ["python3", "main.py"]}

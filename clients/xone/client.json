@@ -1,0 +1,11 @@
+{
+  "description": "xOneRS, the Rust client for XDC and Ethereum",
+  "roles": ["eth1", "xdpos", "xdpos-validator", "statetest"],
+  "binary": "xone",
+  "binary_env": "NEO_XONE_BIN",
+  "version_args": ["--version"],
+  "genesis_defaults": {
+    "config.XDPoS.v2.config": {"limitPenaltyEpoch": 0, "masternodeReward": 0, "maxObserverNodes": 0, "maxProtectorNodes": 0, "minimumMinerBlockPerEpoch": 0, "minimumSigningTx": 0, "observerReward": 0, "protectorReward": 0},
+    "config.XDPoS.v2.allConfigs.0": {"limitPenaltyEpoch": 0, "masternodeReward": 0, "maxObserverNodes": 0, "maxProtectorNodes": 0, "minimumMinerBlockPerEpoch": 0, "minimumSigningTx": 0, "observerReward": 0, "protectorReward": 0}
+  }
+}

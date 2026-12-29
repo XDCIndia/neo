@@ -1,0 +1,1 @@
+{"description": "Does it start, answer, agree on a genesis and move?", "run": ["python3", "main.py"]}
