@@ -4,13 +4,16 @@ Validators: `xdc` runs three. The fourth is another client that can validate, if
 run has one, so its blocks and votes are needed as soon as one XDC node stops.
 Followers: one node of each other client. The network checks look at the validators only, and
 every follower has checks of its own, so that one bad follower is not held against the others.
+
+A partition is made by removing the peer links between two groups, not by stopping nodes: all
+validators go on running and signing, which is the harder case for safety.
 """
 import contextlib, time
 from collections import Counter
 
 from simlib import Fail, NotTested, RPCError, Simulation, chains, expect, num, wait_until
 from simlib.eth import legacy_tx
-from simlib.targets import mesh, validator_env
+from simlib.targets import cut, mesh, validator_env
 from simlib.xdpos import addr, committed
 
 sim = Simulation()
@@ -22,7 +25,7 @@ def network(ref, others):
     fourth = next((c for c in others if c.has("xdpos-validator")), ref)
     files = {"/genesis.json": chains.xdpos_genesis(keys, CHAIN, period=1, switch=0, step=2)}
     with suite.group("network launch") as g:
-        vals = [g.start(c, files, validator_env(k, CHAIN)) for c, k in zip([ref] * 3 + [fourth], keys)]
+        vals = g.start_all([(c, files, validator_env(k, CHAIN)) for c, k in zip([ref] * 3 + [fourth], keys)])
         follow = [g.start(c, files, {"HIVE_NETWORK_ID": str(CHAIN)}) for c in others or [ref]]
         mesh(vals + follow)
         by = {chains.address(k): n.name for k, n in zip(keys, vals)}
@@ -126,6 +129,54 @@ def network(ref, others):
             expect(ok, f"the network did not recover in 100s; heads {heads(vals)}")
             return agree()
 
+        def final_chain(n, upto):
+            return {i: n.block(i)["hash"] for i in range(max(1, upto - 15), upto + 1)}
+
+        def heal(before):
+            """Join the network again. What was final on any node must still be there."""
+            mesh(vals + follow)
+            goal = max(n.head() for n in vals) + 8
+            ok = wait_until(lambda: all(n.head() >= goal for n in vals), 100)
+            expect(ok, f"the network did not go on within 100s after the partition; heads {heads(vals)}")
+            for n in vals:
+                for owner, chain in before:
+                    for i, h in chain.items():
+                        got = n.block(i)["hash"]
+                        expect(got == h, f"block {i} was final on {owner} as {h}, but {n.name}/{n.id[:4]} now has {got}")
+            return agree()
+
+        def split(left, right, during):
+            """Cut `left` from `right`, run `during`, and always join them again. Followers stay with `right`."""
+            wait_until(lambda: min(n.head() for n in vals) >= 10, 70)
+            try:
+                cut(left, right + follow)
+                said = during()
+                before = [(f"{n.name}/{n.id[:4]}", final_chain(n, committed(n))) for n in vals]
+            except BaseException:
+                mesh(vals + follow)
+                raise
+            return f"{said}; after joining again, {heal(before)}"
+
+        def split_even():
+            def during():
+                time.sleep(4)                              # what was already on its way
+                first = [committed(n) for n in vals]
+                time.sleep(20)
+                now = [committed(n) for n in vals]
+                expect(now == first, f"final blocks {first} -> {now} with no side holding a quorum")
+                return f"final blocks stayed at {now}"
+            return split(vals[:2], vals[2:], during)
+
+        def split_one():
+            def during():
+                time.sleep(4)
+                alone, start = committed(vals[0]), committed(vals[1])
+                ok = wait_until(lambda: committed(vals[1]) >= start + 6, 75)
+                expect(ok, f"3 connected validators stopped making final blocks: {start} -> {committed(vals[1])}")
+                expect(committed(vals[0]) <= alone, f"a validator without peers made blocks final: {alone} -> {committed(vals[0])}")
+                return f"3 validators went from final block {start} to {committed(vals[1])}, the one alone stayed at {alone}"
+            return split(vals[:1], vals[1:], during)
+
         def each_follower(*checks):
             for f in follow:
                 for name, fn in checks:
@@ -140,8 +191,9 @@ def network(ref, others):
                        ("validators agree", agree))
         each_follower(("follower has the same blocks", follows), ("follower has the same final block", final_for),
                       ("transaction sent through the follower", lambda f: transfer(f, [vals[2], f])))
-        network_checks(("finality with 1 of 4 down", one_down), ("no finality with 2 of 4 down", two_down), ("network recovers", recover))
-        each_follower(("follower is right after the recovery", follows))
+        network_checks(("finality with 1 of 4 down", one_down), ("no finality with 2 of 4 down", two_down), ("network recovers", recover),
+                       ("1 of 4 cut off", split_one), ("network split 2 and 2", split_even))
+        each_follower(("follower is right after the failures", follows))
 
 
 def genesis_gas_limit(ref, ctype):

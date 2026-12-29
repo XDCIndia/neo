@@ -1,0 +1,1 @@
+{"description": "Two nodes with one validator key: the network must stay safe with one twin", "run": ["python3", "main.py"]}

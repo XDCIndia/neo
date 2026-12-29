@@ -1,0 +1,1 @@
+{"description": "Random partitions, slow links, pauses and crashes under load: safe always, alive again afterwards", "run": ["python3", "main.py"]}

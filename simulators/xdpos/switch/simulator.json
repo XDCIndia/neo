@@ -1,0 +1,1 @@
+{"description": "Four XDPoS validators go from V1 to V2 consensus at block 900", "run": ["python3", "main.py"]}
