@@ -37,7 +37,7 @@ give each a default.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `NEO_ROOT` | empty | Folder that holds `/genesis.json`, `/jwt.hex`, `/chain.rlp`, `/blocks` |
+| `NEO_ROOT` | empty | Folder that may hold `/genesis.json`, `/jwt.hex`, `/chain.rlp`, `/blocks` |
 | `NEO_DATA` | `/data` | Data directory |
 | `NEO_BIN` | client name | Path of the binary |
 | `NEO_IP` | `0.0.0.0` | Address to listen on. On Linux every node gets its own `127.x.y.z` |
