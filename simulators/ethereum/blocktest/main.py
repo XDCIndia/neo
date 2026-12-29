@@ -80,25 +80,26 @@ def play(node, t):
 
 def group(ctype, name, files):
     """All tests of one folder, on one node for each genesis."""
-    end, tests, done = time.time() + SECONDS, collections.OrderedDict(), 0
+    tests, done = collections.OrderedDict(), 0
     for f in files:
         with open(f, encoding="utf-8") as fh:
             for k, t in json.load(fh).items():
                 if "engineNewPayloads" in t:
                     tests.setdefault((t["genesisBlockHeader"]["hash"], json.dumps(t["config"], sort_keys=True), t["network"]), []).append((k, t))
+    end = time.time() + SECONDS                    # from here: big files take long to read
     total, bad, notes, passed = sum(map(len, tests.values())), [], [], 0
     log = suite.start_test(f"{name} ({ctype.name})", "", name, "blocktest")
     from simlib import Group, grade
     try:
         for (ghash, _, network), cases in tests.items():
-            if SECONDS and time.time() > end:
+            if SECONDS and done and time.time() > end:
                 break
             files_, env = genesis(cases[0][1])
             node = Group(suite, log).start(ctype, {"/genesis.json": files_, **chains.JWT_FILE}, env)
             try:
                 mine = node.block(0)["hash"]
                 for k, t in cases:
-                    if SECONDS and time.time() > end:
+                    if SECONDS and done and time.time() > end:
                         break
                     done += 1
                     try:

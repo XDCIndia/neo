@@ -76,6 +76,7 @@ def two_twins():
     def judge(w, found, bad_keys, split):
         def control():
             if not split:
+                sim.save("twins-control.json", w.events)
                 raise Unclear(f"two of four keys were bad and both halves had a quorum, but no split was seen: the checker or the setup does not work. {w.stats()}")
             return f"the chain split, as it must with two bad keys, and the checker saw it: {', '.join(sorted({v['rule'] for v in found}))}. {w.stats()}"
         return [("control: two twins split the chain", control, "control")]

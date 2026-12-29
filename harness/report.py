@@ -1,5 +1,5 @@
 """The feature matrix: every check against every client, from the stored results."""
-import argparse, html, json, os, sys, time
+import argparse, html, json, os, re, sys, time
 
 from . import status
 from .inventory import ROOT, ConfigError
@@ -34,8 +34,11 @@ def matrix(docs, clients=None, suites=None):
         if suites and doc["name"] not in suites:
             continue
         for t in doc["testCases"].values():
-            for info in (t.get("clientInfo") or {}).values():
-                c = info["name"]
+            who = [i["name"] for i in (t.get("clientInfo") or {}).values()]
+            if not who:             # the client did not start, or none was there: the failure must still be seen
+                m = re.search(r"\(([^()]+)\)$", t["name"])
+                who = [x for x in (m[1].split(", ") if m else ()) if x in (doc.get("clientVersions") or {})] or ["no client"]
+            for c in who:
                 if clients and c not in clients:
                     continue
                 if c not in names:

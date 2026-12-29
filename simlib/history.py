@@ -30,6 +30,7 @@ def check(events, committee, need=None):
     committee, out, said = {a.lower() for a in committee}, [], set()
     need = need or quorum(len(committee))
     final, top, blocks, votes, certs = {}, {}, {}, {}, {}
+    parent = {e["hash"]: e["parent"] for e in events if e["ev"] == "block"}
 
     def bad(rule, key, text, who=()):
         if (rule, key) not in said:
@@ -46,9 +47,15 @@ def check(events, committee, need=None):
         if ev == "restart":
             top.pop(node, None)               # it may have lost its last steps, but no block may change
         elif ev == "final":
-            first = final.setdefault(e["n"], (e["hash"], node, e["t"]))
-            if first[0] != e["hash"]:
-                bad("final block replaced", e["n"], f"block {e['n']} is final as {first[0]} on {first[1]} (at {first[2]:.0f}s) and as {e['hash']} on {node} (at {e['t']:.0f}s)")
+            n, h = e["n"], e["hash"]
+            while h:                          # a final block makes its parents final: two branches may never show the same height
+                new = n not in final
+                first = final.setdefault(n, (h, node, e["t"]))
+                if first[0] != h:
+                    bad("final block replaced", "chain", f"block {n} is final as {first[0]} on {first[1]} (at {first[2]:.0f}s) and as {h} on {node} (at {e['t']:.0f}s)")
+                if not new:
+                    break
+                n, h = n - 1, parent.get(h)
             if e["n"] < top.get(node, 0):
                 bad("final block went back", node, f"{node}: final block {top[node]}, later {e['n']}")
             top[node] = max(e["n"], top.get(node, 0))

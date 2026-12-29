@@ -1,1 +1,1 @@
-{"config":{"chainId":1337,"homesteadBlock":0},"difficulty":"0x1","gasLimit":"0x1c9c380","alloc":{}}
+{"config":{"chainId":1337,"homesteadBlock":0,"terminalTotalDifficulty":9223372036854775807,"terminalTotalDifficultyPassed":true},"difficulty":"0x1","gasLimit":"0x1c9c380","alloc":{}}

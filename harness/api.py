@@ -120,7 +120,11 @@ class Manager:
             del self.suites[s.id]
 
     def write(self, s):
-        versions = {i["name"]: self.clients[i["name"]].version for t in s.tests.values() for i in t.info.values()}
+        took_part = {i["name"] for t in s.tests.values() for i in t.info.values()}
+        for t in s.tests.values():                # also a client that never started, from "launch (name)"
+            m = re.search(r"\(([^()]+)\)$", t.name)
+            took_part |= set(m[1].split(", ")) & set(self.clients) if m else set()
+        versions = {n: c.version for n, c in self.clients.items() if n in took_part}
         doc = {"id": s.id, "name": s.name, "description": s.description, "clientVersions": versions,
                "simulator": self.sim_name, "generator": "neo", "runMetadata": self.metadata, "testCases": {},
                "simLog": self.sim_log}
@@ -185,7 +189,8 @@ class Manager:
         if late:                                  # the test ended while the client started
             node.stop()
             raise APIError(409, "test case ended during client start")
-        return {"id": node.id, "ip": node.ip, "rpc": node.rpc, "engine": node.engine}
+        out = {"id": node.id, "ip": node.ip}       # the Python client of hive fails on any other field
+        return {**out, "rpc": node.rpc, "engine": node.engine} if config.get("neo") else out
 
     def info(self, node, begin=0):
         return {"id": node.id, "ip": node.ip, "name": node.client.name, "instantiatedAt": now(), "logFile": node.log,
@@ -262,7 +267,7 @@ def parse_form(ctype, body):
             files[name] = data
     if not isinstance(config, dict):
         raise APIError(400, "missing `config` form field")
-    return config, files
+    return any_case(config), files
 
 
 N = r"([^/]+)"
@@ -292,6 +297,11 @@ ROUTES = [(m, re.compile(p + "$"), f) for m, p, f in [
 ]]
 
 
+def any_case(d):
+    """hive is written in Go, which does not care about the case of a field name. Some simulators send "Name"."""
+    return {**{k.lower(): v for k, v in d.items()}, **d} if isinstance(d, dict) else d
+
+
 def command(body):
     cmd = body.get("command") if isinstance(body, dict) else None
     if not cmd or not all(isinstance(x, str) for x in cmd):
@@ -313,7 +323,7 @@ def serve(manager, host="127.0.0.1"):
                         if self.path.endswith("/node") and method == "POST":
                             body = parse_form(ctype, body)
                         elif method == "POST":
-                            body = json.loads(body) if body.strip() else {}
+                            body = any_case(json.loads(body)) if body.strip() else {}
                         return self.reply(200, fn(manager, body, *m.groups()))
                 raise APIError(404, f"no such endpoint: {self.command} {self.path}")
             except APIError as e:

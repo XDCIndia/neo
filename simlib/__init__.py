@@ -249,7 +249,7 @@ class Group:
         self.suite, self.test = suite, test
 
     def start(self, ctype, files=None, env=None, networks=()):
-        config = {"client": ctype.name, "environment": env or {}, "networks": list(networks)}
+        config = {"neo": True, "client": ctype.name, "environment": env or {}, "networks": list(networks)}
         d = self.suite.sim.upload(self.test + "/node", config, files or {})
         return Node(self.suite, self.test, ctype, d)
 

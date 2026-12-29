@@ -301,6 +301,23 @@ class Runs(unittest.TestCase):
         code, docs = self.pair(stateRoot="0x" + "3" * 64)
         self.assertEqual((code, grades(docs)["block headers match"]), (1, "FAIL"))
 
+    def test_official_python_client_of_hive(self):
+        """It sends "Name", and fails on a reply with a field that it does not know."""
+        from harness import api
+        self.assertEqual(api.any_case({"Name": "x", "a": 1})["name"], "x")
+        self.assertEqual(api.any_case([1]), [1])
+        m = api.Manager([], {}, tempfile.gettempdir(), "s", "s.log")
+        with self.assertRaises(api.APIError):
+            m.start_suite({"name": ""})
+        self.assertEqual(m.start_suite(api.any_case({"Name": "eels", "Description": "d"})), 1)
+
+    def test_a_client_that_did_not_start_is_a_failure(self):
+        from harness import report
+        case = {"name": "empty genesis (geth)", "summaryResult": {"pass": False, "status": "FAIL"}, "clientInfo": {}}
+        doc = lambda **k: {"name": "genesis", "testCases": {"1": {**case, **k}}, "clientVersions": {"geth": "v"}}
+        self.assertEqual(report.matrix([("f", doc())])["rows"][0]["cells"]["geth"]["status"], "FAIL")
+        self.assertEqual(report.matrix([("f", doc(name="two nodes"))])["rows"][0]["cells"]["no client"]["status"], "FAIL")
+
     def test_nothing_ran_is_not_success(self):
         n = self.node()
         self.assertEqual(run_neo("--sim", "smoke", "--client", "m=" + n.url, "--sim.limit", "nomatch")[0], 1)

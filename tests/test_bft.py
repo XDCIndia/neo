@@ -35,6 +35,11 @@ class Safety(unittest.TestCase):
 
     def test_each_rule_finds_its_fault_only(self):
         self.assertEqual(self.rules(final(8, "f", "v2")), {"final block replaced"})
+        # Two branches that finalise different heights only: 9 was never final on the first one.
+        branch = [block(7, 27, 1, "f", "v2", parent=H(6), qc_round=6), block(8, 28, 2, "f", "v2", parent=H(7, "f")), block(9, 29, 3, "f", "v2", parent=H(8, "f"))]
+        self.assertEqual(self.rules(*branch, final(9, "f", "v2")), {"final block replaced"})
+        self.assertEqual(self.rules(*branch), set())
+        self.assertEqual(self.rules(final(10, node="v2")), set())
         self.assertEqual(self.rules(final(4)), {"final block went back"})
         self.assertEqual(self.rules({"t": 20, "node": "v0", "ev": "restart"}, final(5, "f")), {"final block replaced"})
         self.assertEqual(self.rules(block(12, 12, 1), block(12, 12, 1, "f")), {"two blocks in one round"})
