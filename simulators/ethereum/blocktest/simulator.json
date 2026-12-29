@@ -1,0 +1,1 @@
+{"description": "Official block tests through the Engine API", "run": ["python3", "main.py"]}

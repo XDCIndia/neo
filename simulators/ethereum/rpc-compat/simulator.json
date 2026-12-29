@@ -1,0 +1,1 @@
+{"description": "Official RPC tests of execution-apis: same answer, and the form that the specification gives", "run": ["python3", "main.py"]}

@@ -1,0 +1,1 @@
+{"description": "Payloads with one wrong field and a correct hash: each must be INVALID", "run": ["python3", "main.py"]}

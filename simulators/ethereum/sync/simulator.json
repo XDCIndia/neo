@@ -1,0 +1,1 @@
+{"description": "A client that starts late gets the chain from its peer, in every pair", "run": ["python3", "main.py"]}
