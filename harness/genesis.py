@@ -16,7 +16,9 @@ BLOCKS = {
 }
 # Fork: blob target, blob maximum and fee update fraction, where the fork has its own.
 TIMES = {"SHANGHAI": None, "CANCUN": (3, 6, 3338477), "PRAGUE": (6, 9, 5007716), "OSAKA": (6, 9, 5007716),
-         "BPO1": (10, 15, 8346193), "BPO2": (14, 21, 11684671), "AMSTERDAM": (14, 21, 11684671)}
+         "BPO1": (10, 15, 8346193), "BPO2": (14, 21, 11684671), "BPO3": (9, 14, 8832827), "BPO4": (9, 14, 8832827),
+         "BPO5": (9, 14, 8832827), "AMSTERDAM": (14, 21, 11684671), "BOGOTA": None}
+DEPOSITS = "0x00000000219ab540356cBB839Cbe05303d7705Fa"      # what hive uses unless a test says otherwise
 
 
 def translate(raw, env, defaults=None):
@@ -45,6 +47,12 @@ def translate(raw, env, defaults=None):
     if env.get("HIVE_TERMINAL_TOTAL_DIFFICULTY"):
         cfg["terminalTotalDifficulty"] = int(env["HIVE_TERMINAL_TOTAL_DIFFICULTY"])
         cfg["terminalTotalDifficultyPassed"] = True
+    if env.get("HIVE_MERGE_BLOCK_ID"):
+        cfg["mergeNetsplitBlock"] = int(env["HIVE_MERGE_BLOCK_ID"])
+    if env.get("HIVE_ZERO_NONCE_STORAGE_ACCOUNTS"):
+        cfg["zeroNonceStorageAccounts"] = env["HIVE_ZERO_NONCE_STORAGE_ACCOUNTS"].split(",")
+    if "HIVE_CHAIN_ID" in env:             # a hive simulator, which leaves the contract to the client
+        cfg.setdefault("depositContractAddress", env.get("HIVE_DEPOSIT_CONTRACT_ADDRESS") or DEPOSITS)
     if "XDPoS" not in cfg:                 # geth refuses a genesis without a terminal difficulty
         cfg.setdefault("terminalTotalDifficulty", 2**63 - 1)
         cfg["terminalTotalDifficultyPassed"] = True
@@ -57,3 +65,24 @@ def translate(raw, env, defaults=None):
             for k, v in values.items():
                 node.setdefault(k, v)
     return json.dumps(g).encode()
+
+
+def to_env(raw, env):
+    """The other way round, for client definitions from hive: they build the chain config
+    from HIVE_* variables and ignore the one in genesis.json. What `env` has already wins."""
+    cfg, out = json.loads(raw).get("config") or {}, {}
+    if "XDPoS" in cfg:
+        raise ValueError("a client definition from hive cannot run XDPoS")
+    put = lambda k, v: v is None or out.setdefault(k, str(v))
+    put("HIVE_CHAIN_ID", cfg.get("chainId"))
+    for name, keys in BLOCKS.items():
+        put("HIVE_FORK_" + name, cfg.get(keys[0]))
+    put("HIVE_MERGE_BLOCK_ID", cfg.get("mergeNetsplitBlock"))
+    put("HIVE_TERMINAL_TOTAL_DIFFICULTY", cfg.get("terminalTotalDifficulty"))
+    put("HIVE_DEPOSIT_CONTRACT_ADDRESS", cfg.get("depositContractAddress"))
+    for name in TIMES:
+        put(f"HIVE_{name}_TIMESTAMP", cfg.get(name.lower() + "Time"))
+        blob = (cfg.get("blobSchedule") or {}).get(name.lower()) or {}
+        for k, key in (("TARGET", "target"), ("MAX", "max"), ("BASE_FEE_UPDATE_FRACTION", "baseFeeUpdateFraction")):
+            put(f"HIVE_{name}_BLOB_{k}", blob.get(key))
+    return {**out, **env}

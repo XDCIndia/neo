@@ -1,3 +1,4 @@
 workspace/
+findings/
 __pycache__/
 *.pyc

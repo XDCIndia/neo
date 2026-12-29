@@ -38,11 +38,11 @@ class Test:
 class Manager:
     """All state of one simulator run, and the result files it writes."""
 
-    def __init__(self, clients, drivers, logdir, sim_name, sim_log, launch_timeout=180, on_result=None, metadata=None):
+    def __init__(self, clients, drivers, logdir, sim_name, sim_log, launch_timeout=180, on_result=None, metadata=None, loglevel=3):
         self.clients = {c.name: c for c in clients}
         self.drivers, self.logdir, self.sim_name, self.sim_log = drivers, logdir, sim_name, sim_log
         self.launch_timeout, self.on_result = launch_timeout, on_result
-        self.metadata = metadata or {}
+        self.metadata, self.loglevel = metadata or {}, loglevel
         self.lock, self.ids = threading.RLock(), 0
         self.suites, self.files, self.statuses, self.checks = {}, [], [], 0
 
@@ -106,6 +106,8 @@ class Manager:
             nodes, t.nodes, t.shared = list(t.nodes.values()), {}, {}
         for n in nodes:
             n.stop()
+        for i in t.info.values():                 # which part of a shared client's log belongs to this test
+            i["logOffsets"]["end"] = self.log_size(i["logFile"])
         if self.on_result:
             self.on_result(self.suite(sid), t)
 
@@ -156,12 +158,15 @@ class Manager:
         client = self.clients.get(config.get("client"))
         if not client:
             raise APIError(400, f"unknown client {config.get('client')!r}")
-        env = {k: str(v) for k, v in (config.get("environment") or {}).items()}
-        if any(not k.startswith("HIVE_") for k in env):
-            raise APIError(400, "environment variable names must start with HIVE_")
+        # hive drops other names without a word, and its simulators rely on that
+        env = {k: str(v) for k, v in (config.get("environment") or {}).items() if k.startswith("HIVE_")}
+        env["HIVE_LOGLEVEL"] = env.get("HIVE_LOGLEVEL") or str(self.loglevel)
         if "/genesis.json" in files:
             try:
-                files["/genesis.json"] = genesis.translate(files["/genesis.json"], env, client.spec.get("genesis_defaults"))
+                if client.spec.get("hive"):
+                    env = genesis.to_env(files["/genesis.json"], env)
+                else:
+                    files["/genesis.json"] = genesis.translate(files["/genesis.json"], env, client.spec.get("genesis_defaults"))
             except (ValueError, AttributeError, TypeError) as e:
                 raise APIError(400, f"bad genesis.json: {e}")
         networks = config.get("networks") or []
@@ -182,9 +187,20 @@ class Manager:
             raise APIError(409, "test case ended during client start")
         return {"id": node.id, "ip": node.ip, "rpc": node.rpc, "engine": node.engine}
 
-    @staticmethod
-    def info(node):
-        return {"id": node.id, "ip": node.ip, "name": node.client.name, "instantiatedAt": now(), "logFile": node.log}
+    def info(self, node, begin=0):
+        return {"id": node.id, "ip": node.ip, "name": node.client.name, "instantiatedAt": now(), "logFile": node.log,
+                "logOffsets": {"begin": begin, "end": None}}
+
+    def log_size(self, name):
+        try:
+            return os.path.getsize(os.path.join(self.logdir, name)) if name else 0
+        except OSError:
+            return 0
+
+    def start_again(self, sid, tid, nid):
+        node = self.node(sid, tid, nid)
+        node.start_again(self.launch_timeout)
+        return {"id": node.id, "ip": node.ip, "rpc": node.rpc, "engine": node.engine}
 
     def stop_node(self, sid, tid, nid):
         t, n = self.test(sid, tid), self.node(sid, tid, nid)
@@ -195,7 +211,7 @@ class Manager:
     def register(self, sid, tid, nid, target):
         n, t = self.node(sid, tid, nid), self.test(sid, target)
         with self.lock:
-            t.shared[nid], t.info[nid] = n, self.info(n)
+            t.shared[nid], t.info[nid] = n, self.info(n, self.log_size(n.log))
 
     def network(self, sid, name, action, node=None):
         s = self.suite(sid)
@@ -264,6 +280,9 @@ ROUTES = [(m, re.compile(p + "$"), f) for m, p, f in [
     ("POST", T + f"/node/{N}/exec", lambda m, b, s, t, n: m.node(s, t, n).execute(command(b))),
     ("POST", T + f"/node/{N}/pause", lambda m, b, s, t, n: m.node(s, t, n).pause()),
     ("DELETE", T + f"/node/{N}/pause", lambda m, b, s, t, n: m.node(s, t, n).resume()),
+    # not in hive: a crash that keeps the data, and the start after it
+    ("POST", T + f"/node/{N}/kill", lambda m, b, s, t, n: m.node(s, t, n).kill()),
+    ("POST", T + f"/node/{N}/start", lambda m, b, s, t, n: m.start_again(s, t, n)),
     ("POST", T + rf"/node/{N}/register/(\d+)", lambda m, b, s, t, n, x: m.register(s, t, n, x)),
     ("POST", rf"/testsuite/(\d+)/network/{N}", lambda m, b, s, w: m.network(s, w, "create")),
     ("DELETE", rf"/testsuite/(\d+)/network/{N}", lambda m, b, s, w: m.network(s, w, "remove")),

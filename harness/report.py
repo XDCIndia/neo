@@ -49,10 +49,31 @@ def matrix(docs, clients=None, suites=None):
             "rows": [{"suite": s, "check": n, **r} for (s, n), r in rows.items()]}
 
 
+def summary(m):
+    """One line for each suite: how many checks each client passed."""
+    out = {}
+    for r in m["rows"]:
+        for c, cell in r["cells"].items():
+            out.setdefault(r["suite"], {}).setdefault(c, []).append(cell["status"])
+    return {s: {c: status.tally(v) for c, v in per.items()} for s, per in out.items()}
+
+
+LONG = 200          # a suite with more checks than this is shown in the summary only
+
+
 def markdown(m):
     esc = lambda x: str(x).replace("|", "\\|")
-    lines = ["| Suite | Check | " + " | ".join(map(esc, m["clients"])) + " |", "|---" * (len(m["clients"]) + 2) + "|"]
+    totals, size = summary(m), {}
     for r in m["rows"]:
+        size[r["suite"]] = size.get(r["suite"], 0) + 1
+    lines = ["| Suite | " + " | ".join(map(esc, m["clients"])) + " |", "|---" * (len(m["clients"]) + 1) + "|"]
+    for s, per in totals.items():
+        cells = [", ".join(f"{n} {k}" for k, n in per.get(c, {}).items()) or "-" for c in m["clients"]]
+        lines.append(f"| {esc(s)} | " + " | ".join(cells) + " |")
+    lines += ["", "| Suite | Check | " + " | ".join(map(esc, m["clients"])) + " |", "|---" * (len(m["clients"]) + 2) + "|"]
+    for r in m["rows"]:
+        if size[r["suite"]] > LONG:
+            continue
         cells = [r["cells"].get(c, {}).get("status", "-") for c in m["clients"]]
         lines.append(f"| {esc(r['suite'])} | {esc(r['check'])} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
