@@ -3,6 +3,7 @@
 set -e
 root=${NEO_ROOT:-} data=${NEO_DATA:-/data} ip=${NEO_IP:-0.0.0.0}
 mkdir -p "$data"
+[ -f "$root/chain.rlp" ] && [ ! -f "$data.password" ] && { "${NEO_BIN:-xone}" --datadir "$data" --override.genesis "$root/genesis.json" import "$root/chain.rlp" || true; }
 
 args=(--datadir "$data" --override.genesis "$root/genesis.json"
   --port "${NEO_P2P_PORT:-30303}" --nodiscover --verbosity "${HIVE_LOGLEVEL:-3}"
@@ -19,11 +20,14 @@ else
 fi
 [ -n "$HIVE_NETWORK_ID" ] && args+=(--networkid "$HIVE_NETWORK_ID")
 if [ -n "$HIVE_XDPOS_PRIVATEKEY" ]; then
-  umask 077
-  echo neo > "$data.password"
-  printf %s "$HIVE_XDPOS_PRIVATEKEY" > "$data.key"
-  "${NEO_BIN:-xone}" account import --lightkdf --keydir "$data.keys" --password "$data.password" "$data.key"
-  rm "$data.key"
+  if [ ! -f "$data.password" ]; then       # after a crash the key is already there
+    umask 077
+    printf %s "$HIVE_XDPOS_PRIVATEKEY" > "$data.key"
+    echo neo > "$data.password"
+    "${NEO_BIN:-xone}" account import --lightkdf --keydir "$data.keys" --password "$data.password" "$data.key"
+    rm "$data.key"
+  fi
   args+=(--mine --miner.etherbase "$HIVE_MINER" --keystore "$(ls "$data.keys"/*)" --password "$data.password")
+  [ -n "$HIVE_TARGET_GAS_LIMIT" ] && args+=(--miner.gaslimit "$HIVE_TARGET_GAS_LIMIT" --miner.gasfloor "$HIVE_TARGET_GAS_LIMIT")
 fi
 exec "${NEO_BIN:-xone}" "${args[@]}"
