@@ -44,12 +44,20 @@ class Manager:
         self.launch_timeout, self.on_result = launch_timeout, on_result
         self.metadata, self.loglevel = metadata or {}, loglevel
         self.lock, self.ids = threading.RLock(), 0
+        self.sim_node = None                     # set when the simulator runs in docker
         self.suites, self.files, self.statuses, self.checks = {}, [], [], 0
 
     def next_id(self):
         with self.lock:
             self.ids += 1
             return self.ids
+
+    def about(self):
+        """What /hive answers. The EELS simulators need every field and an entry for each client."""
+        return {"command": str(self.metadata.get("command", "neo.py")).split(), "commit": "neo", "date": now(),
+                "clientFile": [{"client": c.name, "nametag": "", "dockerfile": c.dockerfile or "",
+                                "build_args": {k: str(v) for k, v in {**c.build_args, **({"tag": c.tag} if c.tag else {})}.items()}}
+                               for c in self.clients.values()]}
 
     # -- lookups
     def suite(self, sid):
@@ -237,6 +245,10 @@ class Manager:
                 d.remove_network(name)
             s.networks.discard(name)
             return
+        if node == "simulation":                 # hive's name for the container of the simulator
+            if not self.sim_node:
+                raise APIError(501, "the simulator does not run in docker")
+            return {"ip": d.network_ip, "connect": d.connect, "disconnect": d.disconnect}[action](name, self.sim_node)
         n = next((t.nodes[node] for t in s.tests.values() if node in t.nodes), None)
         if not n:
             raise APIError(404, f"no client {node}")
@@ -273,7 +285,7 @@ def parse_form(ctype, body):
 N = r"([^/]+)"
 T = rf"/testsuite/(\d+)/test/(\d+)"
 ROUTES = [(m, re.compile(p + "$"), f) for m, p, f in [
-    ("GET", "/hive", lambda m, b: {"sourceCommit": "", "sourceDate": "", "buildDate": "", "name": "neo"}),
+    ("GET", "/hive", lambda m, b: m.about()),
     ("GET", "/clients", lambda m, b: [{"name": c.name, "version": c.version, "meta": c.meta()} for c in m.clients.values()]),
     ("POST", "/testsuite", lambda m, b: m.start_suite(b)),
     ("DELETE", r"/testsuite/(\d+)", lambda m, b, s: m.end_suite(s)),

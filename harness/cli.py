@@ -1,5 +1,5 @@
 """Command line. The run flags have the same names and meaning as hive's."""
-import argparse, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time
+import argparse, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, types
 
 from . import compare, fixtures, inventory, report, status, view
 from .api import Manager, serve
@@ -203,6 +203,7 @@ def run_simulator(sim, cfg, o, clients, drivers, logdir, ref):
             d.build(tag, sim.dir, cfg.get("dockerfile", ""), {**cfg.get("build_args", {}), **dict(b.split("=", 1) for b in o.buildargs)}, ctx)
             env["HIVE_SIMULATOR"] = f"http://host.docker.internal:{port}"
             cmd = ["docker", "run", "--rm", "--name", f"neo-sim-{secrets.token_hex(6)}", "--add-host", "host.docker.internal:host-gateway"]
+            manager.sim_node = types.SimpleNamespace(cid=cmd[cmd.index("--name") + 1])
             for k, v in env.items():
                 cmd += ["-e", f"{k}={v}"]
             cmd, cwd, full = cmd + [tag], None, None

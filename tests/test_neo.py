@@ -310,6 +310,21 @@ class Runs(unittest.TestCase):
         with self.assertRaises(api.APIError):
             m.start_suite({"name": ""})
         self.assertEqual(m.start_suite(api.any_case({"Name": "eels", "Description": "d"})), 1)
+        c = mock.Mock(build_args={"n": 1}, tag="t1", dockerfile="")
+        c.name = "geth_t1"
+        info = api.Manager([c], {}, tempfile.gettempdir(), "s", "s.log", metadata={"command": "neo.py --sim x"}).about()
+        self.assertEqual((info["command"], info["clientFile"]), (["neo.py", "--sim", "x"], [
+            {"client": "geth_t1", "nametag": "", "dockerfile": "", "build_args": {"n": "1", "tag": "t1"}}]))
+        # hive calls the container of the simulator "simulation"
+        docker = mock.Mock()
+        m = api.Manager([], {"docker": docker}, tempfile.gettempdir(), "s", "s.log")
+        sid = m.start_suite({"name": "x"})
+        m.network(sid, "n1", "create")
+        with self.assertRaises(api.APIError):
+            m.network(sid, "n1", "connect", "simulation")
+        m.sim_node = object()
+        m.network(sid, "n1", "connect", "simulation")
+        docker.connect.assert_called_once_with("n1", m.sim_node)
 
     def test_a_client_that_did_not_start_is_a_failure(self):
         from harness import report
