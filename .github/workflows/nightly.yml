@@ -25,7 +25,10 @@ jobs:
       matrix:
         include:
           # --- peer to peer
-          - {name: p2p, args: "--sim ^hive/devp2p$ --client go-ethereum,reth,besu,nethermind --hive.clients"}
+          - {name: p2p, args: "--sim ^hive/devp2p$ --client go-ethereum,reth,besu --hive.clients"}
+          # apart, because hive's tool sometimes waits for ever at the end of nethermind's "eth" suite
+          - {name: p2p-nethermind, args: "--sim ^hive/devp2p$ --sim.limit ^(discv|snap) --client nethermind --hive.clients"}
+          - {name: p2p-nethermind-eth, args: "--sim ^hive/devp2p$ --sim.limit ^eth$ --client nethermind --hive.clients", limit: 1200}
           # --- hive's simulators
           - {name: hive-rpc, args: "--sim ^hive/ethereum/rpc-compat$ --client go-ethereum --hive.clients"}
           - {name: hive-engine, args: "--sim ^hive/ethereum/engine$ --client go-ethereum --hive.clients"}
@@ -61,7 +64,7 @@ jobs:
           SEED: ${{ matrix.seed }}
         run: |
           case "${{ matrix.name }}" in
-            eels*|p2p) ;;                              # these tests are ahead of the releases: use the head of the branch
+            eels*|p2p*) ;;                              # these tests are ahead of the releases: use the head of the branch
             *) sed -i 's/^ARG tag=latest$/ARG tag=stable/' hive/clients/go-ethereum/Dockerfile ;;
           esac
           sed -i 's/--datadir.minfreedisk=0/--datadir.minfreedisk=0 --rpc.gascap=50000000/' hive/clients/go-ethereum/geth.sh   # the official RPC answers expect this limit

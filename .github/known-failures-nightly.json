@@ -225,6 +225,1870 @@
  },
  {
   "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_8-parent_excess_blobs_1272-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_8-parent_excess_blobs_1868-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_8-parent_excess_blobs_2543-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_8-parent_excess_blobs_2767-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_8-parent_excess_blobs_40-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_8-parent_excess_blobs_596-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_20-parent_excess_blobs_1391-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_20-parent_excess_blobs_2967-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_20-parent_excess_blobs_4357-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_20-parent_excess_blobs_5933-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_20-parent_excess_blobs_6455-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_decreasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_20-parent_excess_blobs_93-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_0-parent_blobs_10-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_0-parent_blobs_13-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_0-parent_blobs_14-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_10-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_13-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_14-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_8-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_8-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_8-parent_blobs_10-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_8-parent_blobs_13-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_8-parent_blobs_14-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_8-parent_blobs_8-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_8-parent_blobs_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_10-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_13-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_14-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_8-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_0-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_0-parent_blobs_20-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_0-parent_blobs_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_0-parent_blobs_22-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_0-parent_blobs_31-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_0-parent_blobs_32-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_20-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_22-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_31-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_32-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-parent_blobs_0-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-parent_blobs_20-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-parent_blobs_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-parent_blobs_22-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-parent_blobs_31-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-parent_blobs_32-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_0-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_20-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_22-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_31-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_excess_blob_gas_calculation[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_32-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_10-parent_excess_blobs_1271-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_10-parent_excess_blobs_1867-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_10-parent_excess_blobs_2542-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_10-parent_excess_blobs_2766-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_10-parent_excess_blobs_39-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPODecrease-parent_blobs_10-parent_excess_blobs_595-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_22-parent_excess_blobs_1390-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_22-parent_excess_blobs_2966-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_22-parent_excess_blobs_4356-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_22-parent_excess_blobs_5932-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_22-parent_excess_blobs_6454-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_correct_increasing_blob_gas_costs[fork_AmsterdamBPOIncrease-parent_blobs_22-parent_excess_blobs_92-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_above_target_change[fork_AmsterdamBPODecrease-max_blobs_increase_more_than_expected-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_above_target_change[fork_AmsterdamBPOIncrease-max_blobs_increase_more_than_expected-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_1-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_1-header_excess_blobs_delta_-9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_1-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_1-header_excess_blobs_delta_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_10-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_10-header_excess_blobs_delta_-9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_10-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_10-header_excess_blobs_delta_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_13-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_13-header_excess_blobs_delta_-9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_13-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_13-header_excess_blobs_delta_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_14-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_14-header_excess_blobs_delta_-9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_14-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_14-header_excess_blobs_delta_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_8-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_8-header_excess_blobs_delta_-9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_8-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_8-header_excess_blobs_delta_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_9-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_9-header_excess_blobs_delta_-9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_9-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPODecrease-parent_blobs_9-header_excess_blobs_delta_9-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_-21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_-21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_-21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_22-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_22-header_excess_blobs_delta_-21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_22-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_22-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_31-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_31-header_excess_blobs_delta_-21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_31-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_31-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_32-header_excess_blobs_delta_-1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_32-header_excess_blobs_delta_-21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_32-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_change[fork_AmsterdamBPOIncrease-parent_blobs_32-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_2-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_20-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_22-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_30-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_1-header_excess_blobs_delta_31-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_2-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_20-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_22-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_30-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_20-header_excess_blobs_delta_31-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_1-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_2-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_20-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_21-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_22-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_30-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_excess_blob_gas_target_blobs_increase_from_zero[fork_AmsterdamBPOIncrease-parent_blobs_21-header_excess_blobs_delta_31-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_10-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_13-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_14-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_1-parent_blobs_8-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_10-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_13-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_14-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPODecrease-parent_excess_blobs_9-parent_blobs_8-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_20-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_22-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_31-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_1-parent_blobs_32-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_1-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_20-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_22-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_31-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-parent_blobs_32-blockchain_test_engine_x-new_blobs_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPODecrease-parent_blobs_10-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPODecrease-parent_blobs_11-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPODecrease-parent_blobs_13-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPODecrease-parent_blobs_14-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPOIncrease-parent_blobs_22-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPOIncrease-parent_blobs_23-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPOIncrease-parent_blobs_31-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_static_excess_blob_gas_from_zero_on_blobs_above_target[fork_AmsterdamBPOIncrease-parent_blobs_32-blockchain_test_engine_x-new_blobs_1-parent_excess_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_0-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_0-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_1-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_1-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_10-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_10-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_13-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_13-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_14-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_14-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_8-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_8-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_9-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPODecrease-parent_blobs_9-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_1-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_1-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_20-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_20-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_21-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_21-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_22-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_22-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_31-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_31-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_32-blockchain_test_engine_x-new_blobs_0-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas.py::test_invalid_zero_excess_blob_gas_in_header[fork_AmsterdamBPOIncrease-parent_blobs_32-blockchain_test_engine_x-new_blobs_1-header_excess_blob_gas_0]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_blob_count_above_new_max[fork_AmsterdamToBPODecreaseAtTime15k-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_active-max_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_active-max_blobs_before_and_no_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_active-max_blobs_before_and_single_blob_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_active-no_blobs_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_active-single_blob_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_active-target_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_boundary-max_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_boundary-max_blobs_before_and_no_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_boundary-max_blobs_before_and_single_blob_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_boundary-no_blobs_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_boundary-single_blob_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_boundary-target_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_inactive-max_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_inactive-max_blobs_before_and_no_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_inactive-max_blobs_before_and_single_blob_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_inactive-no_blobs_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_inactive-single_blob_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPODecreaseAtTime15k-reserve_inactive-target_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_active-max_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_active-max_blobs_before_and_no_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_active-max_blobs_before_and_single_blob_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_active-no_blobs_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_active-single_blob_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_active-target_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_boundary-max_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_boundary-max_blobs_before_and_no_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_boundary-max_blobs_before_and_single_blob_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_boundary-no_blobs_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_boundary-single_blob_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_boundary-target_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_inactive-max_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_inactive-max_blobs_before_and_no_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_inactive-max_blobs_before_and_single_blob_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_inactive-no_blobs_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_inactive-single_blob_before_and_max_blobs_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/cancun/eip4844_blobs/test_excess_blob_gas_fork_transition.py::test_fork_transition_excess_blob_gas_post_blob_genesis[fork_AmsterdamToBPOIncreaseAtTime15k-reserve_inactive-target_blobs_before_and_after-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
   "check": "tests/constantinople/eip1014_create2/test_recreate.py::test_recreate[fork_Paris-blockchain_test_engine_x-recreate_on_separate_block_False]-reth",
   "client": "reth",
   "status": "FAIL",
@@ -278,6 +2142,414 @@
   "status": "FAIL",
   "reason": "seen on 2026-12-30, not examined",
   "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_1188-block_base_fee_per_gas_delta_8052561616-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_132-block_base_fee_per_gas_delta_80-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_14-block_base_fee_per_gas_delta_-1-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_14-block_base_fee_per_gas_delta_-2-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_14-block_base_fee_per_gas_delta_0-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_1452-block_base_fee_per_gas_delta_806428880040-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_40-block_base_fee_per_gas_delta_16-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_63-block_base_fee_per_gas_delta_24-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_9-block_base_fee_per_gas_delta_1-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_9-block_base_fee_per_gas_delta_10-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_9-block_base_fee_per_gas_delta_100-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPODecrease-parent_excess_blobs_93-block_base_fee_per_gas_delta_40-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_147-block_base_fee_per_gas_delta_24-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-block_base_fee_per_gas_delta_-1-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-block_base_fee_per_gas_delta_-2-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-block_base_fee_per_gas_delta_0-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_216-block_base_fee_per_gas_delta_40-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_2772-block_base_fee_per_gas_delta_8052561616-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_308-block_base_fee_per_gas_delta_80-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_32-block_base_fee_per_gas_delta_-1-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_32-block_base_fee_per_gas_delta_-2-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_32-block_base_fee_per_gas_delta_0-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_boundary[fork_AmsterdamBPOIncrease-parent_excess_blobs_3387-block_base_fee_per_gas_delta_800420666280-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPODecrease-parent_excess_blobs_9-blockchain_test_engine_x-block_base_fee_per_gas_10000]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPODecrease-parent_excess_blobs_9-blockchain_test_engine_x-block_base_fee_per_gas_1000]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPODecrease-parent_excess_blobs_9-blockchain_test_engine_x-block_base_fee_per_gas_100]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPODecrease-parent_excess_blobs_9-blockchain_test_engine_x-block_base_fee_per_gas_17]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_10000]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_1000]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_100]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_15]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_16]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_17]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_20-blockchain_test_engine_x-block_base_fee_per_gas_7]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-blockchain_test_engine_x-block_base_fee_per_gas_15]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-blockchain_test_engine_x-block_base_fee_per_gas_16]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-blockchain_test_engine_x-block_base_fee_per_gas_1]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_base_fee.py::test_reserve_price_various_base_fee_scenarios[fork_AmsterdamBPOIncrease-parent_excess_blobs_21-blockchain_test_engine_x-block_base_fee_per_gas_7]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPODecreaseAtTime15k-at_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_14-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPODecreaseAtTime15k-at_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_21-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPODecreaseAtTime15k-below_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_0-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPODecreaseAtTime15k-below_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_14-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPODecreaseAtTime15k-below_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_21-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPOIncreaseAtTime15k-at_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_0-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPOIncreaseAtTime15k-at_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_14-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPOIncreaseAtTime15k-at_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_21-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPOIncreaseAtTime15k-below_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_0-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPOIncreaseAtTime15k-below_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_14-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPOIncreaseAtTime15k-below_reserve_base_fee_threshold-parent_excess_blobs_100-parent_blobs_21-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/osaka/eip7918_blob_reserve_price/test_blob_reserve_price_with_bpo_transitions.py::test_reserve_price_at_transition[fork_AmsterdamToBPOIncreaseAtTime15k-devnet-4-fork-scenario-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth removed the forks BPO3 to BPO5 on 2026-12-30 (commit e20b3e9f); these official tests still use them",
+  "until": "2027-02-28"
  },
  {
   "suite": "eels/consume-enginex",
@@ -1187,8 +3459,11 @@
   "suite": "eth",
   "check": "client launch",
   "client": "nethermind",
-  "status": "FAIL",
-  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "status": [
+   "FAIL",
+   "ERROR"
+  ],
+  "reason": "seen on 2026-12-30: hive's tool ends with an error or waits for ever after BlobTxWithInvalidCells",
   "until": "2027-03-31"
  },
  {

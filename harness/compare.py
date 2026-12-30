@@ -6,6 +6,7 @@ only when something became worse.
     neo compare --write FILE NEW     write such a file from the failures of NEW
 
 A baseline is a JSON list of {"suite", "check", "client", "status", "reason", "until": "2027-03-01"}.
+A known FAIL does not excuse an ERROR, such as a test that ran out of time: "status" can be a list.
 Stored grades are never changed: a known failure is still a failure.
 """
 import argparse, datetime, json, os
@@ -33,7 +34,7 @@ def compare(old, new, known=(), today=None):
     for key, s in new.items():
         was = old.get(key)
         if s in status.BAD:
-            if key in known:
+            if key in known and s in (known[key].get("status") or status.BAD):
                 out["expired" if known[key].get("until", "9999") < today else "known"].append(key)
             else:
                 out["still failing" if was in status.BAD else "new failure"].append(key)
