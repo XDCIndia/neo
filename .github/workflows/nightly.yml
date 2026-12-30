@@ -47,8 +47,9 @@ jobs:
           # --- XDPoS under faults, with other faults every night
           - {name: xdpos-1, args: "--sim ^xdpos/(chaos|p2p|twins)$ --client xdc --sim.parallelism 1", seed: 1}
           - {name: xdpos-2, args: "--sim ^xdpos/chaos$ --client xdc --sim.parallelism 1", seed: 2}
-          # --- networks with consensus clients. hive's "dencun" is left out: it sends blobs in a format that geth no longer takes
-          - {name: consensus-withdrawals, args: "--sim ^hive/eth2/withdrawals$ --client go-ethereum,lighthouse-bn,lighthouse-vc --hive.clients", lighthouse: v5.1.3, limit: 18000}
+          # --- networks with consensus clients. hive's "dencun" is left out: it sends blobs in a format that geth no longer takes.
+          # So are the "builder" suites: they expect Lighthouse to take the block of the builder even if its own is worth more
+          - {name: consensus-withdrawals, args: "--sim ^hive/eth2/withdrawals$ --sim.limit ^eth2-withdrawals$ --client go-ethereum,lighthouse-bn,lighthouse-vc --hive.clients", lighthouse: v5.1.3, limit: 3600}
     steps:
       - uses: actions/checkout@v4
         if: "!inputs.only || contains(matrix.name, inputs.only)"
@@ -68,7 +69,11 @@ jobs:
             *) sed -i 's/^ARG tag=latest$/ARG tag=stable/' hive/clients/go-ethereum/Dockerfile ;;
           esac
           sed -i 's/--datadir.minfreedisk=0/--datadir.minfreedisk=0 --rpc.gascap=50000000/' hive/clients/go-ethereum/geth.sh   # the official RPC answers expect this limit
-          if [ -n "$LIGHTHOUSE" ]; then                # hive's consensus simulators use flags that later versions do not have
+          if [ -n "$LIGHTHOUSE" ]; then
+            # without this flag Lighthouse ignores peers with a private address, and the nodes meet only by luck
+            sed -i 's/^    --subscribe-all-subnets/    --enable-private-discovery --subscribe-all-subnets/' hive/clients/lighthouse-bn/lighthouse_bn.sh
+            grep -q enable-private-discovery hive/clients/lighthouse-bn/lighthouse_bn.sh
+                           # hive's consensus simulators use flags that later versions do not have
             sed -i "s/^ARG tag=.*/ARG tag=$LIGHTHOUSE/" hive/clients/lighthouse-*/Dockerfile
           fi
           set -f                 # from here: the patterns are for neo, not for the shell
