@@ -54,6 +54,7 @@ def options(argv):
     a("--sim.limit", dest="limit", default="", help="only run matching tests: suite/test, both regular expressions")
     a("--sim.parallelism", dest="parallelism", type=int, default=4, help="clients tested at the same time (default 4)")
     a("--hive", default="", metavar="DIR", help="checkout of ethereum/hive: adds its simulators (as hive/...) and its clients")
+    a("--hive.clients", dest="hive_clients", action="store_true", help="take a client from the hive checkout even if neo has its own definition")
     a("--sim.buildarg", dest="buildargs", action="append", default=[], metavar="NAME=VALUE", help="build argument for simulator images")
     a("--set", dest="settings", action="append", default=[], metavar="NAME=VALUE", help="setting for the simulator, such as cases=500 (docs/simulators.md)")
     a("--sim.randomseed", dest="seed", type=int, default=0)
@@ -75,7 +76,7 @@ def options(argv):
 
 def run(argv):
     o = options(argv)
-    inventory.use_hive(o.hive)
+    inventory.use_hive(o.hive, o.hive_clients)
     if any("=" not in b for b in o.buildargs + o.settings):
         raise ConfigError("--sim.buildarg and --set need NAME=VALUE")
     clients, sim_cfg, ref = [], {}, o.reference

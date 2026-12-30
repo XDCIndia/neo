@@ -5,6 +5,7 @@ from simlib import public_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HIVE = ""           # a checkout of ethereum/hive, from --hive
+HIVE_FIRST = False  # --hive.clients: hive's definition of a client wins over ours
 
 
 class ConfigError(Exception):
@@ -57,16 +58,18 @@ def client_names():
     return sorted(d for d in os.listdir(base) if os.path.isfile(os.path.join(base, d, "client.json")))
 
 
-def use_hive(path):
+def use_hive(path, first=False):
     """Add the simulators and the clients of a hive checkout to those of neo."""
-    global HIVE
+    global HIVE, HIVE_FIRST
+    if first and not path:
+        raise ConfigError("--hive.clients needs --hive DIR")
     if path and not os.path.isdir(os.path.join(path, "simulators")):
         raise ConfigError(f"--hive {path}: no `simulators` folder. Give a checkout of https://github.com/ethereum/hive")
-    HIVE = os.path.abspath(path) if path else ""
+    HIVE, HIVE_FIRST = os.path.abspath(path) if path else "", first
 
 
 def hive_client(name):
-    """(folder, spec) of an execution client that only hive defines, or None."""
+    """(folder, spec) of a client that hive defines, or None."""
     d = os.path.join(HIVE, "clients", name)
     if not HIVE or not os.path.isfile(os.path.join(d, "Dockerfile")):
         return None
@@ -75,9 +78,7 @@ def hive_client(name):
             roles = re.findall(r"^\s*-\s*[\"']?([\w-]+)", f.read(), re.M)
     except OSError:
         roles = ["eth1"]
-    if "eth1" not in roles:
-        return None
-    return d, {"description": "defined by hive", "roles": roles + ["engine"], "hive": True}
+    return d, {"description": "defined by hive", "roles": roles + ["engine"] * ("eth1" in roles), "hive": True}
 
 
 def hive_client_names():
@@ -89,7 +90,7 @@ def load_client(name, tag="", nametag="", override=None):
     directory = os.path.join(ROOT, "clients", name)
     path = os.path.join(directory, "client.json")
     ok = re.fullmatch(r"[A-Za-z0-9.-]+", name)
-    if ok and os.path.isfile(path):
+    if ok and os.path.isfile(path) and not (HIVE_FIRST and hive_client(name)):
         spec = read_json(path)
     elif ok and hive_client(name):
         directory, spec = hive_client(name)

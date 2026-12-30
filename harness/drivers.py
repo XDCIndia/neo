@@ -324,8 +324,11 @@ class DockerDriver:
             with open(log_path, "ab") as log:
                 node.logger = subprocess.Popen(["docker", "logs", "-f", cid], stdout=log, stderr=log)
             node.find()
-            if int(env.get("HIVE_CHECK_LIVE_PORT", "8545")):
+            live = int(env.get("HIVE_CHECK_LIVE_PORT", "8545"))
+            if live in (8545, 8551):
                 self.wait_rpc(node, timeout)
+            elif live:                               # a beacon node or a validator client
+                wait_port(node.ip, live, timeout, node.alive)
         except (LaunchError, subprocess.SubprocessError, IndexError, KeyError, ValueError) as e:
             node.stop()
             raise LaunchError(f"{client.name}: {e}\n--- end of client log ---\n{tail(log_path)}")

@@ -1,0 +1,62 @@
+name: Nightly
+# The long tests: official tests in full, hive's own simulators, hours of fuzzing. CI runs a short version of them.
+on:
+  schedule:
+    - cron: "41 1 * * *"
+  workflow_dispatch:
+    inputs:
+      only: {description: "run only the jobs whose name contains this text", default: ""}
+  push:
+    branches-ignore: [main]
+    paths: [.github/workflows/nightly.yml]
+permissions:
+  contents: read
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # --- peer to peer
+          - {name: p2p, args: "--sim ^hive/devp2p$ --client go-ethereum,reth,besu,nethermind --hive.clients"}
+          # --- hive's simulators
+          - {name: hive-rpc, args: "--sim ^hive/ethereum/rpc-compat$ --client go-ethereum --hive.clients"}
+          - {name: hive-engine, args: "--sim ^hive/ethereum/engine$ --client go-ethereum --hive.clients"}
+          - {name: hive-sync, args: "--sim ^hive/ethereum/sync$ --client go-ethereum,reth,besu,nethermind --hive.clients"}
+          - {name: hive-graphql, args: "--sim ^hive/ethereum/graphql$ --client go-ethereum,besu --hive.clients"}
+          # --- the official tests, all forks. "enginex" keeps a client for many tests, so all of them fit in a night
+          - {name: eels-geth, args: "--sim ^hive/ethereum/eels/consume-enginex$ --client go-ethereum --hive.clients"}
+          - {name: eels-reth, args: "--sim ^hive/ethereum/eels/consume-enginex$ --client reth --hive.clients"}
+          - {name: eels-reorg, args: "--sim ^hive/ethereum/eels/consume-reorg$ --client go-ethereum --hive.clients"}
+          - {name: eels-sync, args: "--sim ^hive/ethereum/eels/consume-sync$ --client go-ethereum --hive.clients"}
+          # --- networks with consensus clients
+          - {name: consensus-dencun, args: "--sim ^hive/eth2/dencun$ --client go-ethereum,lighthouse-bn,lighthouse-vc --hive.clients"}
+          - {name: consensus-withdrawals, args: "--sim ^hive/eth2/withdrawals$ --client go-ethereum,lighthouse-bn,lighthouse-vc --hive.clients"}
+    steps:
+      - uses: actions/checkout@v4
+        if: "!inputs.only || contains(matrix.name, inputs.only)"
+      - uses: actions/checkout@v4
+        if: "!inputs.only || contains(matrix.name, inputs.only)"
+        with: {repository: ethereum/hive, path: hive}
+      - name: Run
+        if: "!inputs.only || contains(matrix.name, inputs.only)"
+        env:
+          ARGS: ${{ matrix.args }}
+        run: |
+          set -f
+          code=0
+          python3 neo.py --driver docker --hive hive $ARGS --results-root logs/${{ matrix.name }} --sim.timelimit 18000 || code=$?
+          [ $code -le 1 ]
+      - name: Only new failures count
+        if: "!cancelled() && (!inputs.only || contains(matrix.name, inputs.only))"
+        run: python3 neo.py compare --baseline .github/known-failures.json logs/${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "nightly-${{ matrix.name }}", path: logs, retention-days: 14, if-no-files-found: ignore}
