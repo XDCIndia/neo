@@ -1,0 +1,1 @@
+{"description": "Transactions that every client must refuse, and one that it must take afterwards", "run": ["python3", "main.py"]}

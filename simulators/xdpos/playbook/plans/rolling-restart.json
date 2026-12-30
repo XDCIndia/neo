@@ -1,0 +1,15 @@
+{
+  "name": "rolling restart",
+  "description": "Every validator crashes and comes back, one after the other. The chain must go on each time.",
+  "variables": {"validators": [0, 1, 2, 3]},
+  "plan": {"task": "sequence", "timeout": 600, "tasks": [
+    {"task": "wait_blocks", "title": "blocks become final", "block": 12, "final": true, "timeout": 120},
+    {"task": "matrix", "title": "one validator after the other", "as": "v", "values": {"$": "validators"}, "tasks": [
+      {"task": "crash", "node": {"$": "v"}},
+      {"task": "sleep", "seconds": 5},
+      {"task": "start", "node": {"$": "v"}},
+      {"task": "heal"},
+      {"task": "wait_blocks", "title": "all nodes have new final blocks", "count": 4, "final": true, "timeout": 120}]},
+    {"task": "same_block", "save": "height"},
+    {"task": "check", "title": "the chain grew", "that": {"$": "height > 20"}, "text": "the chain is too short"}]}
+}

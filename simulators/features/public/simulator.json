@@ -1,0 +1,1 @@
+{"description": "A few funded transactions on public testnets, compared between endpoints", "run": ["python3", "main.py"]}

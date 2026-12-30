@@ -1,5 +1,5 @@
 """The feature matrix: every check against every client, from the stored results."""
-import argparse, html, json, os, sys, time
+import argparse, html, json, os, re, sys, time
 
 from . import status
 from .inventory import ROOT, ConfigError
@@ -34,8 +34,11 @@ def matrix(docs, clients=None, suites=None):
         if suites and doc["name"] not in suites:
             continue
         for t in doc["testCases"].values():
-            for info in (t.get("clientInfo") or {}).values():
-                c = info["name"]
+            who = [i["name"] for i in (t.get("clientInfo") or {}).values()]
+            if not who:             # the client did not start, or none was there: the failure must still be seen
+                m = re.search(r"\(([^()]+)\)$", t["name"])
+                who = [x for x in (m[1].split(", ") if m else ()) if x in (doc.get("clientVersions") or {})] or ["no client"]
+            for c in who:
                 if clients and c not in clients:
                     continue
                 if c not in names:
@@ -49,10 +52,31 @@ def matrix(docs, clients=None, suites=None):
             "rows": [{"suite": s, "check": n, **r} for (s, n), r in rows.items()]}
 
 
+def summary(m):
+    """One line for each suite: how many checks each client passed."""
+    out = {}
+    for r in m["rows"]:
+        for c, cell in r["cells"].items():
+            out.setdefault(r["suite"], {}).setdefault(c, []).append(cell["status"])
+    return {s: {c: status.tally(v) for c, v in per.items()} for s, per in out.items()}
+
+
+LONG = 200          # a suite with more checks than this is shown in the summary only
+
+
 def markdown(m):
     esc = lambda x: str(x).replace("|", "\\|")
-    lines = ["| Suite | Check | " + " | ".join(map(esc, m["clients"])) + " |", "|---" * (len(m["clients"]) + 2) + "|"]
+    totals, size = summary(m), {}
     for r in m["rows"]:
+        size[r["suite"]] = size.get(r["suite"], 0) + 1
+    lines = ["| Suite | " + " | ".join(map(esc, m["clients"])) + " |", "|---" * (len(m["clients"]) + 1) + "|"]
+    for s, per in totals.items():
+        cells = [", ".join(f"{n} {k}" for k, n in per.get(c, {}).items()) or "-" for c in m["clients"]]
+        lines.append(f"| {esc(s)} | " + " | ".join(cells) + " |")
+    lines += ["", "| Suite | Check | " + " | ".join(map(esc, m["clients"])) + " |", "|---" * (len(m["clients"]) + 2) + "|"]
+    for r in m["rows"]:
+        if size[r["suite"]] > LONG:
+            continue
         cells = [r["cells"].get(c, {}).get("status", "-") for c in m["clients"]]
         lines.append(f"| {esc(r['suite'])} | {esc(r['check'])} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"

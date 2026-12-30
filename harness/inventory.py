@@ -4,6 +4,7 @@ import json, os, re, shutil
 from simlib import public_url
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HIVE = ""           # a checkout of ethereum/hive, from --hive
 
 
 class ConfigError(Exception):
@@ -56,13 +57,45 @@ def client_names():
     return sorted(d for d in os.listdir(base) if os.path.isfile(os.path.join(base, d, "client.json")))
 
 
+def use_hive(path):
+    """Add the simulators and the clients of a hive checkout to those of neo."""
+    global HIVE
+    if path and not os.path.isdir(os.path.join(path, "simulators")):
+        raise ConfigError(f"--hive {path}: no `simulators` folder. Give a checkout of https://github.com/ethereum/hive")
+    HIVE = os.path.abspath(path) if path else ""
+
+
+def hive_client(name):
+    """(folder, spec) of an execution client that only hive defines, or None."""
+    d = os.path.join(HIVE, "clients", name)
+    if not HIVE or not os.path.isfile(os.path.join(d, "Dockerfile")):
+        return None
+    try:
+        with open(os.path.join(d, "hive.yaml"), encoding="utf-8") as f:
+            roles = re.findall(r"^\s*-\s*[\"']?([\w-]+)", f.read(), re.M)
+    except OSError:
+        roles = ["eth1"]
+    if "eth1" not in roles:
+        return None
+    return d, {"description": "defined by hive", "roles": roles + ["engine"], "hive": True}
+
+
+def hive_client_names():
+    base = os.path.join(HIVE, "clients")
+    return [n for n in sorted(os.listdir(base)) if n not in client_names() and hive_client(n)] if HIVE else []
+
+
 def load_client(name, tag="", nametag="", override=None):
     directory = os.path.join(ROOT, "clients", name)
     path = os.path.join(directory, "client.json")
-    if not re.fullmatch(r"[A-Za-z0-9.-]+", name) or not os.path.isfile(path):
-        raise ConfigError(f"unknown client {name!r}. Known: {', '.join(client_names())}. "
+    ok = re.fullmatch(r"[A-Za-z0-9.-]+", name)
+    if ok and os.path.isfile(path):
+        spec = read_json(path)
+    elif ok and hive_client(name):
+        directory, spec = hive_client(name)
+    else:
+        raise ConfigError(f"unknown client {name!r}. Known: {', '.join(client_names() + hive_client_names())}. "
                           f"For a running node use name=http://host:port")
-    spec = read_json(path)
     for k, v in (override or {}).items():
         spec[k] = {**spec.get(k, {}), **v} if isinstance(v, dict) else v
     return Client(name, spec, directory, tag, nametag)
@@ -128,17 +161,18 @@ class Simulator:
 
     @property
     def description(self):
-        return self.spec.get("description", "")
+        return self.spec.get("description", "") or ("from hive" if "run" not in self.spec else "")
 
 
 def simulators(pattern=None):
     """Simulators whose path matches `pattern` (a regular expression, as in hive)."""
-    base, out = os.path.join(ROOT, "simulators"), []
-    for cur, dirs, files in os.walk(base):
-        dirs.sort()
-        if "simulator.json" in files or "Dockerfile" in files:
-            out.append(Simulator(os.path.relpath(cur, base).replace(os.sep, "/"), cur))
-            dirs[:] = []
+    out = []
+    for base, prefix in ((os.path.join(ROOT, "simulators"), ""), (os.path.join(HIVE, "simulators"), "hive/"))[:2 if HIVE else 1]:
+        for cur, dirs, files in os.walk(base):
+            dirs.sort()
+            if "simulator.json" in files or "Dockerfile" in files:
+                out.append(Simulator(prefix + os.path.relpath(cur, base).replace(os.sep, "/"), cur))
+                dirs[:] = []
     if pattern is None:
         return out
     exact = [s for s in out if s.name == pattern]

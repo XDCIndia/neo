@@ -29,6 +29,15 @@ python3 neo.py view                                               # http://127.0
 python3 neo.py matrix                                             # workspace/matrix.html, .md, .json
 ```
 
+Run hive's own simulators, with the official Ethereum tests, and hive's clients (needs Docker):
+
+```bash
+git clone --depth 1 https://github.com/ethereum/hive ../hive
+python3 neo.py list --hive ../hive
+python3 neo.py --hive ../hive --sim hive/ethereum/eels/consume-engine --client go-ethereum --sim.limit ".*/.*eip7951.*"
+python3 neo.py --hive ../hive --sim features --client go-ethereum,besu,nethermind,reth
+```
+
 Test a node that is already running:
 
 ```bash
@@ -50,10 +59,24 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `smoke` | Does the client start, answer, load its genesis and move? |
 | `features/rpc` | JSON-RPC methods, and the form of every reply |
 | `features/evm` | Opcodes, precompiles and system contracts, by fork |
-| `differential` | Clients on one chain: blocks, transactions, receipts, balances, reply fields |
+| `features/public` | Funded transactions on public testnets. Sends nothing unless you give a key and `--set spend=yes` |
+| `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, reply fields |
+| `fuzz/evm` | Random EVM programs from a seed. All clients must agree, also with NEO's own arithmetic. A difference is made as small as possible |
+| `txpool/invalid` | Transactions that break one rule each: all must be refused |
+| `load/rpc`, `load/tx` | Response times at rising request rates; a steady stream of transactions, none of which may be lost |
 | `xdpos/consensus` | Read-only XDPoS V2 rules. NEO recovers the signers of each quorum certificate itself |
-| `xdpos/network` | 4 validators and followers: finality with 1 down, no finality with 2 down, recovery |
+| `xdpos/network` | 4 validators and followers: validators that stop, partitions 1-3 and 2-2, recovery, no lost final block |
+| `xdpos/switch` | The live move from XDPoS V1 to V2 at block 900, in minutes |
+| `xdpos/chaos` | Random partitions, slow links, pauses and crashes under load, from a seed that repeats them |
+| `xdpos/twins` | Two nodes with one validator key: a Byzantine validator without a changed client |
+| `xdpos/sync` | Clients that join late, each from one peer, in every pair |
+| `xdpos/playbook` | [Test plans in JSON](docs/playbooks.md) |
 | `ethereum/engine` | Engine API: every client builds blocks, all others must accept them; bad payloads must fail |
+| `ethereum/payloads` | Payloads with one wrong field and a correct hash |
+| `ethereum/reorg` | Change between branches, back, and deep; what the RPC says afterwards |
+| `ethereum/sync` | A client that starts late gets the chain from its peer, in every pair |
+| `ethereum/rpc-compat` | Official RPC tests of execution-apis, and the OpenRPC schema |
+| `ethereum/blocktest` | Official block tests through the Engine API |
 | `ethereum/statetest` | Official Ethereum state tests, through the client's own runner |
 
 ## Grades
@@ -79,14 +102,20 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 
 ## Status
 
-The process and endpoint drivers have been run with real clients. The **Docker driver is new and has
-not been run on a Docker host yet**. hive's own `smoke/genesis` simulator runs on NEO's API
-unchanged; other hive simulators have not been tried. Not covered: devp2p messages, network
-partitions, load, and the XDPoS V1 to V2 switch (V1 needs a full 900-block epoch).
+The process and endpoint drivers have been run with real clients. Docker, hive's simulators and the wider set of Ethereum
+clients run in [CI](.github/workflows/ci.yml), which publishes the matrix of each run. Failures that are known stand in
+`.github/known-failures.json`; only a new one turns CI red.
+
+Limits that you should know:
+
+- Slow and one-way links need the process driver. With Docker, `xdpos/chaos` leaves those faults out and says so.
+- The tests of `ethereum/rpc-compat` that contain a JavaScript program are `NOT TESTED`. hive runs them.
+- `features/public` has not been run with a funded account.
+- Not covered: devp2p messages, blob transactions with their blobs, and consensus clients.
 
 ## Documentation
 
 [Command line](docs/commandline.md) · [Add a client](docs/clients.md) ·
-[Write a simulator](docs/simulators.md)
+[Write a simulator](docs/simulators.md) · [Playbooks and networks](docs/playbooks.md)
 
 Run the self-tests with `python3 -m unittest discover tests`.

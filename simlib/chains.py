@@ -1,10 +1,10 @@
 """Test chains. The keys come from their names, so anybody can derive them: no value here."""
-import json, os, time
+import gzip, json, os, time
 
 from .eth import address, keccak, test_key, word
 
 RICH = "0x" + "%x" % 10**27
-JWT = bytes(range(32))
+JWT = b"secret" * 5 + b"se"       # the secret that hive's client definitions have built in
 JWT_FILE = {"/jwt.hex": "0x" + JWT.hex()}
 USER = test_key("user")
 
@@ -34,7 +34,9 @@ def ethereum_genesis(chain_id=20271, last="prague"):
     alloc = {address(USER): {"balance": RICH}}
     alloc.update({a: {"balance": "0x0", "nonce": "0x1", "code": c} for a, c in CODE.items()})
     return {"config": cfg, "alloc": alloc, "nonce": "0x0", "timestamp": "0x0", "extraData": "0x", "gasLimit": "0x1c9c380",
-            "difficulty": "0x0", "mixHash": "0x" + "0" * 64, "coinbase": "0x" + "0" * 40, "baseFeePerGas": "0x3b9aca00"}
+            "difficulty": "0x0", "mixHash": "0x" + "0" * 64,
+            "coinbase": "0x" + "c0" * 20,      # not 0: calls to the block producer are cheaper, and random programs often call address 0
+            "baseFeePerGas": "0x3b9aca00"}
 
 
 def _validator_storage(base, validators):
@@ -63,7 +65,7 @@ def validator_keys(n=4):
     return [test_key(f"xdpos validator {i}") for i in range(n)]
 
 
-def xdpos_genesis(keys, chain_id=20272, epoch=900, gap=450, period=2, switch=None, timeout=10, step=10):
+def xdpos_genesis(keys, chain_id=20272, epoch=900, gap=450, period=2, switch=None, timeout=10, step=10, timestamp=None):
     """An XDPoS chain that starts on V1 and moves to V2 at `switch` (default: one epoch)."""
     with open(os.path.join(os.path.dirname(__file__), "xdpos-contracts.json"), encoding="utf-8") as f:
         alloc = json.load(f)["alloc"]
@@ -90,10 +92,26 @@ def xdpos_genesis(keys, chain_id=20272, epoch=900, gap=450, period=2, switch=Non
     cfg["tip2019Block"] = 1
     for i, k in enumerate(("eip1559", "cancun", "prague")):
         cfg[k + "Block"] = max(switch, 5) + step * (i + 1)
+    # Without it, validators with different gas targets cannot take turns. XDC wants it at Cancun or later.
+    cfg["dynamicGasLimitBlock"] = cfg["cancunBlock"]
     cfg.update(trc21IssuerSMC="0x8c0faeb5C6bEd2129b8674F262Fd45c4e9468bee", xdcxListingSMC="0xDE34dD0f536170993E8CFF639DdFfCF1A85D3E53",
                relayerRegistrationSMC="0x16c63b79f9C8784168103C0b74E6A59EC2de4a02",
                lendingRegistrationSMC="0x7d761afd7ff65a79e4173897594a194e3c506e57")
     zero = "0x" + "0" * 64
-    return {"config": cfg, "alloc": alloc, "nonce": "0x0", "timestamp": hex(int(time.time()) - 5), "gasLimit": "0x280de80",
+    return {"config": cfg, "alloc": alloc, "nonce": "0x0", "timestamp": hex(int(time.time()) - 5 if timestamp is None else timestamp), "gasLimit": "0x280de80",
             "extraData": "0x" + "00" * 32 + "".join(a[2:] for a in who) + "00" * 65, "difficulty": "0x1", "mixHash": zero,
             "coinbase": "0x" + "0" * 40, "number": "0x0", "gasUsed": "0x0", "parentHash": zero, "baseFeePerGas": None}
+
+
+# The recorded V1 chain: blocks 1 to V1_LAST of this genesis, made by four XDC validators
+# (tools/record_v1.py). XDC fixes the V1 epoch at 900 blocks, so playing them live takes 15 minutes.
+V1_CHAIN, V1_START, V1_SWITCH = 20274, 1798500000, 900
+
+
+def v1_genesis():
+    return xdpos_genesis(validator_keys(), V1_CHAIN, period=1, switch=V1_SWITCH, step=2, timestamp=V1_START)
+
+
+def v1_blocks():
+    with gzip.open(os.path.join(os.path.dirname(__file__), "xdpos-v1-chain.rlp.gz")) as f:
+        return f.read()

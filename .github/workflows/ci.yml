@@ -1,0 +1,91 @@
+name: CI
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"      # clients change even when neo does not
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  self-tests:
+    runs-on: ubuntu-latest
+    container: "python:${{ matrix.python }}"
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -v tests
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ethereum
+            args: --sim ^(smoke|features/.*|ethereum/(engine|sync)|txpool/invalid)$ --client go-ethereum,reth,besu,nethermind --sim.parallelism 2
+          - name: consensus-client
+            args: --sim ^ethereum/(payloads|reorg)$ --client go-ethereum,reth --sim.parallelism 2
+          - name: fuzz
+            args: --sim ^(fuzz/evm|load/rpc)$ --client go-ethereum,reth --set seconds=5 --sim.parallelism 2
+          - name: official
+            fixtures: tests@v21.0.3 --only blockchain_tests_engine/for_prague/prague
+            args: --sim ^ethereum/(rpc-compat|blocktest)$ --client go-ethereum --sim.parallelism 2
+          - name: eels
+            # Osaka's EIP-7951 and Prague's EIP-7702: a real slice of the official tests, not all of them
+            args: --sim ^hive/ethereum/eels/consume-engine$ --client go-ethereum --sim.limit .*/.*(eip7951|eip7702).*
+          - name: hive-smoke
+            args: --sim ^hive/smoke/(genesis|network)$ --client go-ethereum
+          - name: xdpos
+            args: --sim ^(smoke|features/.*|xdpos/(consensus|network|switch|sync))$ --client xdc --sim.parallelism 1
+          - name: xdpos-faults
+            args: --sim ^(xdpos/(chaos|twins|playbook)|load/tx)$ --client xdc --sim.parallelism 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {repository: ethereum/hive, path: hive}
+      - name: Run
+        env:
+          ARGS: ${{ matrix.args }}
+          FIXTURES: ${{ matrix.fixtures }}
+        run: |
+          set -f                 # the patterns are for neo, not for the shell
+          if [ -n "$FIXTURES" ]; then
+            ARGS="$ARGS --set tests=$(python3 neo.py fixtures rpc) --fixtures $(python3 neo.py fixtures $FIXTURES)"
+          fi
+          code=0
+          python3 neo.py --driver docker --hive hive $ARGS --results-root logs/${{ matrix.name }} || code=$?
+          [ $code -le 1 ]        # 2: the run itself was wrong
+      - name: Only new failures count
+        if: "!cancelled()"
+        run: python3 neo.py compare --baseline .github/known-failures.json logs/${{ matrix.name }}
+      - name: Nothing left behind
+        if: always()
+        run: test -z "$(docker ps -aq; docker network ls -q --filter name=neo-)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "logs-${{ matrix.name }}", path: logs, retention-days: 14}
+
+  matrix:
+    needs: docker
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: logs-*, path: logs, merge-multiple: true}
+      - run: |
+          mkdir all && find logs -name '*.json' -exec cp {} all/ \;
+          python3 neo.py matrix --logdir all --out out
+          cat out/matrix.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: matrix, path: out}

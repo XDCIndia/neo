@@ -1,1 +1,1 @@
-{"description": "Starts a 4-validator XDPoS network, then stops validators and brings them back", "run": ["python3", "main.py"]}
+{"description": "Starts a 4-validator XDPoS network, then stops validators, cuts the network and repairs it", "run": ["python3", "main.py"]}

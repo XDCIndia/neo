@@ -1,0 +1,1 @@
+{"description": "Runs a test plan from a JSON file against a private XDPoS network", "run": ["python3", "main.py"]}

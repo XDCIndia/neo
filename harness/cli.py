@@ -1,7 +1,7 @@
 """Command line. The run flags have the same names and meaning as hive's."""
-import argparse, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time
+import argparse, json, os, re, secrets, signal, subprocess, sys, tempfile, threading, time, types
 
-from . import inventory, report, status, view
+from . import compare, fixtures, inventory, report, status, view
 from .api import Manager, serve
 from .drivers import DockerDriver, EndpointDriver, LaunchError, ProcessDriver, choose
 from .inventory import ConfigError, ROOT, public_url
@@ -15,9 +15,16 @@ def main(argv=None):
     try:
         if argv[:1] == ["view"]:
             return view.main(argv[1:])
+        if argv[:1] == ["compare"]:
+            return compare.main(argv[1:])
+        if argv[:1] == ["fixtures"]:
+            return fixtures.main(argv[1:])
         if argv[:1] == ["matrix"]:
             return report.main(argv[1:])
         if argv[:1] == ["list"]:
+            p = argparse.ArgumentParser(prog="neo list")
+            p.add_argument("--hive", default="")
+            inventory.use_hive(p.parse_args(argv[1:]).hive)
             return listing()
         return run(argv)
     except ConfigError as e:
@@ -33,17 +40,22 @@ def listing():
     for n in inventory.client_names():
         spec = inventory.read_json(os.path.join(ROOT, "clients", n, "client.json"))
         print(f"  {n:24} {spec.get('description', '')}")
+    for n in inventory.hive_client_names():
+        print(f"  {n:24} defined by hive, Docker only")
     print("\nAny running node:          --client name=http://host:port   (XDC node: name:eth1+xdpos=http://...)")
     return 0
 
 
 def options(argv):
     p = argparse.ArgumentParser(prog="neo", description="Run simulations against execution clients.",
-                                epilog="Other commands: neo list | neo view | neo matrix")
+                                epilog="Other commands: neo list | neo view | neo matrix | neo compare | neo fixtures")
     a = p.add_argument
     a("--sim", help="simulator to run (regular expression on its path)")
     a("--sim.limit", dest="limit", default="", help="only run matching tests: suite/test, both regular expressions")
     a("--sim.parallelism", dest="parallelism", type=int, default=4, help="clients tested at the same time (default 4)")
+    a("--hive", default="", metavar="DIR", help="checkout of ethereum/hive: adds its simulators (as hive/...) and its clients")
+    a("--sim.buildarg", dest="buildargs", action="append", default=[], metavar="NAME=VALUE", help="build argument for simulator images")
+    a("--set", dest="settings", action="append", default=[], metavar="NAME=VALUE", help="setting for the simulator, such as cases=500 (docs/simulators.md)")
     a("--sim.randomseed", dest="seed", type=int, default=0)
     a("--sim.loglevel", dest="loglevel", type=int, default=3, choices=range(6), metavar="0-5")
     a("--sim.timelimit", dest="timelimit", type=float, default=0, help="stop a simulator after this many seconds")
@@ -53,7 +65,7 @@ def options(argv):
     a("--driver", choices=["process", "docker"], help="force how clients are started")
     a("--config", help="JSON run file (docs/commandline.md)")
     a("--reference", default="", help="client name or URL the differential simulators compare against")
-    a("--fixtures", default="", help="directory of official test fixtures, for ethereum/statetest")
+    a("--fixtures", default="", help="directory of official test files (see: neo fixtures), for ethereum/statetest and ethereum/blocktest")
     a("--results-root", dest="results", default=os.path.join(ROOT, "workspace", "logs"))
     a("--docker.pull", dest="pull", action="store_true")
     a("--docker.nocache", dest="nocache", default="", metavar="REGEX")
@@ -63,6 +75,9 @@ def options(argv):
 
 def run(argv):
     o = options(argv)
+    inventory.use_hive(o.hive)
+    if any("=" not in b for b in o.buildargs + o.settings):
+        raise ConfigError("--sim.buildarg and --set need NAME=VALUE")
     clients, sim_cfg, ref = [], {}, o.reference
     if o.config:
         clients, sim_cfg, cfg_ref = inventory.parse_config(o.config)
@@ -127,6 +142,8 @@ def run(argv):
 
     # A plain `kill` must still stop the client processes we started.
     signal.signal(signal.SIGTERM, lambda *a: sys.exit(143))
+    if hasattr(signal, "SIGHUP"):                     # the terminal was closed: stop the clients all the same
+        signal.signal(signal.SIGHUP, lambda *a: sys.exit(129))
     statuses, crashed, checks = [], [], 0
     try:
         for s in sims:
@@ -164,13 +181,15 @@ def run_simulator(sim, cfg, o, clients, drivers, logdir, ref):
 
     limit = f" --sim.limit '{o.limit}'" if o.limit else ""
     manager = Manager(clients, drivers, logdir, sim.name, log_name, o.checktime, show,
-                      {"command": f"neo.py --sim {sim.name} --client {','.join(c.name for c in clients)}{limit}"})
+                      {"command": f"neo.py --sim {sim.name} --client {','.join(c.name for c in clients)}{limit}"}, o.loglevel)
     in_docker = "run" not in sim.spec
     server = serve(manager, "0.0.0.0" if in_docker else "127.0.0.1")
     port = server.server_address[1]
     env = {"HIVE_SIMULATOR": f"http://127.0.0.1:{port}", "HIVE_TEST_PATTERN": o.limit,
            "HIVE_PARALLELISM": str(max(1, o.parallelism)), "HIVE_LOGLEVEL": str(o.loglevel),
            "NEO_REFERENCE": ref, "NEO_SIM_NAME": sim.name,
+           "NEO_SETTINGS": json.dumps(dict(x.split("=", 1) for x in o.settings)),
+           "NEO_FINDINGS": os.path.join(logdir, "findings"),
            "NEO_FIXTURES": os.path.abspath(o.fixtures) if o.fixtures else ""}
     if o.seed:
         env["HIVE_RANDOM_SEED"] = str(o.seed)
@@ -181,9 +200,10 @@ def run_simulator(sim, cfg, o, clients, drivers, logdir, ref):
             tag, d = "neo/simulators/" + sim.name.lower() + ":latest", drivers.setdefault("docker", DockerDriver("sim"))
             ctx_file = os.path.join(sim.dir, "hive_context.txt")
             ctx = os.path.join(sim.dir, open(ctx_file).read().strip()) if os.path.isfile(ctx_file) else sim.dir
-            d.build(tag, sim.dir, cfg.get("dockerfile", ""), cfg.get("build_args"), ctx)
+            d.build(tag, sim.dir, cfg.get("dockerfile", ""), {**cfg.get("build_args", {}), **dict(b.split("=", 1) for b in o.buildargs)}, ctx)
             env["HIVE_SIMULATOR"] = f"http://host.docker.internal:{port}"
-            cmd = ["docker", "run", "--rm", "--add-host", "host.docker.internal:host-gateway"]
+            cmd = ["docker", "run", "--rm", "--name", f"neo-sim-{secrets.token_hex(6)}", "--add-host", "host.docker.internal:host-gateway"]
+            manager.sim_node = types.SimpleNamespace(cid=cmd[cmd.index("--name") + 1])
             for k, v in env.items():
                 cmd += ["-e", f"{k}={v}"]
             cmd, cwd, full = cmd + [tag], None, None
@@ -203,6 +223,8 @@ def run_simulator(sim, cfg, o, clients, drivers, logdir, ref):
         why = str(e)
     finally:
         if proc and proc.poll() is None:
+            if in_docker:                        # ending `docker run` does not end the container
+                subprocess.run(["docker", "rm", "-f", cmd[cmd.index("--name") + 1]], capture_output=True)
             proc.terminate()
             try:
                 proc.wait(10)

@@ -1,5 +1,5 @@
 """Reading XDPoS V2 data. See the XDC client's core/types/consensus_v2.go for the layout."""
-from . import Fail, num
+from . import Fail, RPCError, num
 from .eth import keccak, recover, rlp, unrlp
 
 
@@ -41,6 +41,20 @@ def committee(node, n="latest"):
     return [addr(a) for a in field(r, "Masternodes") or []], [addr(a) for a in field(r, "Penalty") or []], r
 
 
+def final_block(reply):
+    """(number, hash), or None if there is none yet: XDC then answers with an error text and a number below zero."""
+    n = num(field(reply, "Number", "blockNumber"))
+    if n < 0 or reply.get("Error"):
+        return None
+    return n, field(reply, "Hash").lower()
+
+
 def committed(node):
-    """Number of the newest final block."""
-    return num(field(node.rpc("XDPoS_getV2BlockByNumber", "committed"), "Number", "blockNumber"))
+    """Number of the newest final block, 0 if there is none yet."""
+    try:
+        found = final_block(node.rpc("XDPoS_getV2BlockByNumber", "committed"))
+        return found[0] if found else 0
+    except RPCError as e:
+        if "not found" in e.message:
+            return 0
+        raise

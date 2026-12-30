@@ -1,0 +1,18 @@
+[
+ {
+  "suite": "rpc-compat",
+  "check": "eth_syncing/check-syncing",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "geth reports the transaction index as syncing until the first new block after an import",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "genesis",
+  "check": "empty genesis",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the client does not start with the genesis of this hive test",
+  "until": "2027-03-31"
+ }
+]

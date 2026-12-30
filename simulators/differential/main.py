@@ -81,6 +81,47 @@ def balances(node, ref, blocks):
     return f"{len(who)} accounts at block {n}"
 
 
+def calls(node, ref, blocks):
+    """Answers that are plain values: the same question has one right answer."""
+    n, b = recent_with_tx(ref, blocks)
+    at, h, first = hex(n), b["hash"], b["transactions"][0]
+    who = [t["to"] for t in b["transactions"][:5] if t["to"]] or [first["from"]]
+    asks = [("eth_getBlockTransactionCountByNumber", at), ("eth_getBlockTransactionCountByHash", h),
+            ("eth_getLogs", {"blockHash": h}), ("eth_getTransactionByBlockNumberAndIndex", at, "0x0"),
+            ("eth_getTransactionCount", first["from"], at)]
+    for a in who:
+        asks += [("eth_getCode", a, at), ("eth_getStorageAt", a, "0x0", at), ("eth_getTransactionCount", a, at)]
+        asks += [("eth_call", {"to": a, "data": "0x18160ddd"}, at)]          # totalSupply(); an error is an answer too
+    bad, same, skipped = [], 0, set()
+
+    def ask(z, method, params):
+        try:
+            return z.rpc(method, *params)
+        except RPCError as e:
+            if e.no_method:
+                raise
+            return "error"                                   # texts differ, and that is allowed
+    for method, *params in asks:
+        try:
+            x, y = ask(node, method, params), ask(ref, method, params)
+        except RPCError:
+            skipped.add(method)
+            continue
+        if isinstance(x, dict) and isinstance(y, dict):
+            x, y = ({k: norm(z.get(k)) for k in TX if k in x and k in y} for z in (x, y))
+        elif isinstance(x, list) and isinstance(y, list):
+            x, y = ([[norm(l["address"]), l["topics"], l["data"], num(l["logIndex"])] for l in z] for z in (x, y))
+        if norm(x) != norm(y):
+            bad.append(f"{method}{json.dumps(params)}: {json.dumps(x)[:200]}, reference {json.dumps(y)[:200]}")
+        else:
+            same += 1
+    if bad:
+        raise Fail(f"{len(bad)} of {len(asks)} answers differ at block {n}\n" + "\n".join(bad[:8]))
+    if not same:
+        raise Unclear(f"no call works on both clients: {', '.join(sorted(skipped))}")
+    return f"{same} answers at block {n} are the same" + (f"; not on both: {', '.join(sorted(skipped))}" if skipped else "")
+
+
 # ---- reply shapes
 
 def kind(v):
@@ -139,7 +180,7 @@ def shapes(node, ref, method, params):
 def pair(suite, node, ref, xdpos):
     blocks = sample(node, ref)
     for name, fn in (("block headers match", headers), ("transactions match", transactions),
-                     ("receipts and logs match", receipts), ("balances match", balances)):
+                     ("receipts and logs match", receipts), ("balances match", balances), ("other calls match", calls)):
         suite.check(node, name, lambda: fn(node, ref, blocks), "data", f"Compared with {ref.name}.", also=[ref.type.arg])
     n, tx = hex(blocks[0]), None
     try:

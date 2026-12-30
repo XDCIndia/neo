@@ -23,6 +23,8 @@ class Node:
     def pause(self): raise LaunchError(f"{self.client.name}: this driver cannot pause a client")
     def resume(self): raise LaunchError(f"{self.client.name}: this driver cannot resume a client")
     def execute(self, argv): raise LaunchError(f"{self.client.name}: this driver cannot run scripts")
+    def kill(self): raise LaunchError(f"{self.client.name}: this driver cannot kill a client")
+    def start_again(self, timeout): raise LaunchError(f"{self.client.name}: this driver cannot restart a client")
 
 
 def free_port(ip="127.0.0.1"):
@@ -84,8 +86,8 @@ class EndpointDriver:
 # ---------------------------------------------------------------- process
 
 class ProcessNode(Node):
-    def __init__(self, client, proc, env, workdir):
-        self.client, self.proc, self.env, self.workdir = client, proc, env, workdir
+    def __init__(self, client, env, workdir, log_path):
+        self.client, self.env, self.workdir, self.log_path = client, env, workdir, log_path
         self.id = uuid.uuid4().hex[:16]
 
     def alive(self):
@@ -99,6 +101,22 @@ class ProcessNode(Node):
 
     def pause(self): self._signal(signal.SIGSTOP)
     def resume(self): self._signal(signal.SIGCONT)
+
+    def kill(self):
+        """As in a crash: no time to write anything. The data directory stays."""
+        self._signal(signal.SIGKILL)
+        self.proc.wait(10)
+
+    def spawn(self):
+        with open(self.log_path, "ab") as log:
+            self.proc = subprocess.Popen(["bash", os.path.join(self.client.dir, "start.sh")], env=self.env, stdout=log,
+                                         stderr=log, stdin=subprocess.DEVNULL, cwd=self.workdir, start_new_session=True)
+
+    def start_again(self, timeout):
+        if self.alive():
+            raise LaunchError(f"{self.client.name} is still running")
+        self.spawn()
+        wait_port(self.ip, int(self.rpc.rsplit(":", 1)[1]), timeout, self.alive)
 
     def stop(self):
         if self.alive():
@@ -180,11 +198,8 @@ class ProcessDriver:
                 "NEO_DATA": os.path.join(workdir, "data"), "NEO_BIN": client.binary,
                 "NEO_IP": ip, "NEO_RPC_PORT": str(ports[0]), "NEO_WS_PORT": str(ports[1]),
                 "NEO_ENGINE_PORT": str(ports[2]), "NEO_P2P_PORT": str(free_port("0.0.0.0"))}
-        log = open(log_path, "ab")
-        proc = subprocess.Popen(["bash", os.path.join(client.dir, "start.sh")], env=full, stdout=log,
-                                stderr=log, stdin=subprocess.DEVNULL, cwd=workdir, start_new_session=True)
-        log.close()
-        n = ProcessNode(client, proc, full, workdir)
+        n = ProcessNode(client, full, workdir, log_path)
+        n.spawn()
         self.nodes.append(n)
         n.ip, n.rpc, n.engine = ip, f"http://{ip}:{ports[0]}", f"http://{ip}:{ports[2]}"
         try:
@@ -215,6 +230,21 @@ class DockerNode(Node):
 
     def pause(self): docker("pause", self.cid)
     def resume(self): docker("unpause", self.cid)
+    def kill(self): docker("kill", self.cid)
+
+    def start_again(self, timeout):
+        """The same container, so the data is still there. Docker may give it other ports and another address."""
+        docker("start", self.cid)
+        with open(self.log_path, "ab") as log:
+            self.logger = subprocess.Popen(["docker", "logs", "-f", "--since", "0s", self.cid], stdout=log, stderr=log)
+        self.find()
+        DockerDriver.wait_rpc(self, timeout)
+
+    def find(self):
+        out = docker("inspect", "-f", "{{json .NetworkSettings.Networks}}", self.cid).stdout
+        self.ip = json.loads(out)["bridge"]["IPAddress"]
+        host = lambda p: docker("port", self.cid, str(p)).stdout.decode().splitlines()[0].strip()
+        self.rpc, self.engine = "http://" + host(8545), "http://" + host(8551)
 
     def stop(self):
         docker("rm", "-f", "-v", self.cid, check=False)
@@ -284,6 +314,7 @@ class DockerDriver:
             cmd += ["-e", f"{k}={v}"]
         cid = docker(*cmd, client.image).stdout.decode().strip()
         node = DockerNode(client, cid, None)
+        node.log_path = log_path
         try:
             for name, data in files.items():
                 self.upload(cid, name, data)
@@ -292,12 +323,10 @@ class DockerDriver:
             docker("start", cid)
             with open(log_path, "ab") as log:
                 node.logger = subprocess.Popen(["docker", "logs", "-f", cid], stdout=log, stderr=log)
-            node.ip = self.network_ip("bridge", node)
-            host = lambda p: docker("port", cid, str(p)).stdout.decode().splitlines()[0].strip()
-            node.rpc, node.engine = "http://" + host(8545), "http://" + host(8551)
+            node.find()
             if int(env.get("HIVE_CHECK_LIVE_PORT", "8545")):
                 self.wait_rpc(node, timeout)
-        except (LaunchError, subprocess.SubprocessError, IndexError, ValueError) as e:
+        except (LaunchError, subprocess.SubprocessError, IndexError, KeyError, ValueError) as e:
             node.stop()
             raise LaunchError(f"{client.name}: {e}\n--- end of client log ---\n{tail(log_path)}")
         return node

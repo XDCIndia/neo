@@ -41,6 +41,7 @@ const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(`${u}: ${r.statu
 const statusOf=r=>!r?"ERROR":ORDER.includes(r.status)?r.status:r.timeout?"ERROR":r.pass?"PASS":"FAIL";
 function show(title,text,extra){$("body").replaceChildren(el("h1",{},title),...(extra||[]),el("pre",{},text||"no details"));$("dlg").showModal()}
 
+const part=i=>{const o=i.logOffsets||{};return o.begin&&o.end!=null?`?begin=${o.begin}&end=${o.end}`:""};
 async function runs(){
   const list=await get("/api/runs");
   if(!list.length)return[el("h1",{},"No results yet"),el("p",{},"Run a simulator: python3 neo.py --sim smoke --client monad-testnet")];
@@ -55,7 +56,7 @@ async function run(file){
   const draw=()=>body.replaceChildren(...tests.filter(t=>(!sel.value||statusOf(t.summaryResult)==sel.value)&&t.name.toLowerCase().includes(q.value.toLowerCase())).map(t=>{
     const s=statusOf(t.summaryResult),logs=Object.values(t.clientInfo||{}).filter(i=>i.logFile);
     return el("tr",{},el("td",{},badge(s)),el("td",{},el("details",{},el("summary",{},t.name),t.description?el("p",{},t.description):null,el("pre",{},(t.summaryResult||{}).details||"no details"),
-      logs.map(i=>el("div",{},el("a",{href:"/results/"+i.logFile},"log of "+i.name))))),el("td",{},((new Date(t.end)-new Date(t.start))/1000).toFixed(1)+" s"))}));
+      logs.map(i=>el("div",{},el("a",{href:"/results/"+i.logFile+part(i)},"log of "+i.name+(part(i)?", this test only":"")),part(i)?[" · ",el("a",{href:"/results/"+i.logFile},"whole log")]:null)))),el("td",{},((new Date(t.end)-new Date(t.start))/1000).toFixed(1)+" s"))}));
   q.oninput=sel.onchange=draw;draw();
   return[el("h1",{},d.name),el("p",{},d.description||""),el("p",{},Object.entries(d.clientVersions||{}).map(([c,v])=>el("div",{},`${c}: ${v||"version unknown"}`))),
     el("div",{class:"bar"},q,sel,d.simLog?el("a",{href:"/results/"+d.simLog},"simulator log"):null),

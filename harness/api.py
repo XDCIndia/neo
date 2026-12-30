@@ -38,18 +38,26 @@ class Test:
 class Manager:
     """All state of one simulator run, and the result files it writes."""
 
-    def __init__(self, clients, drivers, logdir, sim_name, sim_log, launch_timeout=180, on_result=None, metadata=None):
+    def __init__(self, clients, drivers, logdir, sim_name, sim_log, launch_timeout=180, on_result=None, metadata=None, loglevel=3):
         self.clients = {c.name: c for c in clients}
         self.drivers, self.logdir, self.sim_name, self.sim_log = drivers, logdir, sim_name, sim_log
         self.launch_timeout, self.on_result = launch_timeout, on_result
-        self.metadata = metadata or {}
+        self.metadata, self.loglevel = metadata or {}, loglevel
         self.lock, self.ids = threading.RLock(), 0
+        self.sim_node = None                     # set when the simulator runs in docker
         self.suites, self.files, self.statuses, self.checks = {}, [], [], 0
 
     def next_id(self):
         with self.lock:
             self.ids += 1
             return self.ids
+
+    def about(self):
+        """What /hive answers. The EELS simulators need every field and an entry for each client."""
+        return {"command": str(self.metadata.get("command", "neo.py")).split(), "commit": "neo", "date": now(),
+                "clientFile": [{"client": c.name, "nametag": "", "dockerfile": c.dockerfile or "",
+                                "build_args": {k: str(v) for k, v in {**c.build_args, **({"tag": c.tag} if c.tag else {})}.items()}}
+                               for c in self.clients.values()]}
 
     # -- lookups
     def suite(self, sid):
@@ -106,6 +114,8 @@ class Manager:
             nodes, t.nodes, t.shared = list(t.nodes.values()), {}, {}
         for n in nodes:
             n.stop()
+        for i in t.info.values():                 # which part of a shared client's log belongs to this test
+            i["logOffsets"]["end"] = self.log_size(i["logFile"])
         if self.on_result:
             self.on_result(self.suite(sid), t)
 
@@ -118,7 +128,11 @@ class Manager:
             del self.suites[s.id]
 
     def write(self, s):
-        versions = {i["name"]: self.clients[i["name"]].version for t in s.tests.values() for i in t.info.values()}
+        took_part = {i["name"] for t in s.tests.values() for i in t.info.values()}
+        for t in s.tests.values():                # also a client that never started, from "launch (name)"
+            m = re.search(r"\(([^()]+)\)$", t.name)
+            took_part |= set(m[1].split(", ")) & set(self.clients) if m else set()
+        versions = {n: c.version for n, c in self.clients.items() if n in took_part}
         doc = {"id": s.id, "name": s.name, "description": s.description, "clientVersions": versions,
                "simulator": self.sim_name, "generator": "neo", "runMetadata": self.metadata, "testCases": {},
                "simLog": self.sim_log}
@@ -156,12 +170,15 @@ class Manager:
         client = self.clients.get(config.get("client"))
         if not client:
             raise APIError(400, f"unknown client {config.get('client')!r}")
-        env = {k: str(v) for k, v in (config.get("environment") or {}).items()}
-        if any(not k.startswith("HIVE_") for k in env):
-            raise APIError(400, "environment variable names must start with HIVE_")
+        # hive drops other names without a word, and its simulators rely on that
+        env = {k: str(v) for k, v in (config.get("environment") or {}).items() if k.startswith("HIVE_")}
+        env["HIVE_LOGLEVEL"] = env.get("HIVE_LOGLEVEL") or str(self.loglevel)
         if "/genesis.json" in files:
             try:
-                files["/genesis.json"] = genesis.translate(files["/genesis.json"], env, client.spec.get("genesis_defaults"))
+                if client.spec.get("hive"):
+                    env = genesis.to_env(files["/genesis.json"], env)
+                else:
+                    files["/genesis.json"] = genesis.translate(files["/genesis.json"], env, client.spec.get("genesis_defaults"))
             except (ValueError, AttributeError, TypeError) as e:
                 raise APIError(400, f"bad genesis.json: {e}")
         networks = config.get("networks") or []
@@ -180,11 +197,23 @@ class Manager:
         if late:                                  # the test ended while the client started
             node.stop()
             raise APIError(409, "test case ended during client start")
-        return {"id": node.id, "ip": node.ip, "rpc": node.rpc, "engine": node.engine}
+        out = {"id": node.id, "ip": node.ip}       # the Python client of hive fails on any other field
+        return {**out, "rpc": node.rpc, "engine": node.engine} if config.get("neo") else out
 
-    @staticmethod
-    def info(node):
-        return {"id": node.id, "ip": node.ip, "name": node.client.name, "instantiatedAt": now(), "logFile": node.log}
+    def info(self, node, begin=0):
+        return {"id": node.id, "ip": node.ip, "name": node.client.name, "instantiatedAt": now(), "logFile": node.log,
+                "logOffsets": {"begin": begin, "end": None}}
+
+    def log_size(self, name):
+        try:
+            return os.path.getsize(os.path.join(self.logdir, name)) if name else 0
+        except OSError:
+            return 0
+
+    def start_again(self, sid, tid, nid):
+        node = self.node(sid, tid, nid)
+        node.start_again(self.launch_timeout)
+        return {"id": node.id, "ip": node.ip, "rpc": node.rpc, "engine": node.engine}
 
     def stop_node(self, sid, tid, nid):
         t, n = self.test(sid, tid), self.node(sid, tid, nid)
@@ -195,7 +224,7 @@ class Manager:
     def register(self, sid, tid, nid, target):
         n, t = self.node(sid, tid, nid), self.test(sid, target)
         with self.lock:
-            t.shared[nid], t.info[nid] = n, self.info(n)
+            t.shared[nid], t.info[nid] = n, self.info(n, self.log_size(n.log))
 
     def network(self, sid, name, action, node=None):
         s = self.suite(sid)
@@ -216,6 +245,10 @@ class Manager:
                 d.remove_network(name)
             s.networks.discard(name)
             return
+        if node == "simulation":                 # hive's name for the container of the simulator
+            if not self.sim_node:
+                raise APIError(501, "the simulator does not run in docker")
+            return {"ip": d.network_ip, "connect": d.connect, "disconnect": d.disconnect}[action](name, self.sim_node)
         n = next((t.nodes[node] for t in s.tests.values() if node in t.nodes), None)
         if not n:
             raise APIError(404, f"no client {node}")
@@ -246,13 +279,13 @@ def parse_form(ctype, body):
             files[name] = data
     if not isinstance(config, dict):
         raise APIError(400, "missing `config` form field")
-    return config, files
+    return any_case(config), files
 
 
 N = r"([^/]+)"
 T = rf"/testsuite/(\d+)/test/(\d+)"
 ROUTES = [(m, re.compile(p + "$"), f) for m, p, f in [
-    ("GET", "/hive", lambda m, b: {"sourceCommit": "", "sourceDate": "", "buildDate": "", "name": "neo"}),
+    ("GET", "/hive", lambda m, b: m.about()),
     ("GET", "/clients", lambda m, b: [{"name": c.name, "version": c.version, "meta": c.meta()} for c in m.clients.values()]),
     ("POST", "/testsuite", lambda m, b: m.start_suite(b)),
     ("DELETE", r"/testsuite/(\d+)", lambda m, b, s: m.end_suite(s)),
@@ -264,6 +297,9 @@ ROUTES = [(m, re.compile(p + "$"), f) for m, p, f in [
     ("POST", T + f"/node/{N}/exec", lambda m, b, s, t, n: m.node(s, t, n).execute(command(b))),
     ("POST", T + f"/node/{N}/pause", lambda m, b, s, t, n: m.node(s, t, n).pause()),
     ("DELETE", T + f"/node/{N}/pause", lambda m, b, s, t, n: m.node(s, t, n).resume()),
+    # not in hive: a crash that keeps the data, and the start after it
+    ("POST", T + f"/node/{N}/kill", lambda m, b, s, t, n: m.node(s, t, n).kill()),
+    ("POST", T + f"/node/{N}/start", lambda m, b, s, t, n: m.start_again(s, t, n)),
     ("POST", T + rf"/node/{N}/register/(\d+)", lambda m, b, s, t, n, x: m.register(s, t, n, x)),
     ("POST", rf"/testsuite/(\d+)/network/{N}", lambda m, b, s, w: m.network(s, w, "create")),
     ("DELETE", rf"/testsuite/(\d+)/network/{N}", lambda m, b, s, w: m.network(s, w, "remove")),
@@ -271,6 +307,11 @@ ROUTES = [(m, re.compile(p + "$"), f) for m, p, f in [
     ("POST", rf"/testsuite/(\d+)/network/{N}/{N}", lambda m, b, s, w, n: m.network(s, w, "connect", n)),
     ("DELETE", rf"/testsuite/(\d+)/network/{N}/{N}", lambda m, b, s, w, n: m.network(s, w, "disconnect", n)),
 ]]
+
+
+def any_case(d):
+    """hive is written in Go, which does not care about the case of a field name. Some simulators send "Name"."""
+    return {**{k.lower(): v for k, v in d.items()}, **d} if isinstance(d, dict) else d
 
 
 def command(body):
@@ -294,7 +335,7 @@ def serve(manager, host="127.0.0.1"):
                         if self.path.endswith("/node") and method == "POST":
                             body = parse_form(ctype, body)
                         elif method == "POST":
-                            body = json.loads(body) if body.strip() else {}
+                            body = any_case(json.loads(body)) if body.strip() else {}
                         return self.reply(200, fn(manager, body, *m.groups()))
                 raise APIError(404, f"no such endpoint: {self.command} {self.path}")
             except APIError as e:

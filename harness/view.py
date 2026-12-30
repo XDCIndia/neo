@@ -1,7 +1,7 @@
 """The result viewer, the counterpart of hiveview."""
 import argparse, json, os, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from . import report, status
 from .inventory import ROOT
@@ -37,7 +37,8 @@ def make_server(logdir, host, port, limit=200):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            path = unquote(urlparse(self.path).path)
+            u = urlparse(self.path)
+            path, q = unquote(u.path), parse_qs(u.query)
             if path == "/":
                 return self.send(200, index, "text/html; charset=utf-8")
             if path == "/api/runs":
@@ -49,8 +50,10 @@ def make_server(logdir, host, port, limit=200):
                 full = os.path.realpath(os.path.join(logdir, path[len("/results/"):]))
                 if full.startswith(logdir + os.sep) and re.search(r"\.(json|log)$", full) and os.path.isfile(full):
                     with open(full, "rb") as f:
+                        begin, end = (int(q[k][0]) if q.get(k, ["-"])[0].isdigit() else None for k in ("begin", "end"))
+                        f.seek(begin or 0)
                         kind = "application/json" if full.endswith(".json") else "text/plain; charset=utf-8"
-                        return self.send(200, f.read(), kind)
+                        return self.send(200, f.read() if end is None else f.read(max(0, end - (begin or 0))), kind)
             self.send(404, b"not found", "text/plain")
 
         def json(self, obj):

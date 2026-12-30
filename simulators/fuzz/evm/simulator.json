@@ -1,0 +1,1 @@
+{"description": "Random EVM programs: do all clients, and the right answer, agree?", "run": ["python3", "main.py"]}

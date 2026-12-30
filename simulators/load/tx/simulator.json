@@ -1,0 +1,1 @@
+{"description": "A steady stream of transactions on a private XDPoS network: none lost, all nodes agree", "run": ["python3", "main.py"]}

@@ -1,49 +1,15 @@
 """The harness plays the consensus client. Every client builds blocks in turn, and all
 the others must accept them and reach the same state. Then come payloads that must fail.
 """
-import json, time
+import json
 
-from simlib import Fail, NotTested, RPCError, Simulation, chains, expect, num, wait_until
+from simlib import NotTested, RPCError, Simulation, chains, expect, num, wait_until
+from simlib.engine import Client, block_hash, status
 from simlib.eth import legacy_tx
 
 sim = Simulation()
 CHAIN, FORK = 20271, 4                          # Prague: newPayloadV4, getPayloadV4
 ZERO = "0x" + "0" * 64
-root = lambda n: "0x" + f"{n:064x}"
-
-
-class Client:
-    def __init__(self, node):
-        self.node, self.name = node, node.name
-
-    def call(self, method, *params):
-        return self.node.engine(method, *params, secret=chains.JWT)
-
-    def new(self, p):
-        return self.call(f"engine_newPayloadV{FORK}", p["executionPayload"], [], p["beacon"], p.get("executionRequests") or [])
-
-    def head(self, h, attrs=None):
-        return self.call("engine_forkchoiceUpdatedV3", {"headBlockHash": h, "safeBlockHash": h, "finalizedBlockHash": h}, attrs)
-
-    def build(self, parent, number, ready=lambda p: True):
-        """A payload that `ready` accepts. getPayload ends the building, so a payload that
-        came too early is thrown away and a new one, one second later, is asked for."""
-        for late in range(4):
-            attrs = {"timestamp": hex(number * 12 + late), "prevRandao": root(number), "suggestedFeeRecipient": "0x" + "aa" * 20,
-                     "withdrawals": [{"index": hex(number), "validatorIndex": "0x1", "address": "0x" + "bb" * 20, "amount": "0x1"}],
-                     "parentBeaconBlockRoot": root(number + 1000)}
-            r = self.head(parent, attrs)
-            expect(r["payloadStatus"]["status"] == "VALID", f"{self.name}: forkchoiceUpdated says {r['payloadStatus']}")
-            expect(r.get("payloadId"), f"{self.name}: no payloadId")
-            time.sleep(1 + late)
-            p = self.call(f"engine_getPayloadV{FORK}", r["payloadId"])
-            if ready(p):
-                return {**p, "beacon": attrs["parentBeaconBlockRoot"]}
-        raise Fail(f"{self.name}: no payload had the transaction, after 4 tries")
-
-
-def status(client, r, want, what):
-    expect(r["status"] == want, f"{client.name}: {what} is {r['status']}, expected {want} ({r.get('validationError')})")
 
 
 def run(suite, types):
@@ -84,6 +50,7 @@ def run(suite, types):
             n = state["number"] + 1
             p = builder.build(state["head"], n, lambda p: raw in p["executionPayload"]["transactions"])
             ep = p["executionPayload"]
+            expect(block_hash(p) == ep["blockHash"], f"{builder.name}: the block hash is {ep['blockHash']}, but the fields give {block_hash(p)}")
             for c in all_:
                 status(c, c.new(p), "VALID", f"block {n} built by {builder.name}")
                 r = c.head(ep["blockHash"])

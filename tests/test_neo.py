@@ -8,7 +8,10 @@ sys.path.insert(0, ROOT)
 
 import simlib
 from harness import api, cli, drivers, genesis, inventory, report, status, view
-from simlib import chains, eth
+from simlib import chains, eth, evmgen
+
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+import minievm
 
 
 class MockNode:
@@ -70,6 +73,28 @@ class Crypto(unittest.TestCase):
             eth.unrlp(eth.rlp(x) + b"\0")
 
 
+    def test_points(self):
+        """The table and the general path agree, also at the edges."""
+        for k in (1, 2, 15, 16, 17, 2**128, eth.N - 1, eth.test_key("p")):
+            slow, p, n = None, eth.G, k
+            while n:
+                slow, p, n = eth._add(slow, p) if n & 1 else slow, eth._add(p, p), n >> 1
+            self.assertEqual(eth._mul(k), slow)
+            self.assertEqual(eth._mul(k, eth._mul(3)), eth._mul(3 * k % eth.N))
+        self.assertIsNone(eth._mul(0))
+
+    def test_typed_transactions(self):
+        key, to = eth.test_key("t"), "0x" + "35" * 20
+        auth = eth.authorization(key, 1, to, 0)
+        for kind, more in ((1, {}), (2, {"tip": 1}), (4, {"tip": 1, "auths": [auth]})):
+            raw, h = eth.typed_tx(key, 1, 9, to, 5, access=[(to, [1])], **more)
+            raw = bytes.fromhex(raw[2:])
+            body = eth.unrlp(raw[1:])
+            self.assertEqual((raw[0], h), (kind, "0x" + eth.keccak(raw).hex()))
+            sig = b"".join(x.rjust(32, b"\0") for x in body[-2:]) + (body[-3] or b"\0")
+            self.assertEqual(eth.recover(eth.keccak(raw[:1] + eth.rlp(body[:-3])), sig), eth.address(key))
+
+
 class Pieces(unittest.TestCase):
     def test_form_is_byte_exact(self):
         data = bytes(range(256)) + b"\r\n--x\r\n\n"
@@ -86,6 +111,56 @@ class Pieces(unittest.TestCase):
         x = json.loads(genesis.translate(json.dumps(chains.xdpos_genesis([1])).encode(), {}, {"config.XDPoS": {"new": 1, "epoch": 5}, "config.nope": {"a": 1}}))
         self.assertEqual((x["config"]["XDPoS"]["new"], x["config"]["XDPoS"]["epoch"]), (1, 900))
         self.assertNotIn("terminalTotalDifficulty", x["config"])
+
+    def test_genesis_and_hive_variables_agree(self):
+        g = chains.ethereum_genesis(last="osaka")
+        env = genesis.to_env(json.dumps(g).encode(), {"HIVE_CHAIN_ID": "9"})
+        self.assertEqual((env["HIVE_CHAIN_ID"], env["HIVE_FORK_LONDON"], env["HIVE_OSAKA_TIMESTAMP"]), ("9", "0", "0"))
+        back = json.loads(genesis.translate(json.dumps({**g, "config": {}}).encode(), env))["config"]
+        self.assertEqual(back["blobSchedule"], g["config"]["blobSchedule"])
+        self.assertEqual({k: v for k, v in back.items() if k.endswith(("Block", "Time")) and k in g["config"]},
+                         {k: v for k, v in g["config"].items() if k.endswith(("Block", "Time"))})
+        self.assertEqual(back["depositContractAddress"], genesis.DEPOSITS)
+        with self.assertRaises(ValueError):
+            genesis.to_env(json.dumps(chains.xdpos_genesis([1])).encode(), {})
+
+    def test_hive_checkout(self):
+        with tempfile.TemporaryDirectory() as d:
+            for path, text in (("simulators/a/b/Dockerfile", ""), ("clients/reth/Dockerfile", ""), ("clients/reth/hive.yaml", 'roles:\n  - "eth1"\n  - eth1_snap\n'),
+                               ("clients/teku/Dockerfile", ""), ("clients/teku/hive.yaml", "roles:\n - beacon\n"), ("clients/go-ethereum/Dockerfile", "")):
+                os.makedirs(os.path.dirname(os.path.join(d, path)), exist_ok=True)
+                with open(os.path.join(d, path), "w") as f:
+                    f.write(text)
+            self.addCleanup(inventory.use_hive, "")
+            inventory.use_hive(d)
+            self.assertEqual([s.name for s in inventory.simulators("^hive/")], ["hive/a/b"])
+            self.assertEqual(inventory.hive_client_names(), ["reth"])            # not a beacon node, not neo's own geth
+            self.assertEqual(inventory.load_client("reth", "v1").roles, ["eth1", "eth1_snap", "engine"])
+            self.assertFalse(inventory.load_client("go-ethereum").spec.get("hive"))
+            with self.assertRaises(inventory.ConfigError):
+                inventory.load_client("teku")
+            with self.assertRaises(inventory.ConfigError):
+                inventory.use_hive(os.path.join(d, "clients"))
+
+    def test_recorded_v1_chain(self):
+        """The recording belongs to the genesis of today, and its blocks are linked."""
+        data, blocks = chains.v1_blocks(), []
+        while data:
+            head = data[0] - 0xf7
+            size = 1 + head + int.from_bytes(data[1:1 + head], "big")
+            blocks.append(eth.unrlp(data[:size])[0])
+            data = data[size:]
+        self.assertGreater(len(blocks), chains.V1_SWITCH - 50)
+        self.assertLess(len(blocks), chains.V1_SWITCH)
+        for a, b in zip(blocks, blocks[1:]):
+            self.assertEqual(b[0], eth.keccak(eth.rlp(a)))
+        self.assertGreater(int.from_bytes(blocks[0][11], "big"), chains.V1_START)
+
+    def test_long_suites_are_summed_up(self):
+        rows = [{"suite": s, "check": str(i), "category": "", "cells": {"c": {"status": "PASS"}}} for s, n in (("big", report.LONG + 1), ("small", 2)) for i in range(n)]
+        text = report.markdown({"clients": ["c"], "versions": {}, "rows": rows})
+        self.assertIn(f"| big | {report.LONG + 1} PASS |", text)
+        self.assertEqual((text.count("| big |"), text.count("| small |")), (1, 3))
 
     def test_scripts_stay_in_the_client_folder(self):
         self.assertEqual(drivers.script_name(["/hive-bin/enode.sh"]), "enode.sh")
@@ -138,6 +213,48 @@ class Pieces(unittest.TestCase):
         self.assertEqual([a[0] for a in calls][:3], ["create", "cp", "start"])
 
 
+class Fuzz(unittest.TestCase):
+    """The fuzzer against a small EVM. Each planted bug must be found, and equal clients must not differ."""
+
+    def fuzz(self, bugs, cases, only=".", **more):
+        nodes = [MockNode(eth_call=minievm.eth_call(b)) for b in bugs]
+        for n in nodes:
+            self.addCleanup(n.close)
+        with tempfile.TemporaryDirectory() as d, open(os.devnull, "w") as null, mock.patch("sys.stdout", null), mock.patch("sys.stderr", null):
+            code = cli.main(["--sim", "fuzz/evm", "--client", ",".join(f"c{i}={n.url}" for i, n in enumerate(nodes)), "--set", "live=yes",
+                             "--set", f"cases={cases}", "--sim.limit", "/" + only, "--results-root", d])
+            docs = [doc for _, doc in report.load(d)]
+        self.docs = {t["name"]: t["summaryResult"] for doc in docs for t in doc["testCases"].values()}
+        return code
+
+    def test_same_seed_same_program(self):
+        a, b, c = (evmgen.harness(evmgen.Gen(s, 5, evmgen.FORK_OPS).genes()) for s in (1, 1, 2))
+        self.assertTrue(a == b != c)
+
+    def test_equal_clients_agree(self):
+        self.assertEqual(self.fuzz(["", ""], 25), 0, self.docs)
+
+    def test_oracle_blames_the_wrong_client(self):
+        self.assertEqual(self.fuzz(["", "byte", "modexp"], 60, "arithmetic|precompiles"), 1)
+        got = {n: r["status"] for n, r in self.docs.items() if not n.startswith("client launch")}
+        self.assertEqual(got, {"arithmetic (c0)": "PASS", "arithmetic (c1)": "FAIL", "arithmetic (c2)": "PASS",
+                               "precompiles (c0)": "PASS", "precompiles (c1)": "PASS", "precompiles (c2)": "FAIL"}, self.docs)
+
+    def test_difference_is_found_and_shrunk(self):
+        self.assertEqual(self.fuzz(["", "storage"], 120, "programs"), 1)
+        found = [r for n, r in self.docs.items() if n.startswith("programs differ")]
+        self.assertTrue(found, self.docs)
+        small = found[0]["details"].split("Smallest program")[1].split("seed ")[0]
+        self.assertIn("SSTORE", small)
+        self.assertLessEqual(len(small.strip().splitlines()) - 1, 4, small)
+
+    def test_shrinker_keeps_the_same_failure(self):
+        genes = [{"kind": "x", "ops": [["PUSH", 2**200 + n]], "out": 1} for n in range(30)]
+        has = lambda g, n: any(o[1] % 2**64 == n for x in g for o in x["ops"])
+        small = evmgen.shrink(genes, lambda g: has(g, 7) and has(g, 21))
+        self.assertEqual(sorted(x["ops"][0][1] for x in small), [7, 21])
+
+
 class Runs(unittest.TestCase):
     """Whole runs: the command line, the API, a simulator process and a mock node."""
 
@@ -183,6 +300,38 @@ class Runs(unittest.TestCase):
         self.assertEqual(self.pair()[0], 0)
         code, docs = self.pair(stateRoot="0x" + "3" * 64)
         self.assertEqual((code, grades(docs)["block headers match"]), (1, "FAIL"))
+
+    def test_official_python_client_of_hive(self):
+        """It sends "Name", and fails on a reply with a field that it does not know."""
+        from harness import api
+        self.assertEqual(api.any_case({"Name": "x", "a": 1})["name"], "x")
+        self.assertEqual(api.any_case([1]), [1])
+        m = api.Manager([], {}, tempfile.gettempdir(), "s", "s.log")
+        with self.assertRaises(api.APIError):
+            m.start_suite({"name": ""})
+        self.assertEqual(m.start_suite(api.any_case({"Name": "eels", "Description": "d"})), 1)
+        c = mock.Mock(build_args={"n": 1}, tag="t1", dockerfile="")
+        c.name = "geth_t1"
+        info = api.Manager([c], {}, tempfile.gettempdir(), "s", "s.log", metadata={"command": "neo.py --sim x"}).about()
+        self.assertEqual((info["command"], info["clientFile"]), (["neo.py", "--sim", "x"], [
+            {"client": "geth_t1", "nametag": "", "dockerfile": "", "build_args": {"n": "1", "tag": "t1"}}]))
+        # hive calls the container of the simulator "simulation"
+        docker = mock.Mock()
+        m = api.Manager([], {"docker": docker}, tempfile.gettempdir(), "s", "s.log")
+        sid = m.start_suite({"name": "x"})
+        m.network(sid, "n1", "create")
+        with self.assertRaises(api.APIError):
+            m.network(sid, "n1", "connect", "simulation")
+        m.sim_node = object()
+        m.network(sid, "n1", "connect", "simulation")
+        docker.connect.assert_called_once_with("n1", m.sim_node)
+
+    def test_a_client_that_did_not_start_is_a_failure(self):
+        from harness import report
+        case = {"name": "empty genesis (geth)", "summaryResult": {"pass": False, "status": "FAIL"}, "clientInfo": {}}
+        doc = lambda **k: {"name": "genesis", "testCases": {"1": {**case, **k}}, "clientVersions": {"geth": "v"}}
+        self.assertEqual(report.matrix([("f", doc())])["rows"][0]["cells"]["geth"]["status"], "FAIL")
+        self.assertEqual(report.matrix([("f", doc(name="two nodes"))])["rows"][0]["cells"]["no client"]["status"], "FAIL")
 
     def test_nothing_ran_is_not_success(self):
         n = self.node()
