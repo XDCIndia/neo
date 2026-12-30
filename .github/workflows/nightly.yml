@@ -70,14 +70,14 @@ jobs:
           esac
           sed -i 's/--datadir.minfreedisk=0/--datadir.minfreedisk=0 --rpc.gascap=50000000/' hive/clients/go-ethereum/geth.sh   # the official RPC answers expect this limit
           if [ -n "$LIGHTHOUSE" ]; then
-            # without this flag Lighthouse ignores peers with a private address, and the nodes meet only by luck
+            # an old release: hive's consensus simulators use flags that later versions do not have.
+            # Without this flag Lighthouse ignores peers with a private address, and the nodes meet only by luck
             sed -i 's/^    --subscribe-all-subnets/    --enable-private-discovery --subscribe-all-subnets/' hive/clients/lighthouse-bn/lighthouse_bn.sh
             grep -q enable-private-discovery hive/clients/lighthouse-bn/lighthouse_bn.sh
-                           # hive's consensus simulators use flags that later versions do not have
             sed -i "s/^ARG tag=.*/ARG tag=$LIGHTHOUSE/" hive/clients/lighthouse-*/Dockerfile
           fi
           set -f                 # from here: the patterns are for neo, not for the shell
-          if [ -n "$FUZZ" ]; then ARGS="$ARGS --set cases=1000000000 --set seconds=$FUZZ"; SEED=0; fi
+          if [ -n "$FUZZ" ]; then ARGS="$ARGS --set seconds=$FUZZ"; SEED=0; fi
           if [ -n "$SEED" ]; then ARGS="$ARGS --sim.randomseed $((GITHUB_RUN_NUMBER * 10 + SEED))"; fi    # in the log, to repeat the run
           code=0
           python3 neo.py --driver docker --hive hive $ARGS --results-root logs/${{ matrix.name }} --sim.timelimit ${{ matrix.limit || 5400 }} || code=$?

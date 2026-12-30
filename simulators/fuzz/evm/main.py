@@ -5,8 +5,8 @@
   programs        everything else; two clients that differ are a finding, and the smallest
                   program that still shows the same difference is saved
 
-Settings: cases=300, seconds=0 (no limit), first=0, replay=FILE, live=yes, batch=50 (calls in one request, 1: no batches).
-For a long run: --set cases=1000000000 --set seconds=10800
+Settings: cases=300 (no limit if only seconds is given), seconds=0 (no limit), first=0, replay=FILE, live=yes, batch=50 (calls in one request, 1: no batches).
+For a long run: --set seconds=10800
 Only clients that neo started are fuzzed. A running node needs --set live=yes: ask its owner.
 """
 import concurrent.futures, contextlib, hashlib, itertools, json, statistics, time
@@ -15,7 +15,8 @@ from simlib import Fail, NotApplicable, NotTested, RPCError, Simulation, Transpo
 from simlib.targets import running
 
 sim = Simulation()
-CASES, SECONDS, FIRST = sim.setting("cases", 300), sim.setting("seconds", 0.0), sim.setting("first", 0)
+SECONDS, FIRST = sim.setting("seconds", 0.0), sim.setting("first", 0)
+CASES = sim.setting("cases", 1 << 40 if SECONDS else 300)
 BATCH = max(1, sim.setting("batch", 50))
 LIVE, REPLAY = sim.setting("live", "no") == "yes", sim.setting("replay", "")
 SENDER = "0x" + hashlib.sha256(b"neo fuzz sender").hexdigest()[:40]        # nonce 0 everywhere
