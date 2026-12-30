@@ -44,8 +44,7 @@ jobs:
           # --- XDPoS under faults, with other faults every night
           - {name: xdpos-1, args: "--sim ^xdpos/(chaos|p2p|twins)$ --client xdc --sim.parallelism 1", seed: 1}
           - {name: xdpos-2, args: "--sim ^xdpos/chaos$ --client xdc --sim.parallelism 1", seed: 2}
-          # --- networks with consensus clients
-          - {name: consensus-dencun, args: "--sim ^hive/eth2/dencun$ --client go-ethereum,lighthouse-bn,lighthouse-vc --hive.clients", lighthouse: v5.1.3, limit: 18000}
+          # --- networks with consensus clients. hive's "dencun" is left out: it sends blobs in a format that geth no longer takes
           - {name: consensus-withdrawals, args: "--sim ^hive/eth2/withdrawals$ --client go-ethereum,lighthouse-bn,lighthouse-vc --hive.clients", lighthouse: v5.1.3, limit: 18000}
     steps:
       - uses: actions/checkout@v4

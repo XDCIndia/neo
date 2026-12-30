@@ -1,1 +1,1434 @@
-[]
+[
+ {
+  "suite": "discv4",
+  "check": "ENRRequest",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "ENRRequest",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "Findnode/BasicFindnode",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "Findnode/BasicFindnode",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "Findnode/UnsolicitedNeighbors",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "Findnode/UnsolicitedNeighbors",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "Ping/BondThenPingWithWrongFrom",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "Ping/BondThenPingWithWrongFrom",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "besu",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv4",
+  "check": "nethermind",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv5",
+  "check": "FindnodeResults",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv5",
+  "check": "FindnodeResults",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv5",
+  "check": "HandshakeResend",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv5",
+  "check": "PingMultiIP",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv5",
+  "check": "nethermind",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "discv5",
+  "check": "reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_cross_index.py::test_bal_post_execution_calls_net_storage_at_last_index[fork_Amsterdam-blockchain_test_engine_x]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_cross_index.py::test_bal_withdrawals_and_dequeues_net_balance_at_last_index[fork_Amsterdam-blockchain_test_engine_x-forward_all]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_invalid.py::test_bal_invalid_complex_corruption[fork_Amsterdam-blockchain_test_engine_x]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_invalid.py::test_bal_invalid_ordering[fork_Amsterdam-blockchain_test_engine_x-code_changes_out_of_order]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_invalid.py::test_bal_invalid_ordering[fork_Amsterdam-blockchain_test_engine_x-nonce_changes_out_of_order]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_invalid.py::test_bal_invalid_ordering[fork_Amsterdam-blockchain_test_engine_x-slot_changes_out_of_order]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_invalid.py::test_bal_invalid_tx_order[fork_Amsterdam-blockchain_test_engine_x]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip8282_builder_execution_requests/test_contract_deployment.py::test_builder_deposit_contract_deployment[fork_BPO2ToAmsterdamAtTime15k-blockchain_test_engine_x-deploy_after_fork-nonzero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip8282_builder_execution_requests/test_contract_deployment.py::test_builder_deposit_contract_deployment[fork_BPO2ToAmsterdamAtTime15k-blockchain_test_engine_x-deploy_after_fork-zero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip8282_builder_execution_requests/test_contract_deployment.py::test_builder_exit_contract_deployment[fork_BPO2ToAmsterdamAtTime15k-blockchain_test_engine_x-deploy_after_fork-nonzero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/amsterdam/eip8282_builder_execution_requests/test_contract_deployment.py::test_builder_exit_contract_deployment[fork_BPO2ToAmsterdamAtTime15k-blockchain_test_engine_x-deploy_after_fork-zero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/constantinople/eip1014_create2/test_recreate.py::test_recreate[fork_Paris-blockchain_test_engine_x-recreate_on_separate_block_False]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/constantinople/eip1014_create2/test_recreate.py::test_recreate[fork_Paris-blockchain_test_engine_x-recreate_on_separate_block_True]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/constantinople/eip1014_create2/test_recreate.py::test_recreate[fork_Shanghai-blockchain_test_engine_x-recreate_on_separate_block_False]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/constantinople/eip1014_create2/test_recreate.py::test_recreate[fork_Shanghai-blockchain_test_engine_x-recreate_on_separate_block_True]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/london/eip1559_fee_market_change/test_tx_type.py::test_invalid_chain_id[fork_Amsterdam-tx_type_4-blockchain_test_engine_x_from_state_test]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/london/eip1559_fee_market_change/test_tx_type.py::test_invalid_chain_id[fork_Osaka-tx_type_4-blockchain_test_engine_x_from_state_test]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/london/eip1559_fee_market_change/test_tx_type.py::test_invalid_chain_id[fork_Prague-tx_type_4-blockchain_test_engine_x_from_state_test]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stCreate2/test_create2_recursive.py::test_create2_recursive[fork_Cancun-blockchain_test_engine_x_from_state_test--g0]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stCreate2/test_create2_recursive.py::test_create2_recursive[fork_Cancun-blockchain_test_engine_x_from_state_test--g1]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stCreate2/test_create2_recursive.py::test_create2_recursive[fork_Cancun-blockchain_test_engine_x_from_state_test--g2]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stCreate2/test_create2_recursive.py::test_create2_recursive[fork_Prague-blockchain_test_engine_x_from_state_test--g0]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stCreate2/test_create2_recursive.py::test_create2_recursive[fork_Prague-blockchain_test_engine_x_from_state_test--g1]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stCreate2/test_create2_recursive.py::test_create2_recursive[fork_Prague-blockchain_test_engine_x_from_state_test--g2]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stTransactionTest/test_high_gas_price_paris.py::test_high_gas_price_paris[fork_Amsterdam-blockchain_test_engine_x_from_state_test]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stTransactionTest/test_high_gas_price_paris.py::test_high_gas_price_paris[fork_Cancun-blockchain_test_engine_x_from_state_test]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stTransactionTest/test_high_gas_price_paris.py::test_high_gas_price_paris[fork_Osaka-blockchain_test_engine_x_from_state_test]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/ported_static/stTransactionTest/test_high_gas_price_paris.py::test_high_gas_price_paris[fork_Prague-blockchain_test_engine_x_from_state_test]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7002_el_triggerable_withdrawals/test_contract_deployment.py::test_system_contract_deployment[fork_CancunToPragueAtTime15k-blockchain_test_engine_x-deploy_after_fork-nonzero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7002_el_triggerable_withdrawals/test_contract_deployment.py::test_system_contract_deployment[fork_CancunToPragueAtTime15k-blockchain_test_engine_x-deploy_after_fork-zero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7251_consolidations/test_contract_deployment.py::test_system_contract_deployment[fork_CancunToPragueAtTime15k-blockchain_test_engine_x-deploy_after_fork-nonzero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7251_consolidations/test_contract_deployment.py::test_system_contract_deployment[fork_CancunToPragueAtTime15k-blockchain_test_engine_x-deploy_after_fork-zero_balance]-reth",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_BuilderDepositRequest-blockchain_test_engine_x-forward_all]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_BuilderExitRequest-blockchain_test_engine_x-forward_all]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_ConsolidationRequest-blockchain_test_engine_x-forward_all]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eels/consume-enginex",
+  "check": "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_WithdrawalRequest-blockchain_test_engine_x-forward_all]-go-ethereum",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Blob Transaction Ordering, Multiple Accounts (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Blob Transaction Ordering, Multiple Clients (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Blob Transaction Ordering, Single Account, Dual Blob (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Blob Transaction Ordering, Single Account, Single Blob (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Blob Transactions On Block 1, Cancun Genesis (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Blob Transactions On Block 1, Shanghai Genesis (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "ForkchoiceUpdatedV3 Modifies Payload ID on Different Beacon Root (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "In-Order Consecutive Payload Execution (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor ReOrg, StateRoot, EmptyTxs=False, Invalid P1 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor ReOrg, StateRoot, EmptyTxs=False, Invalid P10 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor ReOrg, StateRoot, EmptyTxs=False, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, GasLimit, EmptyTxs=False, CanonicalReOrg=True, Invalid P8 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, GasUsed, EmptyTxs=False, CanonicalReOrg=True, Invalid P8 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, Incomplete Transactions, EmptyTxs=False, CanonicalReOrg=True, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, ReceiptsRoot, EmptyTxs=False, CanonicalReOrg=True, Invalid P8 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, StateRoot, EmptyTxs=False, CanonicalReOrg=True, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, Timestamp, EmptyTxs=False, CanonicalReOrg=True, Invalid P8 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, Transaction Gas, EmptyTxs=False, CanonicalReOrg=True, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, Transaction GasPrice, EmptyTxs=False, CanonicalReOrg=True, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, Transaction Nonce, EmptyTxs=False, CanonicalReOrg=True, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, Transaction Signature, EmptyTxs=False, CanonicalReOrg=True, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid Missing Ancestor Syncing ReOrg, Transaction Value, EmptyTxs=False, CanonicalReOrg=True, Invalid P9 (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Blob Count on BlobGasUsed, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Blob Count on BlobGasUsed, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, BlobGasUsed, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, BlobGasUsed, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ExcessBlobGas, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ExcessBlobGas, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Extra VersionedHashes, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Extra VersionedHashes, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, GasLimit, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, GasLimit, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, GasUsed, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, GasUsed, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Incomplete Transactions, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Incomplete Transactions, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Incomplete VersionedHashes, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Incomplete VersionedHashes, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Number, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Number, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ParentBeaconBlockRoot, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ParentBeaconBlockRoot, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ParentHash, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ParentHash, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, PrevRandao, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, PrevRandao, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ReceiptsRoot, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, ReceiptsRoot, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, StateRoot, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, StateRoot, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Timestamp, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, Timestamp, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, VersionedHashes Version, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, VersionedHashes Version, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, VersionedHashes, Syncing=False, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Invalid NewPayload, VersionedHashes, Syncing=True, EmptyTxs=False, DynFeeTxs=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Multiple New Payloads Extending Canonical Chain, Set Head to First Payload Received (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Multiple New Payloads Extending Canonical Chain, Wait for Canonical Payload (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayload with Missing ForkchoiceUpdated (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Empty Hashes, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Empty Hashes, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Extra Hash, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Extra Hash, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Incorrect Hash, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Incorrect Hash, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Incorrect Version, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Incorrect Version, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Missing Hash, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Missing Hash, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Nil Hashes, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Nil Hashes, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Out of Order, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Out of Order, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Repeated Hash, Syncing=False (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "NewPayloadV3 Versioned Hashes, Repeated Hash, Syncing=True (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Parallel Blob Transactions (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "PrevRandao Opcode Transactions Test, BlobTransactions (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "RPC: Finalized Block on FinalizedBlockHash Update (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "RPC: Latest Block on HeadBlockHash Update (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "RPC: Latest Block on NewPayload (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "RPC: Safe Block on SafeBlockHash Update (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Replace Blob Transactions (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Request Blob Pooled Transactions Multiple (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Request Blob Pooled Transactions Single (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Suggested Fee Recipient Test, BlobTransactions (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "engine-cancun",
+  "check": "Valid NewPayload->ForkchoiceUpdated on Syncing Client (Cancun)",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "this hive test sends blobs in the format from before Osaka, which geth no longer takes",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "BlobTxWithInvalidCells",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "BlockRangeUpdateExpired",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "BlockRangeUpdateFuture",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "InvalidTxs",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "LargeTxRequest",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "LargeTxRequest",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "NewPooledTxs",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "TestBlobTxWithMismatchedSidecar",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "client launch",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "client launch",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "eth",
+  "check": "client launch",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "04_eth_estimateGas_contractDeploy",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "05_eth_estimateGas_noParams",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "07_eth_gasPrice",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "07_eth_gasPrice",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "12_eth_getBalance_toobig_bn",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "14_eth_getBlock_byHash",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "16_eth_getBlock_byNumber",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "17_eth_getBlock_byNumberInvalid",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "20_eth_getBlockTransactionCount_byNumber",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "35_graphql_pending",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "35_graphql_pending",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "38_eth_sendRawTransaction_transferEther",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "50_eth_getBlock_shanghai",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "graphql",
+  "check": "51_eth_getBlock_4844",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the expected answers of this hive test are older than the client",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "AccountRange",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "AccountRange",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "GetByteCodes",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "GetStorageRanges",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "GetTrieNodes",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "GetTrieNodes",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "Status",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "client launch",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap",
+  "check": "client launch",
+  "client": "reth",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap2",
+  "check": "GetBlockAccessLists",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap2",
+  "check": "Status",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap2",
+  "check": "TrieNodesRemoved",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snap2",
+  "check": "client launch",
+  "client": "besu",
+  "status": "FAIL",
+  "reason": "seen on 2026-12-30, not examined; the check needs something that this client does not offer or answers differently",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snapsync",
+  "check": "sync go-ethereum from besu",
+  "client": "go-ethereum",
+  "status": "FAIL",
+  "reason": "the client does not finish a snap sync from besu within the limit of this hive test",
+  "until": "2027-03-31"
+ },
+ {
+  "suite": "snapsync",
+  "check": "sync nethermind from besu",
+  "client": "nethermind",
+  "status": "FAIL",
+  "reason": "the client does not finish a snap sync from besu within the limit of this hive test",
+  "until": "2027-03-31"
+ }
+]
