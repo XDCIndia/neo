@@ -134,18 +134,44 @@ G2 = "".join("%064x" % x for x in (
 
 
 def bn_mul(k, p=(1, 2)):
-    def add(a, b):
-        if a is None or b is None:
-            return a or b
-        if a[0] == b[0] and (a[1] + b[1]) % BN == 0:
-            return None
-        m = (3 * a[0] ** 2 * pow(2 * a[1], -1, BN) if a[0] == b[0] else (b[1] - a[1]) * pow(b[0] - a[0], -1, BN)) % BN
-        x = (m * m - a[0] - b[0]) % BN
-        return x, (m * (a[0] - x) - a[1]) % BN
-    out = None
-    while k:
-        out, p, k = add(out, p) if k & 1 else out, add(p, p), k >> 1
-    return out
+    """k * p on alt_bn128, in Jacobian coordinates: one division at the end instead of one for each step."""
+    q = BN
+    if not k or not p:
+        return None
+    x, y = p
+    X, Y, Z = 0, 1, 0
+    for bit in bin(k)[2:]:
+        if Z:                                     # double
+            a, b = X * X % q, Y * Y % q
+            c = b * b % q
+            d, e = 2 * ((X + b) ** 2 - a - c) % q, 3 * a
+            X, Y, Z = (e * e - 2 * d) % q, 0, 2 * Y * Z % q
+            Y = (e * (d - X) - 8 * c) % q
+        if bit == "0":
+            continue
+        if not Z:                                 # add p
+            X, Y, Z = x, y, 1
+            continue
+        z2 = Z * Z % q
+        h, r = (x * z2 - X) % q, (y * z2 * Z - Y) % q
+        if not h:
+            if r:
+                X, Y, Z = 0, 1, 0
+                continue
+            a, b = x * x % q, y * y % q           # the same point: double p itself
+            c = b * b % q
+            d, e = 2 * ((x + b) ** 2 - a - c) % q, 3 * a
+            X, Z = (e * e - 2 * d) % q, 2 * y % q
+            Y = (e * (d - X) - 8 * c) % q
+            continue
+        h2 = h * h % q
+        h3, v = h2 * h % q, X * h2 % q
+        X, Z = (r * r - h3 - 2 * v) % q, Z * h % q
+        Y = (r * (v - X) - Y * h3) % q
+    if not Z:
+        return None
+    i = pow(Z, -1, q)
+    return X * i * i % q, Y * i * i * i % q
 
 
 def bn_bytes(p):

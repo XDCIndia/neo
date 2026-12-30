@@ -1,0 +1,1 @@
+{"description": "A dishonest peer on a private XDPoS network: wrong handshakes, broken messages, forged votes and certificates", "run": ["python3", "main.py"]}

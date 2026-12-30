@@ -69,6 +69,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `xdpos/switch` | The live move from XDPoS V1 to V2 at block 900, in minutes |
 | `xdpos/chaos` | Random partitions, slow links, pauses and crashes under load, from a seed that repeats them |
 | `xdpos/twins` | Two nodes with one validator key: a Byzantine validator without a changed client |
+| `xdpos/p2p` | A dishonest peer: wrong handshakes, broken messages, forged votes, timeouts and certificates |
 | `xdpos/sync` | Clients that join late, each from one peer, in every pair |
 | `xdpos/playbook` | [Test plans in JSON](docs/playbooks.md) |
 | `ethereum/engine` | Engine API: every client builds blocks, all others must accept them; bad payloads must fail |
@@ -106,12 +107,16 @@ The process and endpoint drivers have been run with real clients. Docker, hive's
 clients run in [CI](.github/workflows/ci.yml), which publishes the matrix of each run. Failures that are known stand in
 `.github/known-failures.json`; only a new one turns CI red.
 
+The [nightly run](.github/workflows/nightly.yml) holds the long tests: the official EELS tests of all forks, hive's `devp2p`,
+`engine`, `sync`, `graphql` and `rpc-compat`, networks with consensus clients, and hours of fuzzing with other programs every night.
+
 Limits that you should know:
 
 - Slow and one-way links need the process driver. With Docker, `xdpos/chaos` leaves those faults out and says so.
-- The tests of `ethereum/rpc-compat` that contain a JavaScript program are `NOT TESTED`. hive runs them.
+- The tests of `ethereum/rpc-compat` that contain a JavaScript program are `NOT TESTED` there. The nightly run gets them from hive's simulator.
 - `features/public` has not been run with a funded account.
-- Not covered: devp2p messages, blob transactions with their blobs, and consensus clients.
+- hive's own simulators cover devp2p on Ethereum and consensus clients. NEO's own peer-to-peer tests are for XDPoS only.
+- `fuzz/evm` goes through the RPC. A fuzzer inside the client's EVM, such as goevmlab, is faster.
 
 ## Documentation
 

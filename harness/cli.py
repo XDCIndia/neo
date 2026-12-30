@@ -3,7 +3,7 @@ import argparse, json, os, re, secrets, signal, subprocess, sys, tempfile, threa
 
 from . import compare, fixtures, inventory, report, status, view
 from .api import Manager, serve
-from .drivers import DockerDriver, EndpointDriver, LaunchError, ProcessDriver, choose
+from .drivers import DockerDriver, EndpointDriver, LaunchError, ProcessDriver, choose, tail
 from .inventory import ConfigError, ROOT, public_url
 
 
@@ -54,6 +54,7 @@ def options(argv):
     a("--sim.limit", dest="limit", default="", help="only run matching tests: suite/test, both regular expressions")
     a("--sim.parallelism", dest="parallelism", type=int, default=4, help="clients tested at the same time (default 4)")
     a("--hive", default="", metavar="DIR", help="checkout of ethereum/hive: adds its simulators (as hive/...) and its clients")
+    a("--hive.clients", dest="hive_clients", action="store_true", help="take a client from the hive checkout even if neo has its own definition")
     a("--sim.buildarg", dest="buildargs", action="append", default=[], metavar="NAME=VALUE", help="build argument for simulator images")
     a("--set", dest="settings", action="append", default=[], metavar="NAME=VALUE", help="setting for the simulator, such as cases=500 (docs/simulators.md)")
     a("--sim.randomseed", dest="seed", type=int, default=0)
@@ -75,7 +76,7 @@ def options(argv):
 
 def run(argv):
     o = options(argv)
-    inventory.use_hive(o.hive)
+    inventory.use_hive(o.hive, o.hive_clients)
     if any("=" not in b for b in o.buildargs + o.settings):
         raise ConfigError("--sim.buildarg and --set need NAME=VALUE")
     clients, sim_cfg, ref = [], {}, o.reference
@@ -231,6 +232,8 @@ def run_simulator(sim, cfg, o, clients, drivers, logdir, ref):
             except subprocess.TimeoutExpired:
                 proc.kill()
         manager.shutdown(why)
+        if not ok and not any(s in status.BAD for s in manager.statuses):
+            manager.crashed(f"{why}\n--- end of its log ---\n{tail(log_path)}")
         server.shutdown()
         server.server_close()
     if not ok:

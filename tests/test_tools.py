@@ -117,6 +117,10 @@ class Compare(unittest.TestCase):
         self.assertEqual(compare.compare(old, new, known, "2026-12-30"), {
             "new failure": [k("a")], "expired": [k("f")], "less sure": [k("e")], "vanished": [k("d")],
             "still failing": [k("b")], "known": [k("g")], "fixed": [k("c")]})
+        bad = {k("t"): "ERROR"}                  # ran out of time: the known FAIL does not excuse that
+        row = {"suite": "s", "check": "t", "client": "x", "status": "FAIL"}
+        self.assertEqual(compare.compare({}, bad, [row]), {"new failure": [k("t")]})
+        self.assertEqual(compare.compare({}, bad, [{**row, "status": ["FAIL", "ERROR"]}]), {"known": [k("t")]})
 
 
 class Viewer(unittest.TestCase):

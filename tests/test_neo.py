@@ -24,14 +24,16 @@ class MockNode:
         class H(BaseHTTPRequestHandler):
             def do_POST(self):
                 q = json.loads(self.rfile.read(int(self.headers["content-length"])))
-                r = node.replies.get(q["method"], {"code": -32601, "message": "method not found"})
-                r = r(*q["params"]) if callable(r) else r
-                key = "error" if isinstance(r, dict) and "code" in r else "result"
-                data = json.dumps({"jsonrpc": "2.0", "id": q["id"], key: r}).encode()
+                data = json.dumps([self.one(x) for x in q] if isinstance(q, list) else self.one(q)).encode()
                 self.send_response(200)
                 self.send_header("content-length", str(len(data)))
                 self.end_headers()
                 self.wfile.write(data)
+
+            def one(self, q):
+                r = node.replies.get(q["method"], {"code": -32601, "message": "method not found"})
+                r = r(*q["params"]) if callable(r) else r
+                return {"jsonrpc": "2.0", "id": q["id"], "error" if isinstance(r, dict) and "code" in r else "result": r}
 
             def log_message(self, *a):
                 pass
@@ -134,11 +136,13 @@ class Pieces(unittest.TestCase):
             self.addCleanup(inventory.use_hive, "")
             inventory.use_hive(d)
             self.assertEqual([s.name for s in inventory.simulators("^hive/")], ["hive/a/b"])
-            self.assertEqual(inventory.hive_client_names(), ["reth"])            # not a beacon node, not neo's own geth
+            self.assertEqual(inventory.hive_client_names(), ["reth", "teku"])    # not neo's own geth
             self.assertEqual(inventory.load_client("reth", "v1").roles, ["eth1", "eth1_snap", "engine"])
             self.assertFalse(inventory.load_client("go-ethereum").spec.get("hive"))
-            with self.assertRaises(inventory.ConfigError):
-                inventory.load_client("teku")
+            self.assertEqual(inventory.load_client("teku").roles, ["beacon"])    # the engine role is for execution clients
+            inventory.use_hive(d, first=True)
+            self.assertTrue(inventory.load_client("go-ethereum").spec.get("hive"))
+            inventory.use_hive(d)
             with self.assertRaises(inventory.ConfigError):
                 inventory.use_hive(os.path.join(d, "clients"))
 
@@ -204,7 +208,7 @@ class Pieces(unittest.TestCase):
         def fake(*a, **k):
             calls.append(a)
             out = {"create": b"c" * 64 + b"\n", "port": b"127.0.0.1:4000\n", "inspect": b'{"bridge":{"IPAddress":"172.17.0.2"}}'}
-            return mock.Mock(stdout=out.get(a[0], b""), returncode=0)
+            return mock.Mock(stdout=b"true" if "{{.State.Running}}" in a else out.get(a[0], b""), returncode=0)
         c = inventory.load_client("go-ethereum")
         c.image = "img"
         with mock.patch.object(drivers, "docker", fake), mock.patch.object(drivers.subprocess, "Popen"), tempfile.TemporaryDirectory() as d:
@@ -222,7 +226,7 @@ class Fuzz(unittest.TestCase):
             self.addCleanup(n.close)
         with tempfile.TemporaryDirectory() as d, open(os.devnull, "w") as null, mock.patch("sys.stdout", null), mock.patch("sys.stderr", null):
             code = cli.main(["--sim", "fuzz/evm", "--client", ",".join(f"c{i}={n.url}" for i, n in enumerate(nodes)), "--set", "live=yes",
-                             "--set", f"cases={cases}", "--sim.limit", "/" + only, "--results-root", d])
+                             "--set", f"cases={cases}", *(x for k, v in more.items() for x in ("--set", f"{k}={v}")), "--sim.limit", "/" + only, "--results-root", d])
             docs = [doc for _, doc in report.load(d)]
         self.docs = {t["name"]: t["summaryResult"] for doc in docs for t in doc["testCases"].values()}
         return code
@@ -233,6 +237,11 @@ class Fuzz(unittest.TestCase):
 
     def test_equal_clients_agree(self):
         self.assertEqual(self.fuzz(["", ""], 25), 0, self.docs)
+
+    def test_batches_find_what_single_calls_find(self):
+        for batch in (1, 7):
+            self.assertEqual(self.fuzz(["", "storage"], 40, "^programs$", batch=batch), 1, batch)
+            self.assertIn("different findings in 40 programs", self.docs["programs (c0, c1)"]["details"], self.docs)
 
     def test_oracle_blames_the_wrong_client(self):
         self.assertEqual(self.fuzz(["", "byte", "modexp"], 60, "arithmetic|precompiles"), 1)
@@ -324,7 +333,11 @@ class Runs(unittest.TestCase):
             m.network(sid, "n1", "connect", "simulation")
         m.sim_node = object()
         m.network(sid, "n1", "connect", "simulation")
-        docker.connect.assert_called_once_with("n1", m.sim_node)
+        docker.connect.assert_called_once_with(f"{sid}-n1", m.sim_node)
+        other = m.start_suite({"name": "y"})
+        m.network(other, "n1", "create")             # the same name in another suite is another network
+        m.end_suite(sid)
+        docker.remove_network.assert_called_once_with(f"{sid}-n1")
 
     def test_a_client_that_did_not_start_is_a_failure(self):
         from harness import report
@@ -350,6 +363,21 @@ class Runs(unittest.TestCase):
         self.assertEqual(code, 1)
         res = docs[0]["testCases"].popitem()[1]["summaryResult"]
         self.assertEqual((res["status"], "code 3" in res["details"]), ("ERROR", True))
+
+    def test_a_simulator_that_ends_with_an_error_is_seen(self):
+        """All checks passed, but the simulator did not end well: that must not look like success."""
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "main.py"), "w") as f:
+                f.write("import sys\nfrom simlib import Simulation\ns = Simulation()\nwith s.suite('x') as x:\n"
+                        "    x.end_test(x.start_test('good'), 'PASS', '')\nprint('teardown broke')\nsys.exit(1)\n")
+            sim = inventory.Simulator("broken", d)
+            sim.spec = {"run": ["python3", "main.py"]}
+            with mock.patch.object(inventory, "simulators", lambda *a: [sim]):
+                code, docs = run_neo("--sim", "broken", "--client", "m=" + self.node().url)
+        self.assertEqual(code, 1)
+        got = {t["name"]: t["summaryResult"] for doc in docs for t in doc["testCases"].values()}
+        self.assertEqual({k: v["status"] for k, v in got.items()}, {"good": "PASS", "simulator ends without an error": "ERROR"})
+        self.assertIn("teardown broke", got["simulator ends without an error"]["details"])
 
     def test_viewer(self):
         with tempfile.TemporaryDirectory() as d:
