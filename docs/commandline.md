@@ -11,7 +11,8 @@ The options have the names that hive uses.
 | `--sim.limit suite/test` | Two regular expressions. The part before the first `/` selects suites |
 | `--sim.parallelism N` | Clients tested at the same time (default 4) |
 | `--sim.timelimit S` | Stop a simulator after S seconds. Its open tests become `ERROR` |
-| `--hive DIR` | A checkout of ethereum/hive. Adds its simulators, as `hive/<path>`, and its execution clients |
+| `--hive DIR` | A checkout of ethereum/hive. Adds its simulators, as `hive/<path>`, and its clients, also beacon nodes and validator clients |
+| `--hive.clients` | Take a client from the hive checkout even if NEO has its own definition |
 | `--sim.buildarg NAME=VALUE` | Build argument for simulator images, such as `tag=v20.0.2` for the EELS tests |
 | `--sim.randomseed N` | Seed for random tests. The same seed gives the same test |
 | `--set NAME=VALUE` | Setting for a simulator, see below |
@@ -60,9 +61,10 @@ The `clients.json` format of xcheck 0.1, from which NEO grew, still works if it 
 
 | Simulator | `--set` |
 |---|---|
-| `fuzz/evm` | `cases`, `seconds`, `first`, `replay=FILE`, `live=yes` (also fuzz nodes that NEO did not start) |
+| `fuzz/evm` | `cases`, `seconds`, `first`, `batch` (programs in one request), `replay=FILE`, `live=yes` (also fuzz nodes that NEO did not start) |
 | `xdpos/chaos` | `runs`, `schedule=FILE` (run a saved one again), `shrink=yes`, `network=FILE` |
 | `xdpos/twins`, `xdpos/sync`, `xdpos/playbook` | `network=FILE`; `blocks`; `plan=FILE` |
+| `xdpos/p2p` | `seconds` (time for finality to move again), `rounds` (broken messages of each kind), `network=FILE` |
 | `load/tx` | `count`, `per_second`, `max_pending`, `wallets`, `network=FILE` |
 | `load/rpc` | `rates=1,4,16,64`, `seconds`, `methods`, `max_p99` (ms), `live=yes` (at most 4 calls a second) |
 | `ethereum/reorg`, `ethereum/sync` | `depth`; `blocks` |
