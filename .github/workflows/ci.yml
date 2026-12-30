@@ -48,7 +48,7 @@ jobs:
           - name: xdpos
             args: --sim ^(smoke|features/.*|xdpos/(consensus|network|switch|sync))$ --client xdc --sim.parallelism 1
           - name: xdpos-faults
-            args: --sim ^(xdpos/(chaos|twins|playbook)|load/tx)$ --client xdc --sim.parallelism 1
+            args: --sim ^(xdpos/(chaos|twins|playbook|p2p)|load/tx)$ --client xdc --sim.parallelism 1
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4

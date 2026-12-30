@@ -1,5 +1,5 @@
 """Reading XDPoS V2 data. See the XDC client's core/types/consensus_v2.go for the layout."""
-from . import Fail, RPCError, num
+from . import Fail, RPCError, expect, num
 from .eth import keccak, recover, rlp, unrlp
 
 
@@ -58,3 +58,17 @@ def committed(node):
         if "not found" in e.message:
             return 0
         raise
+
+
+def honest(blocks, committee, jump):
+    """Every certificate holds a quorum of committee members and nobody else, and the round never leaps."""
+    from .history import quorum
+    committee, rounds = {addr(a) for a in committee}, []
+    for b in blocks:
+        c, n = Certificate(b), num(b["number"])
+        who = {addr(s) if s else "nobody" for s in c.signers()}
+        expect(not who - committee, f"the certificate in block {n} has signatures of {', '.join(sorted(who - committee))}, not in the committee")
+        expect(len(who) >= quorum(len(committee)), f"the certificate in block {n} has only {len(who)} different signers")
+        rounds.append(c.block_round)
+    expect(max(rounds) < rounds[0] + jump, f"the round jumped from {rounds[0]} to {max(rounds)}: a forged certificate was believed")
+    return f"blocks {num(blocks[0]['number'])} to {num(blocks[-1]['number'])} have honest certificates, rounds {rounds[0]} to {max(rounds)}"

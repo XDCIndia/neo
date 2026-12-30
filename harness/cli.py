@@ -3,7 +3,7 @@ import argparse, json, os, re, secrets, signal, subprocess, sys, tempfile, threa
 
 from . import compare, fixtures, inventory, report, status, view
 from .api import Manager, serve
-from .drivers import DockerDriver, EndpointDriver, LaunchError, ProcessDriver, choose
+from .drivers import DockerDriver, EndpointDriver, LaunchError, ProcessDriver, choose, tail
 from .inventory import ConfigError, ROOT, public_url
 
 
@@ -232,6 +232,8 @@ def run_simulator(sim, cfg, o, clients, drivers, logdir, ref):
             except subprocess.TimeoutExpired:
                 proc.kill()
         manager.shutdown(why)
+        if not ok and not any(s in status.BAD for s in manager.statuses):
+            manager.crashed(f"{why}\n--- end of its log ---\n{tail(log_path)}")
         server.shutdown()
         server.server_close()
     if not ok:

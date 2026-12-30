@@ -5,16 +5,18 @@
   programs        everything else; two clients that differ are a finding, and the smallest
                   program that still shows the same difference is saved
 
-Settings: cases=300, seconds=0 (no limit), first=0, replay=FILE, live=yes.
+Settings: cases=300, seconds=0 (no limit), first=0, replay=FILE, live=yes, batch=50 (calls in one request, 1: no batches).
+For a long run: --set cases=1000000000 --set seconds=10800
 Only clients that neo started are fuzzed. A running node needs --set live=yes: ask its owner.
 """
-import contextlib, hashlib, json, statistics, time
+import concurrent.futures, contextlib, hashlib, itertools, json, statistics, time
 
-from simlib import Fail, NotApplicable, NotTested, RPCError, Simulation, TransportError, Unclear, evmgen, rpc_call, wait_until
+from simlib import Fail, NotApplicable, NotTested, RPCError, Simulation, TransportError, Unclear, evmgen, post, rpc_call, wait_until
 from simlib.targets import running
 
 sim = Simulation()
 CASES, SECONDS, FIRST = sim.setting("cases", 300), sim.setting("seconds", 0.0), sim.setting("first", 0)
+BATCH = max(1, sim.setting("batch", 50))
 LIVE, REPLAY = sim.setting("live", "no") == "yes", sim.setting("replay", "")
 SENDER = "0x" + hashlib.sha256(b"neo fuzz sender").hexdigest()[:40]        # nonce 0 everywhere
 with open("../../features/evm/probes.json", encoding="utf-8") as f:
@@ -26,11 +28,14 @@ class Dead(Exception):
     pass
 
 
+def call(code):
+    return [{"from": SENDER, "gas": hex(evmgen.CALL_GAS), "data": "0x" + code.hex()}, "latest"]
+
+
 def ask(node, code, wait=20):
     """The return data, or the kind of error. The words of an error differ between clients."""
-    tx = {"from": SENDER, "gas": hex(evmgen.CALL_GAS), "data": "0x" + code.hex()}
     try:
-        return rpc_call(node.url, "eth_call", [tx, "latest"], timeout=30, tries=1)
+        return rpc_call(node.url, "eth_call", call(code), timeout=30, tries=1)
     except RPCError as e:
         if e.no_method:
             raise
@@ -44,6 +49,37 @@ def ask(node, code, wait=20):
         if wait_until(lambda: node.rpc("eth_chainId"), 20):
             return "timeout" if "timed out" in str(e) else "dropped"
         raise Dead(f"{node.name} died: {e}")
+
+
+def ask_many(node, codes):
+    """The replies to all codes in one request. None where only a single call can tell what is going on."""
+    out = [None] * len(codes)
+    try:
+        got = post(node.url, [{"jsonrpc": "2.0", "id": i, "method": "eth_call", "params": call(c)} for i, c in enumerate(codes)], timeout=60, tries=1)
+    except TransportError:
+        return out
+    for r in got if isinstance(got, list) else ():
+        if isinstance(r, dict) and isinstance(r.get("id"), int) and 0 <= r["id"] < len(out):
+            err = r.get("error")
+            if isinstance(r.get("result"), str):
+                out[r["id"]] = r["result"]
+            elif isinstance(err, dict) and err.get("code") == -32000 or isinstance(err, dict) and "revert" in str(err.get("message")).lower():
+                out[r["id"]] = None if "time" in str(err.get("message")).lower() else "rejected"
+    return out
+
+
+def suspects(nodes, cases, pool):
+    """The cases on which the clients may differ. All clients work at the same time, on many cases in one request."""
+    while True:
+        part = list(itertools.islice(cases, BATCH))
+        if not part:
+            return
+        if BATCH == 1:
+            yield part, part
+            continue
+        codes = [evmgen.harness(genes) for _, genes in part]
+        replies = list(pool.map(lambda n: ask_many(n, codes), nodes))
+        yield part, [c for c, *got in zip(part, *replies) if None in got or any(g != got[0] for g in got)]
 
 
 def words(reply):
@@ -142,16 +178,24 @@ def without(genes, odd):
 def programs(nodes, ops, pre, state):
     if len(nodes) < 2:
         raise NotApplicable("needs two clients")
+    if "odd" not in state and not REPLAY:          # --sim.limit left that check out, but its answer is needed here
+        with contextlib.suppress(Unclear):
+            gas_rules(nodes, ops, pre, state)
     if REPLAY:
         with open(REPLAY, encoding="utf-8") as f:
             cases = [(-1, json.load(f)["genes"])]
     else:
         cases = ((i, without(evmgen.Gen(sim.seed, i, ops, pre).genes(), state.get("odd", ()))) for i in range(FIRST, FIRST + CASES))
     end, found, done = time.time() + (SECONDS or 1e9), {}, 0
-    for i, genes in cases:
+    started, pool = time.time(), concurrent.futures.ThreadPoolExecutor(len(nodes))
+    todo = ((n, case) for part, odd in suspects(nodes, iter(cases), pool) for n, case in [(len(part), None), *((0, c) for c in odd)])
+    for n, case in todo:
         if time.time() > end or len(found) >= 5:
             break
-        done += 1
+        done += n
+        if not case:
+            continue
+        i, genes = case
         try:
             diff = compare(nodes, genes)
             if not diff or compare(nodes, genes) != diff:      # must happen twice
@@ -165,10 +209,11 @@ def programs(nodes, ops, pre, state):
             continue
         found[key] = 1
         report(nodes, i, genes, small, diff)
-    state["done"] = done
+    pool.shutdown()
+    state["done"], rate = done, done / max(0.001, time.time() - started)
     if found:
         raise Fail(f"{len(found)} different findings in {done} programs, seed {sim.seed}; each has a check of its own")
-    return f"{done} programs gave the same result, seed {sim.seed}, cases from {FIRST}; opcodes of newer forks: {', '.join(ops) or 'none'}; {len(pre)} newer precompiles"
+    return f"{done} programs gave the same result ({rate:.0f} in a second), seed {sim.seed}, cases from {FIRST}; opcodes of newer forks: {', '.join(ops) or 'none'}; {len(pre)} newer precompiles"
 
 
 def report(nodes, i, genes, small, diff):

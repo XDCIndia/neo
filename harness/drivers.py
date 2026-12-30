@@ -243,6 +243,8 @@ class DockerNode(Node):
     def find(self):
         out = docker("inspect", "-f", "{{json .NetworkSettings.Networks}}", self.cid).stdout
         self.ip = json.loads(out)["bridge"]["IPAddress"]
+        if not self.alive():
+            raise LaunchError("client exited during startup")
         host = lambda p: docker("port", self.cid, str(p)).stdout.decode().splitlines()[0].strip()
         self.rpc, self.engine = "http://" + host(8545), "http://" + host(8551)
 

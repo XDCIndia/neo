@@ -124,8 +124,18 @@ class Manager:
         if any(not t.result for t in s.tests.values()):
             raise APIError(400, "suite still has running test cases")
         self.write(s)
+        self.drop_networks(s)
         with self.lock:
             del self.suites[s.id]
+
+    def drop_networks(self, s):
+        """hive removes what a suite leaves behind. The simulator itself may still be connected."""
+        for name in list(s.networks):
+            for action in (("disconnect", "simulation"), ("remove", None)) if self.sim_node else (("remove", None),):
+                try:
+                    self.network(s.id, name, *action)
+                except (APIError, LaunchError):
+                    pass
 
     def write(self, s):
         took_part = {i["name"] for t in s.tests.values() for i in t.info.values()}
@@ -157,12 +167,16 @@ class Manager:
                     except APIError:
                         pass
             self.write(s)
-            for name in list(s.networks):
-                try:
-                    self.network(s.id, name, "remove")
-                except (APIError, LaunchError):
-                    pass
+            self.drop_networks(s)
         self.suites.clear()
+
+    def crashed(self, why):
+        """The simulator ended with an error that none of its checks shows: write that down as one."""
+        sid = self.start_suite({"name": self.sim_name, "description": "The simulator itself."})
+        tid = self.start_test(sid, {"name": "simulator ends without an error"})
+        self.checks -= 1                          # not a check of a client
+        self.end_test(sid, tid, {"status": status.ERROR, "details": why})
+        self.end_suite(sid)
 
     # -- clients
     def start_node(self, sid, tid, config, files):
@@ -187,7 +201,7 @@ class Manager:
         rel = f"{client.name}/client-{secrets.token_hex(6)}.log"
         path = os.path.join(self.logdir, client.name, os.path.basename(rel))
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        node = self.drivers[client.driver].start(client, env, files, networks, path, self.launch_timeout)
+        node = self.drivers[client.driver].start(client, env, files, [self.net(sid, x) for x in networks], path, self.launch_timeout)
         node.log = rel if client.driver != "endpoint" else ""
         with self.lock:
             late = t.result is not None
@@ -226,6 +240,11 @@ class Manager:
         with self.lock:
             t.shared[nid], t.info[nid] = n, self.info(n, self.log_size(n.log))
 
+    @staticmethod
+    def net(sid, name):
+        """Two suites may both have a network "network1"."""
+        return name if name == "bridge" else f"{int(sid)}-{name}"
+
     def network(self, sid, name, action, node=None):
         s = self.suite(sid)
         d = self.drivers.get("docker")
@@ -235,25 +254,25 @@ class Manager:
             if name in s.networks:
                 raise APIError(400, f"network {name} exists")
             if d:
-                d.create_network(name)
+                d.create_network(self.net(sid, name))
             s.networks.add(name)
             return
         if name != "bridge" and name not in s.networks:
             raise APIError(404, f"no network {name}")
         if action == "remove":
             if d:
-                d.remove_network(name)
+                d.remove_network(self.net(sid, name))
             s.networks.discard(name)
             return
         if node == "simulation":                 # hive's name for the container of the simulator
             if not self.sim_node:
                 raise APIError(501, "the simulator does not run in docker")
-            return {"ip": d.network_ip, "connect": d.connect, "disconnect": d.disconnect}[action](name, self.sim_node)
+            return {"ip": d.network_ip, "connect": d.connect, "disconnect": d.disconnect}[action](self.net(sid, name), self.sim_node)
         n = next((t.nodes[node] for t in s.tests.values() if node in t.nodes), None)
         if not n:
             raise APIError(404, f"no client {node}")
         if n.client.driver == "docker":
-            return {"ip": d.network_ip, "connect": d.connect, "disconnect": d.disconnect}[action](name, n)
+            return {"ip": d.network_ip, "connect": d.connect, "disconnect": d.disconnect}[action](self.net(sid, name), n)
         if action == "disconnect":               # do not pretend to cut a link
             raise APIError(501, "network disconnect needs the docker driver")
         return n.ip if action == "ip" else None  # processes share the host network
@@ -364,7 +383,7 @@ def serve(manager, host="127.0.0.1"):
             return self.rfile.read(int(self.headers.get("content-length") or 0))
 
         def reply(self, code, obj):
-            data = b"" if obj is None else json.dumps(obj).encode()
+            data = json.dumps(obj).encode()          # "null" and not an empty body: hive's clients read it as JSON
             self.send_response(code)
             self.send_header("content-type", "application/json")
             self.send_header("content-length", str(len(data)))
