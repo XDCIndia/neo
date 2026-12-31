@@ -22,7 +22,7 @@ that does not apply to an XDPoS execution network).
 | [Twins](https://arxiv.org/abs/2004.10617) | One key on two nodes: a Byzantine validator | **in** — `xdpos/twins` |
 | [Blobber](https://github.com/marioevz/blobber) | Man-in-the-middle that forges messages | **adapted** — `xdpos/p2p` is a dishonest peer that forges votes and certificates |
 | [forky](https://github.com/ethpandaops/forky) | Draw and compare fork choice | **planned** — capture each XDPoS node's round/head view and diff it |
-| [tracoor](https://github.com/ethpandaops/tracoor) | Collect traces and state per client | **planned** — diff `debug_traceTransaction` and state across clients (extends `differential`) |
+| [tracoor](https://github.com/ethpandaops/tracoor) | Collect traces and state per client | **in** — `differential` diffs `debug_traceTransaction` (opcode path and gas) across clients; a state-proof diff is **planned** |
 | [snapshotter](https://github.com/ethpandaops/snapshotter) | Start from a snapshot for shadowforks | **adapted** — a separate shadow-fork tool exists; a snapshot start option is **planned** |
 | mock-builder, goomy-blob | Builder API, blob spam | **n/a** — MEV/blob concerns of PoS Ethereum, not XDPoS |
 | [xatu](https://github.com/ethpandaops/xatu), [dora](https://github.com/ethpandaops/dora) | Network monitoring and explorers | **n/a** — observation, not a client test (NEO publishes a matrix instead) |
@@ -37,8 +37,8 @@ that does not apply to an XDPoS execution network).
   harness as the Ethereum conformance lanes.
 
 ## Planned, in priority order
-1. **Trace / state differential** (tracoor, goevmlab): diff `debug_traceTransaction` and state
-   proofs across clients, not only block fields.
+1. **State-proof differential** (tracoor): diff `eth_getProof` account and storage proofs across
+   clients (the trace path and gas are already compared).
 2. **Statetest differential** (FuzzyVM): fuzz state tests and compare each client's post-state root
    through its statetest binary — faster than the RPC and closer to the EVM.
 3. **Fork-choice capture** (forky): record and diff each XDPoS node's round tree.

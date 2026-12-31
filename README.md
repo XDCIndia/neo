@@ -60,7 +60,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `features/rpc` | JSON-RPC methods, and the form of every reply |
 | `features/evm` | Opcodes, precompiles and system contracts, by fork |
 | `features/public` | Funded transactions on public testnets. Sends nothing unless you give a key and `--set spend=yes` |
-| `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, reply fields |
+| `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, execution traces, reply fields |
 | `fuzz/evm` | Random EVM programs from a seed. All clients must agree, also with NEO's own arithmetic. A difference is made as small as possible |
 | `txpool/invalid` | Transactions that break one rule each: all must be refused |
 | `load/rpc`, `load/tx` | Response times at rising request rates; a steady stream of transactions, none of which may be lost |
