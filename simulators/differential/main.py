@@ -122,6 +122,48 @@ def calls(node, ref, blocks):
     return f"{same} answers at block {n} are the same" + (f"; not on both: {', '.join(sorted(skipped))}" if skipped else "")
 
 
+# ---- execution traces (the tracoor / goevmlab idea: the same transaction must run the same way)
+
+TRACE_CFG = {"disableMemory": True, "disableStorage": True, "disableStack": True, "enableReturnData": True}
+
+
+def steps(reply):
+    """The execution path as (opcode, gas cost, depth) per step. Memory, stack and storage are
+    left out: clients format them differently, but the path and its gas must agree."""
+    return [(l.get("op"), num(l.get("gasCost", 0)), l.get("depth")) for l in reply.get("structLogs") or []]
+
+
+def traces(node, ref, blocks):
+    n, b = recent_with_tx(ref, blocks)
+    done = 0
+    for t in b["transactions"][:5]:
+        h = t["hash"]
+        try:
+            y = ref.rpc("debug_traceTransaction", h, TRACE_CFG)
+        except RPCError as e:
+            if e.no_method:
+                raise NotApplicable("the reference has no debug_traceTransaction")
+            raise Unclear(f"the reference cannot trace {h}: {e}")
+        try:
+            x = node.rpc("debug_traceTransaction", h, TRACE_CFG)
+        except RPCError as e:
+            if e.no_method:
+                raise NotApplicable("this client has no debug_traceTransaction")
+            raise Fail(f"this client cannot trace {h}, but the reference can: {e}")
+        top = {k: [x.get(k), y.get(k)] for k in ("failed", "gas", "returnValue") if norm(x.get(k)) != norm(y.get(k))}
+        if top:
+            raise Fail(f"the trace of {h} differs: [this client, reference] {json.dumps(top)[:400]}")
+        xs, ys = steps(x), steps(y)
+        if xs != ys:
+            i = next((j for j in range(min(len(xs), len(ys))) if xs[j] != ys[j]), min(len(xs), len(ys)))
+            raise Fail(f"the trace of {h} runs differently: {len(xs)} steps and {len(ys)}; first at step {i}: "
+                       f"{xs[i] if i < len(xs) else 'end'} vs {ys[i] if i < len(ys) else 'end'}")
+        done += 1
+    if not done:
+        raise Unclear("no transaction to trace")
+    return f"block {n}: {done} transaction traces run the same way"
+
+
 # ---- reply shapes
 
 def kind(v):
@@ -180,7 +222,8 @@ def shapes(node, ref, method, params):
 def pair(suite, node, ref, xdpos):
     blocks = sample(node, ref)
     for name, fn in (("block headers match", headers), ("transactions match", transactions),
-                     ("receipts and logs match", receipts), ("balances match", balances), ("other calls match", calls)):
+                     ("receipts and logs match", receipts), ("balances match", balances), ("other calls match", calls),
+                     ("execution traces match", traces)):
         suite.check(node, name, lambda: fn(node, ref, blocks), "data", f"Compared with {ref.name}.", also=[ref.type.arg])
     n, tx = hex(blocks[0]), None
     try:

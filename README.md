@@ -60,7 +60,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `features/rpc` | JSON-RPC methods, and the form of every reply |
 | `features/evm` | Opcodes, precompiles and system contracts, by fork |
 | `features/public` | Funded transactions on public testnets. Sends nothing unless you give a key and `--set spend=yes` |
-| `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, reply fields |
+| `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, execution traces, reply fields |
 | `fuzz/evm` | Random EVM programs from a seed. All clients must agree, also with NEO's own arithmetic. A difference is made as small as possible |
 | `txpool/invalid` | Transactions that break one rule each: all must be refused |
 | `load/rpc`, `load/tx` | Response times at rising request rates; a steady stream of transactions, none of which may be lost |
@@ -72,6 +72,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `xdpos/p2p` | A dishonest peer: wrong handshakes, broken messages, forged votes, timeouts and certificates |
 | `xdpos/sync` | Clients that join late, each from one peer, in every pair |
 | `xdpos/playbook` | [Test plans in JSON](docs/playbooks.md) |
+| `network/assertions` | [Assertoor-style checks](docs/frameworks.md) on a running network: head moves, nodes agree, finality advances, a tx is mined, every validator proposes |
 | `ethereum/engine` | Engine API: every client builds blocks, all others must accept them; bad payloads must fail |
 | `ethereum/payloads` | Payloads with one wrong field and a correct hash |
 | `ethereum/reorg` | Change between branches, back, and deep; what the RPC says afterwards |
@@ -121,6 +122,7 @@ Limits that you should know:
 ## Documentation
 
 [Command line](docs/commandline.md) · [Add a client](docs/clients.md) ·
-[Write a simulator](docs/simulators.md) · [Playbooks and networks](docs/playbooks.md)
+[Write a simulator](docs/simulators.md) · [Playbooks and networks](docs/playbooks.md) ·
+[Frameworks NEO learns from](docs/frameworks.md)
 
 Run the self-tests with `python3 -m unittest discover tests`.
