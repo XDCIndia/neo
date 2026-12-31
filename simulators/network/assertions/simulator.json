@@ -1,0 +1,1 @@
+{"description": "Assertoor-style network assertions: head moves, nodes agree, finality advances, a tx is mined, every validator proposes", "run": ["python3", "main.py"]}

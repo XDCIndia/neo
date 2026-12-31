@@ -72,6 +72,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `xdpos/p2p` | A dishonest peer: wrong handshakes, broken messages, forged votes, timeouts and certificates |
 | `xdpos/sync` | Clients that join late, each from one peer, in every pair |
 | `xdpos/playbook` | [Test plans in JSON](docs/playbooks.md) |
+| `network/assertions` | [Assertoor-style checks](docs/frameworks.md) on a running network: head moves, nodes agree, finality advances, a tx is mined, every validator proposes |
 | `ethereum/engine` | Engine API: every client builds blocks, all others must accept them; bad payloads must fail |
 | `ethereum/payloads` | Payloads with one wrong field and a correct hash |
 | `ethereum/reorg` | Change between branches, back, and deep; what the RPC says afterwards |
@@ -121,6 +122,7 @@ Limits that you should know:
 ## Documentation
 
 [Command line](docs/commandline.md) · [Add a client](docs/clients.md) ·
-[Write a simulator](docs/simulators.md) · [Playbooks and networks](docs/playbooks.md)
+[Write a simulator](docs/simulators.md) · [Playbooks and networks](docs/playbooks.md) ·
+[Frameworks NEO learns from](docs/frameworks.md)
 
 Run the self-tests with `python3 -m unittest discover tests`.

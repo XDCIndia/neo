@@ -1,0 +1,13 @@
+{
+  "name": "healthy network",
+  "description": "The checks a working XDPoS network must pass at any time.",
+  "assertions": [
+    {"check": "chain_id"},
+    {"check": "head_advances", "by": 3, "seconds": 90},
+    {"check": "nodes_agree"},
+    {"check": "finality_advances", "seconds": 120},
+    {"check": "tx_included", "blocks": 10},
+    {"check": "validators_propose", "blocks": 20, "frac": 1.0},
+    {"check": "no_deep_reorg", "depth": 8, "seconds": 40}
+  ]
+}
