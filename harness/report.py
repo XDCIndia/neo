@@ -99,11 +99,25 @@ HAVE = {"PASS"}                          # a client demonstrably has the feature
 MISS_TESTED = {"UNSUPPORTED", "FAIL", "UNCLEAR", "ERROR"}
 
 
-def gaps(m, ours=None):
+def is_endpoint(name):
+    """True for a client that is only a public RPC URL. Its replies show what the gateway exposes,
+    not what the node can do, so a 'method not found' there is never proof the client lacks it."""
+    try:
+        with open(os.path.join(ROOT, "clients", name, "client.json"), encoding="utf-8") as f:
+            spec = json.load(f)
+    except (OSError, ValueError):
+        return False                     # a launched client (local binary or hive image): we trust it
+    return bool(spec.get("rpc")) and not (spec.get("binary") or spec.get("binary_env") or spec.get("dockerfile"))
+
+
+def gaps(m, ours=None, endpoints=None):
     """For each of our clients, the checks it was tested on, did not pass, and another client did.
-    A gap a sibling of ours already passes is marked to copy from the sibling, not pull in."""
+    A gap only *originates* from a client we run ourselves (a node): an endpoint corroborates it but
+    cannot define it, because a disabled namespace on a hosted gateway looks the same as a real gap.
+    A gap a node sibling of ours already passes is marked to copy from the sibling, not pull in."""
     ours = [c for c in (ours or OURS) if c in m["clients"]]
     others = [c for c in m["clients"] if c not in ours]
+    ep = set(endpoints if endpoints is not None else [c for c in m["clients"] if is_endpoint(c)])
     out = {c: [] for c in ours}
     for r in m["rows"]:
         if r.get("category") == "launch":
@@ -112,41 +126,52 @@ def gaps(m, ours=None):
         has = [c for c in m["clients"] if cells.get(c, {}).get("status") in HAVE]
         if not has:                      # nobody passes it: not a gap, just unsupported everywhere
             continue
-        sib_have = [c for c in ours if c in has]
-        oth_have = [c for c in others if c in has]
+        sib_node = [c for c in ours if c in has and c not in ep]
+        oth_node = [c for c in others if c in has and c not in ep]
+        oth_ep = [c for c in others if c in has and c in ep]
         pos = bool(POS_ONLY.search(r["check"]))
         for c in ours:
             st = cells.get(c, {}).get("status")
             if st not in MISS_TESTED:    # only a tested miss is a gap; untested/N/A/pass is not
                 continue
-            siblings = [s for s in sib_have if s != c]
-            if not siblings and not oth_have:
-                continue
-            if siblings:
-                action = f"copy from our {', '.join(siblings)}"
+            siblings = [s for s in sib_node if s != c]
+            if siblings:                 # a node client of ours already has it
+                action, conf = f"copy from our {', '.join(siblings)}", "node"
+            elif oth_node:               # a reference node has it: a real gap to pull in
+                action, conf = f"pull from {', '.join(oth_node[:3])}", "node"
             elif pos:
-                action = "likely N/A (beacon/blob) — confirm before skipping"
+                action, conf = "likely N/A (beacon/blob) — confirm before skipping", "weak"
+            elif oth_ep:                 # only a hosted endpoint shows it: not proof; verify on a node
+                action, conf = f"seen on endpoint {', '.join(oth_ep[:3])} — verify on a real node first", "endpoint"
             else:
-                action = f"pull from {', '.join(oth_have[:3])}"
-            out[c].append({"suite": r["suite"], "check": r["check"], "status": st,
-                           "have": siblings + oth_have, "pos_only": pos, "action": action})
-    return {"ours": ours, "versions": m.get("versions", {}), "clients": m["clients"], "by_client": out}
+                continue
+            note = "client under test is an endpoint; UNSUPPORTED may be gateway config, not the node" if c in ep else ""
+            out[c].append({"suite": r["suite"], "check": r["check"], "status": st, "confidence": conf,
+                           "have": siblings + oth_node + oth_ep, "pos_only": pos, "action": action, "note": note})
+    return {"ours": ours, "versions": m.get("versions", {}), "clients": m["clients"],
+            "endpoints": sorted(ep), "by_client": out}
 
 
 def gaps_markdown(g):
     lines = [f"# NEO feature-gap report — {time.strftime('%Y-%m-%d')}", "",
              "What other clients support that ours do not. `copy from our ...` means a sibling",
              "client of ours already has it; `pull from ...` means only a reference client does.", ""]
+    if g.get("endpoints"):
+        lines += [f"Endpoints (hosted RPC, not nodes we run): {', '.join(g['endpoints'])}. "
+                  "A gap they alone show is marked `endpoint` and must be checked on a real node.", ""]
     for c in g["ours"]:
         rows = g["by_client"][c]
         ver = g["versions"].get(c, "")
-        lines.append(f"## {c} {('— ' + ver) if ver else ''} ({len(rows)} gaps)")
+        node_gaps = [r for r in rows if r.get("confidence") == "node"]
+        lines.append(f"## {c} {('— ' + ver) if ver else ''} ({len(node_gaps)} real, {len(rows)} incl. unconfirmed)")
+        if c in g.get("endpoints", []):
+            lines.append("_This client is a hosted endpoint; an `UNSUPPORTED` may be gateway config, not the node._")
         if not rows:
             lines += ["", "No gaps against the clients in this run.", ""]
             continue
-        lines += ["", "| Suite | Check | ours | supported by | action |", "|---|---|---|---|---|"]
-        for r in rows:
-            lines.append(f"| {r['suite']} | {r['check']} | {r['status']} | {', '.join(r['have'])} | {r['action']} |")
+        lines += ["", "| Suite | Check | ours | supported by | confidence | action |", "|---|---|---|---|---|---|"]
+        for r in sorted(rows, key=lambda x: {"node": 0, "weak": 1, "endpoint": 2}.get(x.get("confidence"), 3)):
+            lines.append(f"| {r['suite']} | {r['check']} | {r['status']} | {', '.join(r['have'])} | {r.get('confidence', '')} | {r['action']} |")
         lines.append("")
     return "\n".join(lines) + "\n"
 
