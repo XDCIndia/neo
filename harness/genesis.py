@@ -56,6 +56,7 @@ def translate(raw, env, defaults=None):
     if "XDPoS" not in cfg:                 # geth refuses a genesis without a terminal difficulty
         cfg.setdefault("terminalTotalDifficulty", 2**63 - 1)
         cfg["terminalTotalDifficultyPassed"] = True
+        cfg.setdefault("chainId", 1)       # geth 1.17.12 panics on start (not init) with no chainId; give it one
     g["config"] = cfg
     for path, values in (defaults or {}).items():
         node = g
