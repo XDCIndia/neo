@@ -21,6 +21,8 @@ def main(argv=None):
             return fixtures.main(argv[1:])
         if argv[:1] == ["matrix"]:
             return report.main(argv[1:])
+        if argv[:1] == ["gaps"]:
+            return report.gaps_main(argv[1:])
         if argv[:1] == ["list"]:
             p = argparse.ArgumentParser(prog="neo list")
             p.add_argument("--hive", default="")

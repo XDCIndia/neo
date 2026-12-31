@@ -90,6 +90,91 @@ def page(m):
     return src.replace("/*DATA*/null", data).replace("{{TITLE}}", "neo matrix " + time.strftime("%Y-%m-%d"))
 
 
+OURS = ["xdc", "xone", "geth-xdc"]      # the clients we build; the rest are references to learn from
+# Features that depend on the beacon chain or blobs: usually not applicable to an XDPoS network.
+POS_ONLY = re.compile(r"beacon|blob|kzg|4788|7002|7251|withdrawal|consolidation|deposit", re.I)
+HAVE = {"PASS"}                          # a client demonstrably has the feature
+# The client ran the check and did not have the feature. A missing result (None / NOT TESTED)
+# or "N/A" means we do not know and is never a gap: do not confuse untested with unsupported.
+MISS_TESTED = {"UNSUPPORTED", "FAIL", "UNCLEAR", "ERROR"}
+
+
+def gaps(m, ours=None):
+    """For each of our clients, the checks it was tested on, did not pass, and another client did.
+    A gap a sibling of ours already passes is marked to copy from the sibling, not pull in."""
+    ours = [c for c in (ours or OURS) if c in m["clients"]]
+    others = [c for c in m["clients"] if c not in ours]
+    out = {c: [] for c in ours}
+    for r in m["rows"]:
+        if r.get("category") == "launch":
+            continue
+        cells = r["cells"]
+        has = [c for c in m["clients"] if cells.get(c, {}).get("status") in HAVE]
+        if not has:                      # nobody passes it: not a gap, just unsupported everywhere
+            continue
+        sib_have = [c for c in ours if c in has]
+        oth_have = [c for c in others if c in has]
+        pos = bool(POS_ONLY.search(r["check"]))
+        for c in ours:
+            st = cells.get(c, {}).get("status")
+            if st not in MISS_TESTED:    # only a tested miss is a gap; untested/N/A/pass is not
+                continue
+            siblings = [s for s in sib_have if s != c]
+            if not siblings and not oth_have:
+                continue
+            if siblings:
+                action = f"copy from our {', '.join(siblings)}"
+            elif pos:
+                action = "likely N/A (beacon/blob) — confirm before skipping"
+            else:
+                action = f"pull from {', '.join(oth_have[:3])}"
+            out[c].append({"suite": r["suite"], "check": r["check"], "status": st,
+                           "have": siblings + oth_have, "pos_only": pos, "action": action})
+    return {"ours": ours, "versions": m.get("versions", {}), "clients": m["clients"], "by_client": out}
+
+
+def gaps_markdown(g):
+    lines = [f"# NEO feature-gap report — {time.strftime('%Y-%m-%d')}", "",
+             "What other clients support that ours do not. `copy from our ...` means a sibling",
+             "client of ours already has it; `pull from ...` means only a reference client does.", ""]
+    for c in g["ours"]:
+        rows = g["by_client"][c]
+        ver = g["versions"].get(c, "")
+        lines.append(f"## {c} {('— ' + ver) if ver else ''} ({len(rows)} gaps)")
+        if not rows:
+            lines += ["", "No gaps against the clients in this run.", ""]
+            continue
+        lines += ["", "| Suite | Check | ours | supported by | action |", "|---|---|---|---|---|"]
+        for r in rows:
+            lines.append(f"| {r['suite']} | {r['check']} | {r['status']} | {', '.join(r['have'])} | {r['action']} |")
+        lines.append("")
+    return "\n".join(lines) + "\n"
+
+
+def gaps_main(argv):
+    p = argparse.ArgumentParser(prog="neo gaps", description="List, per our client, what other clients support that it does not")
+    p.add_argument("--logdir", default=os.path.join(ROOT, "workspace", "logs"))
+    p.add_argument("--out", default=os.path.join(ROOT, "workspace"))
+    p.add_argument("--ours", default="", help="our clients, comma-separated (default: %s)" % ",".join(OURS))
+    p.add_argument("--client", default="", help="only these clients in the comparison")
+    p.add_argument("--suite", default="", help="only these suites")
+    o = p.parse_args(argv)
+    pick = [x for x in o.client.split(",") if x]
+    m = matrix(load(o.logdir), pick, [x for x in o.suite.split(",") if x])
+    if not m["rows"]:
+        raise ConfigError(f"no matching results in {o.logdir}")
+    g = gaps(m, [x for x in o.ours.split(",") if x] or None)
+    os.makedirs(o.out, exist_ok=True)
+    with open(os.path.join(o.out, "gaps.md"), "w", encoding="utf-8") as f:
+        f.write(gaps_markdown(g))
+    with open(os.path.join(o.out, "gaps.json"), "w", encoding="utf-8") as f:
+        f.write(json.dumps(g, indent=1))
+    for c in g["ours"]:
+        print(f"{c:22} {len(g['by_client'][c])} gaps")
+    print("wrote " + os.path.join(o.out, "gaps.md"), "(also .json)")
+    return 0
+
+
 def main(argv):
     p = argparse.ArgumentParser(prog="neo matrix", description="Write the feature matrix as matrix.html, .md and .json")
     p.add_argument("--logdir", default=os.path.join(ROOT, "workspace", "logs"))
