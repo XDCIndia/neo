@@ -1,0 +1,1 @@
+{"description": "Random state tests, run inside the EVMs: do all end with the same state?", "run": ["python3", "main.py"]}

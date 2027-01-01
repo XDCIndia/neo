@@ -13,8 +13,8 @@ that does not apply to an XDPoS execution network).
 |---|---|---|
 | [hive](https://github.com/ethereum/hive) | Multi-client simulator harness, Docker clients | **in** — NEO speaks hive's simulation API and runs hive's own simulators and clients with `--hive` |
 | [execution-spec-tests (EEST)](https://github.com/ethereum/execution-spec-tests) | Official EL spec fixtures for every fork | **in** — `ethereum/statetest`, `ethereum/blocktest`, and hive's `eels/consume-*` in the nightly |
-| [evm t8n](https://github.com/ethereum/go-ethereum/tree/master/cmd/evm) | One state transition, for filling and checking tests | **adapted** — NEO compares `eth_call` and block fields across clients instead; a t8n/statetest-binary differential is **planned** |
-| [FuzzyVM](https://github.com/MariusVanDerWijden/FuzzyVM) + [goevmlab](https://github.com/holiman/goevmlab) | Differential EVM fuzzing from a shared corpus | **in** — `fuzz/evm` fuzzes every client through the RPC and shrinks a difference; an inside-EVM statetest differential is **planned** (faster) |
+| [evm t8n](https://github.com/ethereum/go-ethereum/tree/master/cmd/evm) | One state transition, for filling and checking tests | **adapted** — NEO compares `eth_call` and block fields across clients instead; `fuzz/statetest` compares whole transactions inside the EVMs |
+| [FuzzyVM](https://github.com/MariusVanDerWijden/FuzzyVM) + [goevmlab](https://github.com/holiman/goevmlab) | Differential EVM fuzzing from a shared corpus | **in** — `fuzz/evm` fuzzes every client through the RPC and shrinks a difference; `fuzz/statetest` does it inside the EVMs, thousands of cases in a second |
 | [Kurtosis ethereum-package](https://github.com/kurtosis-tech/ethereum-package) | Declarative multi-client devnet | **adapted** — `simlib/network` + playbooks describe an XDPoS network in one file |
 | [template-devnets](https://github.com/ethpandaops/template-devnets) / public testnets | Run against real public networks | **in** — endpoint driver + `features/public`; Apothem and mainnet are client definitions |
 | [assertoor](https://github.com/ethpandaops/assertoor) | A checklist of assertions on a live network | **in** — `network/assertions`: head moves, nodes agree, finality advances, a tx is mined, every validator proposes |
@@ -37,7 +37,5 @@ that does not apply to an XDPoS execution network).
   harness as the Ethereum conformance lanes.
 
 ## Planned, in priority order
-1. **Statetest differential** (FuzzyVM): fuzz state tests and compare each client's post-state root
-   through its statetest binary — faster than the RPC and closer to the EVM.
-2. **Fork-choice capture** (forky): record and diff each XDPoS node's round tree.
-3. **Snapshot start** (snapshotter): bring a client up on real state for shadowfork tests.
+1. **Fork-choice capture** (forky): record and diff each XDPoS node's round tree.
+2. **Snapshot start** (snapshotter): bring a client up on real state for shadowfork tests.

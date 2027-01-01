@@ -62,6 +62,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `features/public` | Funded transactions on public testnets. Sends nothing unless you give a key and `--set spend=yes` |
 | `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, execution traces, reply fields. State proofs are checked against the state root |
 | `fuzz/evm` | Random EVM programs from a seed. All clients must agree, also with NEO's own arithmetic. A difference is made as small as possible |
+| `fuzz/statetest` | Random state tests inside the EVMs, without a node: thousands in a second. go-ethereum against XDPoSChain, xOne and revm. A difference becomes an official state test file |
 | `txpool/invalid` | Transactions that break one rule each: all must be refused |
 | `load/rpc`, `load/tx` | Response times at rising request rates; a steady stream of transactions, none of which may be lost |
 | `xdpos/consensus` | Read-only XDPoS V2 rules. NEO recovers the signers of each quorum certificate itself |
@@ -118,7 +119,9 @@ Limits that you should know:
 - The tests of `ethereum/rpc-compat` that contain a JavaScript program are `NOT TESTED` there. The nightly run gets them from hive's simulator.
 - `features/public` has not been run with a funded account.
 - hive's own simulators cover devp2p on Ethereum and consensus clients. NEO's own peer-to-peer tests are for XDPoS only.
-- `fuzz/evm` goes through the RPC. A fuzzer inside the client's EVM, such as goevmlab, is faster.
+- `fuzz/statetest` tests the EVM libraries of go-ethereum and XDPoSChain in the versions of `tools/evmdiff`, or your source tree
+  (`--set xdc-src=DIR`), not the binary of the client. It leaves out blobs and PREVRANDAO, and before Prague also data in the
+  transaction to XDC, which has its own price for it.
 
 ## Documentation
 

@@ -49,7 +49,11 @@ class Client:
         roles = list(self.roles)
         # "launch" and "live" tell a simulator what it can do with this client.
         roles.append("live" if self.driver == "endpoint" else "launch")
+        script = os.path.join(self.dir or "", "bin", "statetest.sh")
+        # A command that runs a state test without a node. Only a local binary has one.
+        local = self.driver == "process" and "statetest" in roles and self.binary
         return {"roles": roles, "driver": self.driver,
+                "statetest": ["env", f"NEO_BIN={self.binary}", "bash", script] if local else [],
                 "reference": self.spec.get("reference", ""), "arg": self.arg()}
 
 

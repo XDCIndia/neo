@@ -26,7 +26,7 @@ A client is a folder in `clients/`.
 | `engine` | Engine API on port 8551, with the secret from `/jwt.hex` |
 | `xdpos` | Serves the `XDPoS` namespace and can follow an XDPoS chain |
 | `xdpos-validator` | Can also produce blocks, with the key in `HIVE_XDPOS_PRIVATEKEY` |
-| `statetest` | Has `bin/statetest.sh FILE`, which prints a list of `{name, pass, fork, error}` |
+| `statetest` | Has `bin/statetest.sh FILE`, which prints a list of `{name, pass, fork, error}`. With `stateRoot` in it, `fuzz/statetest` can say more about a difference |
 
 NEO adds `live` to running nodes and `launch` to clients that it starts.
 
