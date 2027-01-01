@@ -60,7 +60,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
 | `features/rpc` | JSON-RPC methods, and the form of every reply |
 | `features/evm` | Opcodes, precompiles and system contracts, by fork |
 | `features/public` | Funded transactions on public testnets. Sends nothing unless you give a key and `--set spend=yes` |
-| `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, execution traces, reply fields |
+| `differential` | Clients on one chain: blocks, transactions, receipts, balances, calls, execution traces, reply fields. State proofs are checked against the state root |
 | `fuzz/evm` | Random EVM programs from a seed. All clients must agree, also with NEO's own arithmetic. A difference is made as small as possible |
 | `txpool/invalid` | Transactions that break one rule each: all must be refused |
 | `load/rpc`, `load/tx` | Response times at rising request rates; a steady stream of transactions, none of which may be lost |
@@ -101,6 +101,7 @@ python3 neo.py --sim xdpos/network --client xdc,xone
   conformance. For conformance use `ethereum/statetest`, or hive with the execution-spec-tests.
 - `UNSUPPORTED` on a public endpoint can mean that its operator closed the method.
 - A `FAIL` in `differential` says that two clients differ. It does not say which one is wrong.
+  The exception is `state proofs fit the state root`: NEO checks the proofs itself, so that `FAIL` is about this client.
 
 ## Status
 
