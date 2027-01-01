@@ -62,6 +62,7 @@ The `clients.json` format of xcheck 0.1, from which NEO grew, still works if it 
 | Simulator | `--set` |
 |---|---|
 | `fuzz/evm` | `cases` (300, or no limit if you give `seconds`), `seconds` for each part, `first`, `batch` (programs in one request), `replay=FILE`, `live=yes` (also fuzz nodes that NEO did not start) |
+| `fuzz/statetest` | `seconds` for each pair (20), `cases`, `first`, `lanes`, `forks`, `geth-src=DIR`, `xdc-src=DIR`, `revme=PATH` |
 | `xdpos/chaos` | `runs`, `schedule=FILE` (run a saved one again), `shrink=yes`, `network=FILE` |
 | `xdpos/twins`, `xdpos/sync`, `xdpos/playbook` | `network=FILE`; `blocks`; `plan=FILE` |
 | `xdpos/p2p` | `seconds` (time for finality to move again), `rounds` (broken messages of each kind), `network=FILE` |

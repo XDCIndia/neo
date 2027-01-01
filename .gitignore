@@ -2,3 +2,4 @@ workspace/
 findings/
 __pycache__/
 *.pyc
+tools/evmdiff/bin/

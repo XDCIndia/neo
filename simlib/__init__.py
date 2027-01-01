@@ -106,6 +106,7 @@ class ClientType:
         self.base = self.name.partition("_")[0]      # the name without a version tag
         self.roles, self.reference = meta.get("roles") or ["eth1"], meta.get("reference", "")
         self.arg = meta.get("arg") or self.name      # how to name it on the command line
+        self.statetest = meta.get("statetest") or []  # a command that runs a state test file, without a node
 
     def has(self, *roles):
         return all(r in self.roles for r in roles)
