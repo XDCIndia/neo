@@ -7,6 +7,8 @@ means that the two differ, and a person has to find out which one is wrong.
 import json
 
 from simlib import Fail, NotApplicable, RPCError, Simulation, Unclear, num
+from simlib.eth import keccak, unrlp
+from simlib.trie import EMPTY_CODE, EMPTY_ROOT, BadProof, prove
 
 sim = Simulation()
 HEADER = ("hash", "parentHash", "stateRoot", "transactionsRoot", "receiptsRoot", "logsBloom", "gasUsed", "gasLimit",
@@ -122,6 +124,69 @@ def calls(node, ref, blocks):
     return f"{same} answers at block {n} are the same" + (f"; not on both: {', '.join(sorted(skipped))}" if skipped else "")
 
 
+# ---- state proofs. The state root of the block decides who is right, so this check can blame a client
+
+NOBODY = "0x" + keccak(b"neo: an account that does not exist")[:20].hex()
+SLOTS = ["0x" + f"{i:064x}" for i in range(4)]
+
+
+def unhex(v):
+    v = norm(v)[2:]
+    return bytes.fromhex("0" * (len(v) % 2) + v)
+
+
+def check_proof(reply, root, who):
+    """Raise Fail if the proof does not fit the state root, or the reply says more than it proves.
+    Returns (account exists, slots with a value)."""
+    def proven(top, key, proof, what):
+        try:
+            v = prove(top, key, [unhex(x) for x in proof])
+            return None if v is None else unrlp(v)
+        except (BadProof, ValueError, IndexError) as e:
+            raise Fail(f"{what} of {who}: {e}")
+
+    account = proven(root, unhex(who), reply["accountProof"], "the account proof")
+    if account is not None and not (isinstance(account, list) and len(account) == 4):
+        raise Fail(f"the account proof of {who} ends in something that is no account")
+    nonce, balance, storage, code = account or (b"", b"", EMPTY_ROOT, EMPTY_CODE)
+    said = num(reply["nonce"]), num(reply["balance"]), unhex(reply["storageHash"]), unhex(reply["codeHash"])
+    true = int.from_bytes(nonce, "big"), int.from_bytes(balance, "big"), storage, code
+    for name, x, y in zip(("nonce", "balance", "storageHash", "codeHash"), said, true):
+        if x != y and not (account is None and name.endswith("Hash") and not any(x)):   # 0x0 for no account is usual
+            raise Fail(f"{name} of {who}: the reply says {x.hex() if isinstance(x, bytes) else x}, "
+                       f"its own proof says {y.hex() if isinstance(y, bytes) else y}")
+    full = 0
+    for slot in reply["storageProof"]:
+        v = proven(storage, num(slot["key"]).to_bytes(32, "big"), slot["proof"], f"the proof of slot {slot['key']}")
+        if num(slot["value"]) != int.from_bytes(v or b"", "big"):
+            raise Fail(f"slot {slot['key']} of {who}: the reply says {slot['value']}, its own proof says 0x{(v or b'').hex()}")
+        full += v is not None
+    return account is not None, full
+
+
+def proofs(node, ref, blocks):
+    n, b = recent_with_tx(ref, blocks)
+    root = unhex(b["stateRoot"])
+    who = [b["miner"], *(t["to"] for t in b["transactions"][:6] if t["to"]), b["transactions"][0]["from"], NOBODY]
+    there = slots = 0
+    for a in dict.fromkeys(norm(x) for x in who):
+        try:
+            reply = node.rpc("eth_getProof", a, SLOTS, hex(n))
+        except RPCError as e:
+            if e.no_method:
+                raise
+            raise Unclear(f"no proof of {a} at block {n}: {e}")      # often: the state of this block is gone
+        if len(reply["storageProof"]) != len(SLOTS):
+            raise Fail(f"{len(SLOTS)} slots of {a} asked, {len(reply['storageProof'])} proofs given")
+        if [num(s["key"]) for s in reply["storageProof"]] != [num(s) for s in SLOTS]:
+            raise Fail(f"the storage proofs of {a} are for other slots: {[s['key'] for s in reply['storageProof']]}")
+        found, full = check_proof(reply, root, a)
+        there, slots = there + found, slots + full
+    if not there:
+        raise Unclear(f"none of the accounts of block {n} is in its state")
+    return f"block {n}: {there} accounts and {slots} filled slots are proven by the state root; a missing account is proven missing"
+
+
 # ---- execution traces (the tracoor / goevmlab idea: the same transaction must run the same way)
 
 TRACE_CFG = {"disableMemory": True, "disableStorage": True, "disableStack": True, "enableReturnData": True}
@@ -223,6 +288,7 @@ def pair(suite, node, ref, xdpos):
     blocks = sample(node, ref)
     for name, fn in (("block headers match", headers), ("transactions match", transactions),
                      ("receipts and logs match", receipts), ("balances match", balances), ("other calls match", calls),
+                     ("state proofs fit the state root", proofs),
                      ("execution traces match", traces)):
         suite.check(node, name, lambda: fn(node, ref, blocks), "data", f"Compared with {ref.name}.", also=[ref.type.arg])
     n, tx = hex(blocks[0]), None
