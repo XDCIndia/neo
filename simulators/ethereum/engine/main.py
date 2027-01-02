@@ -55,6 +55,7 @@ def run(suite, types):
                 status(c, c.new(p), "VALID", f"block {n} built by {builder.name}")
                 r = c.head(ep["blockHash"])
                 status(c, r["payloadStatus"], "VALID", "the new head")
+                wait_until(lambda: c.node.block("latest")["hash"] == ep["blockHash"], 3, 0.1)     # the RPC of some clients follows a moment later
                 b = c.node.block("latest")
                 expect(b["hash"] == ep["blockHash"] and b["stateRoot"] == ep["stateRoot"], f"{c.name}: head is {b['hash']}")
                 rc = wait_until(lambda: c.node.rpc("eth_getTransactionReceipt", h), 5, 0.2)

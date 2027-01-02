@@ -5,6 +5,8 @@ import hashlib, json, time
 from . import Fail, chains, expect
 from .eth import keccak, rlp
 
+ZERO = "0x" + "0" * 64
+
 root = lambda n: "0x" + f"{n:064x}"
 raw = lambda s: bytes.fromhex(s[2:])
 qty = lambda s: int(s, 16)
@@ -100,7 +102,8 @@ class Client:
         return self.call(f"engine_newPayloadV{self.fork}", p["executionPayload"], [], p["beacon"], p.get("executionRequests") or [])
 
     def head(self, h, attrs=None, safe=None, final=None):
-        return self.call("engine_forkchoiceUpdatedV3", {"headBlockHash": h, "safeBlockHash": safe or h, "finalizedBlockHash": final or h}, attrs)
+        """Without `final` nothing is finalized (the zero hash): a client may refuse to leave a finalized block."""
+        return self.call("engine_forkchoiceUpdatedV3", {"headBlockHash": h, "safeBlockHash": safe or ZERO, "finalizedBlockHash": final or ZERO}, attrs)
 
     def build(self, parent, number, ready=lambda p: True, coinbase="0x" + "aa" * 20):
         """A payload that `ready` accepts. getPayload ends the building, so a payload that
@@ -127,6 +130,7 @@ class Client:
     def chain(self, parent, first, count, txs=None, **kw):
         """Build and adopt `count` blocks. `txs`: block number -> raw transactions that it must hold."""
         out = []
+        self.head(parent)          # as a consensus client does: some pools take no transaction before the first head
         for n in range(first, first + count):
             want = (txs or {}).get(n, [])
             for t in want:

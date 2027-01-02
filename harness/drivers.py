@@ -10,6 +10,8 @@ import json, os, platform, shutil, signal, socket, subprocess, threading, time, 
 
 from simlib import Outcome, RPCError, TransportError, public_url, rpc_call
 
+from . import inventory
+
 
 class LaunchError(Exception):
     pass
@@ -182,7 +184,7 @@ class ProcessDriver:
 
     def start(self, client, env, files, networks, log_path, timeout):
         ip = self.address() if self.own_ip else "127.0.0.1"
-        ports = (8545, 8546, 8551) if self.own_ip else tuple(free_port() for _ in range(3))
+        ports = (8545, 8546, 8551) if self.own_ip and not client.spec.get("free_ports") else tuple(free_port(ip) for _ in range(3))
         os.makedirs(self.base, 0o700, exist_ok=True)
         workdir = os.path.join(self.base, uuid.uuid4().hex[:12])
         os.makedirs(os.path.join(workdir, "root"))
@@ -371,7 +373,8 @@ class DockerDriver:
 
 
 def choose(client, given, bins):
-    """endpoint if it has a URL, a local binary if there is one, else docker."""
+    """endpoint if it has a URL, a local binary if there is one, else docker.
+    A definition of ours without a Dockerfile gives way to the one of hive, if there is a checkout."""
     if client.rpc:
         return "endpoint"
     if given != "docker":
@@ -379,4 +382,8 @@ def choose(client, given, bins):
         if client.binary or given == "process":
             return "process"
     has_file = client.dir and os.path.isfile(os.path.join(client.dir, "Dockerfile" + (f".{client.dockerfile}" if client.dockerfile else "")))
-    return "docker" if has_file else "process"
+    other = not has_file and client.dir and given != "process" and inventory.hive_client(client.base)
+    if other:
+        client.dir, client.spec = other
+        client.roles = client.spec["roles"]
+    return "docker" if has_file or other else "process"

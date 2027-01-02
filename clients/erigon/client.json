@@ -1,0 +1,17 @@
+{
+  "description": "Erigon, the Go client with flat storage",
+  "roles": [
+    "eth1",
+    "engine"
+  ],
+  "binary": "erigon",
+  "binary_env": "NEO_ERIGON_BIN",
+  "version_args": [
+    "--version"
+  ],
+  "genesis_defaults": {
+    "config": {
+      "depositContractAddress": "0x00000000219ab540356cBB839Cbe05303d7705Fa"
+    }
+  }
+}

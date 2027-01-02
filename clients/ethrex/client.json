@@ -1,0 +1,17 @@
+{
+  "description": "ethrex, the Rust client of LambdaClass",
+  "roles": [
+    "eth1",
+    "engine"
+  ],
+  "binary": "ethrex",
+  "binary_env": "NEO_ETHREX_BIN",
+  "version_args": [
+    "--version"
+  ],
+  "genesis_defaults": {
+    "config": {
+      "depositContractAddress": "0x00000000219ab540356cBB839Cbe05303d7705Fa"
+    }
+  }
+}

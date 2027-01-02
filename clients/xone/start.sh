@@ -7,17 +7,21 @@ mkdir -p "$data"
 
 args=(--datadir "$data" --override.genesis "$root/genesis.json"
   --port "${NEO_P2P_PORT:-30303}" --nodiscover --verbosity "${HIVE_LOGLEVEL:-3}"
-  --http --http.addr "$ip" --http.port "${NEO_RPC_PORT:-8545}")
+  --http --http.addr "$ip" --http.port "${NEO_RPC_PORT:-8545}"
+  # No rate limits: a test sends more calls than a user
+  --rpc.bucket.burst 1000000 --rpc.bucket.rate 1000000 --rpc.bucket.global.burst 1000000 --rpc.bucket.global.rate 1000000
+  --rpc.logs.maxresults 0 --rpc.rangelimit 0 --rpc.batch-response-max-size 67108864)
 [ -n "$NEO_IP" ] && args+=(--nat "extip:$ip")
 
 if [ -f "$root/jwt.hex" ]; then     # Ethereum with a consensus client
-  args+=(--http.api eth,net,web3,admin,debug,txpool
+  args+=(--http.api eth,net,web3,admin,debug,txpool,testing
     --authrpc.addr "$ip" --authrpc.port "${NEO_ENGINE_PORT:-8551}" --authrpc.jwtsecret "$root/jwt.hex")
 elif grep -q '"XDPoS"' "$root/genesis.json"; then
   args+=(--http.api eth,net,web3,admin,debug,txpool,XDPoS)
 else
   args+=(--http.api eth,net,web3,admin,debug,txpool)
 fi
+[ "$HIVE_EXPECT_DEEP_REORGS" = 1 ] && args+=(--engine.maxreorgdepth 512)
 [ -n "$HIVE_NETWORK_ID" ] && args+=(--networkid "$HIVE_NETWORK_ID")
 if [ -n "$HIVE_XDPOS_PRIVATEKEY" ]; then
   if [ ! -f "$data.password" ]; then       # after a crash the key is already there

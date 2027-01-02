@@ -1,0 +1,21 @@
+{
+  "description": "Besu, the Java client",
+  "roles": [
+    "eth1",
+    "engine"
+  ],
+  "binary": "besu",
+  "binary_env": "NEO_BESU_BIN",
+  "version_args": [
+    "--version"
+  ],
+  "genesis_defaults": {
+    "config": {
+      "ethash": {},
+      "depositContractAddress": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+      "withdrawalRequestContractAddress": "0x00000961ef480eb55e80d19ad83579a64c007002",
+      "consolidationRequestContractAddress": "0x0000bbddc7ce488642fb579f8b00f3a590007251"
+    }
+  },
+  "free_ports": true
+}

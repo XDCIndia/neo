@@ -1,0 +1,18 @@
+{
+  "description": "Nethermind, the .NET client",
+  "roles": [
+    "eth1",
+    "engine"
+  ],
+  "binary": "nethermind",
+  "binary_env": "NEO_NETHERMIND_BIN",
+  "version_args": [
+    "--version"
+  ],
+  "genesis_defaults": {
+    "config": {
+      "ethash": {},
+      "depositContractAddress": "0x00000000219ab540356cBB839Cbe05303d7705Fa"
+    }
+  }
+}

@@ -114,6 +114,23 @@ class Pieces(unittest.TestCase):
         self.assertEqual((x["config"]["XDPoS"]["new"], x["config"]["XDPoS"]["epoch"]), (1, 900))
         self.assertNotIn("terminalTotalDifficulty", x["config"])
 
+    def test_addresses_get_a_prefix(self):
+        """Nethermind reads no other form. An XDPoS genesis stays as it is."""
+        raw = lambda cfg: json.dumps({"config": cfg, "alloc": {"ab" * 20: {"balance": "0x1"}, "0x" + "cd" * 20: {"balance": "0x2"}}}).encode()
+        keys = lambda cfg: list(json.loads(genesis.translate(raw(cfg), {}))["alloc"])
+        self.assertEqual(keys({}), ["0x" + "ab" * 20, "0x" + "cd" * 20])
+        self.assertEqual(keys({"XDPoS": {}}), ["ab" * 20, "0x" + "cd" * 20])
+
+    def test_reorg_heads_are_not_final(self):
+        """A client may refuse to leave a finalized block, so only a test that says so finalizes one."""
+        from simlib.engine import Client, ZERO
+        sent = []
+        node = mock.Mock(engine=lambda method, *params, secret: sent.append(params[0]))
+        node.name = "x"
+        Client(node).head("0x01")
+        Client(node).head("0x02", safe="0x01", final="0x01")
+        self.assertEqual([(s["safeBlockHash"], s["finalizedBlockHash"]) for s in sent], [(ZERO, ZERO), ("0x01", "0x01")])
+
     def test_genesis_and_hive_variables_agree(self):
         g = chains.ethereum_genesis(last="osaka")
         env = genesis.to_env(json.dumps(g).encode(), {"HIVE_CHAIN_ID": "9"})
@@ -136,10 +153,14 @@ class Pieces(unittest.TestCase):
             self.addCleanup(inventory.use_hive, "")
             inventory.use_hive(d)
             self.assertEqual([s.name for s in inventory.simulators("^hive/")], ["hive/a/b"])
-            self.assertEqual(inventory.hive_client_names(), ["reth", "teku"])    # not neo's own geth
-            self.assertEqual(inventory.load_client("reth", "v1").roles, ["eth1", "eth1_snap", "engine"])
+            self.assertEqual(inventory.hive_client_names(), ["teku"])            # neo has its own geth and reth
             self.assertFalse(inventory.load_client("go-ethereum").spec.get("hive"))
             self.assertEqual(inventory.load_client("teku").roles, ["beacon"])    # the engine role is for execution clients
+            reth = inventory.load_client("reth")
+            with mock.patch.dict(os.environ, {"NEO_RETH_BIN": sys.executable}):
+                self.assertEqual((drivers.choose(reth, "", {}), reth.spec.get("hive")), ("process", None))
+            self.assertEqual((drivers.choose(reth, "docker", {}), reth.spec.get("hive")), ("docker", True))     # ours has no Dockerfile
+            self.assertEqual(reth.roles, ["eth1", "eth1_snap", "engine"])
             inventory.use_hive(d, first=True)
             self.assertTrue(inventory.load_client("go-ethereum").spec.get("hive"))
             inventory.use_hive(d)

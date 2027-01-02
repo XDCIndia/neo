@@ -56,6 +56,8 @@ def translate(raw, env, defaults=None):
     if "XDPoS" not in cfg:                 # geth refuses a genesis without a terminal difficulty
         cfg.setdefault("terminalTotalDifficulty", 2**63 - 1)
         cfg["terminalTotalDifficultyPassed"] = True
+        if isinstance(g.get("alloc"), dict):   # both forms are allowed, but Nethermind only reads this one
+            g["alloc"] = {k if k[:2] in ("0x", "0X") else "0x" + k: v for k, v in g["alloc"].items()}
         cfg.setdefault("chainId", 1)       # geth 1.17.12 panics on start (not init) with no chainId; give it one
     g["config"] = cfg
     for path, values in (defaults or {}).items():
