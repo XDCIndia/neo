@@ -18,6 +18,7 @@ A client is a folder in `clients/`.
 | `binary`, `binary_env`, `version_args` | Name on `PATH`, variable with its path, arguments that print the version |
 | `env` | Variables that are always set |
 | `genesis_defaults` | Fields to add to the genesis where its section exists and the field does not |
+| `free_ports` | `true`: the client does not start if another node, also on another address, has the same port |
 | `reference` | The client that `differential` compares this one with |
 
 | Role | Meaning |

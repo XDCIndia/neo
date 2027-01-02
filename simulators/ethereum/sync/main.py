@@ -32,7 +32,7 @@ def serve(maker):
 
                     def there():
                         c.new(tip)
-                        c.head(want["blockHash"])
+                        c.head(want["blockHash"], safe=want["blockHash"], final=want["blockHash"])
                         return node.block()["hash"] == want["blockHash"]
                     if not wait_until(there, 90, 2):
                         raise Fail(f"no sync from {maker.name}: block {node.head()} of {BLOCKS}, eth_syncing {node.rpc('eth_syncing')}")

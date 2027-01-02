@@ -289,3 +289,30 @@ func TestRefusalIsExpected(t *testing.T) {
 		}
 	}
 }
+
+// Seed 130, case 2900454 ran BLOBBASEFEE, because a PUSH9 at the end of random bytes took a byte of the next snip.
+func TestRandomBytesEndWithAWholeInstruction(t *testing.T) {
+	if got := missing([]byte{0x68, 0x36, 0x2e}); got != 7 {
+		t.Fatalf("a PUSH9 with 2 bytes lacks %d, want 7", got)
+	}
+	if got := missing([]byte{0x60, 0x68}); got != 0 {
+		t.Fatalf("data that looks like a PUSH: %d, want 0", got)
+	}
+	seen := 0
+	for id := 0; id < 3000; id++ {
+		for _, p := range Generate(7, id, []string{"Prague"}, false).programs() {
+			for _, s := range *p {
+				if s.Kind != "random bytes" {
+					continue
+				}
+				seen++
+				if n := missing(s.Code); n != 0 {
+					t.Fatalf("case %d: %x lacks %d bytes", id, s.Code, n)
+				}
+			}
+		}
+	}
+	if seen < 50 {
+		t.Fatalf("only %d snips of random bytes", seen)
+	}
+}

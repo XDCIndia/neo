@@ -1,0 +1,12 @@
+{
+  "description": "reth, the Rust client of Paradigm",
+  "roles": [
+    "eth1",
+    "engine"
+  ],
+  "binary": "reth",
+  "binary_env": "NEO_RETH_BIN",
+  "version_args": [
+    "--version"
+  ]
+}

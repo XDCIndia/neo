@@ -52,6 +52,16 @@ export NEO_XDC_BIN=~/XDPoSChain/build/bin/XDC NEO_XONE_BIN=~/bin/xone
 python3 neo.py --sim xdpos/network --client xdc,xone
 ```
 
+The Ethereum clients start from their release binaries too. `xone-eth` is xOne on an Ethereum chain:
+
+```bash
+export NEO_GETH_BIN=~/bin/geth NEO_RETH_BIN=~/bin/reth NEO_ETHREX_BIN=~/bin/ethrex NEO_ERIGON_BIN=~/erigon/erigon
+export NEO_NETHERMIND_BIN=~/nethermind/nethermind NEO_BESU_BIN=~/besu/bin/besu NEO_BESU_JAVA_HOME=~/jre25
+python3 neo.py --sim 'ethereum/(engine|payloads|reorg|sync)' --client go-ethereum,xone-eth,reth,ethrex,erigon,nethermind,besu
+```
+
+Without a binary, and with `--hive DIR`, NEO takes hive's Docker definition of the same client.
+
 ## Simulators
 
 | Simulator | What it does |

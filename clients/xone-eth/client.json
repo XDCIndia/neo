@@ -1,0 +1,12 @@
+{
+  "description": "xOneRS on an Ethereum chain, with the Engine API",
+  "roles": [
+    "eth1",
+    "engine"
+  ],
+  "binary": "xone",
+  "binary_env": "NEO_XONE_BIN",
+  "version_args": [
+    "--version"
+  ]
+}

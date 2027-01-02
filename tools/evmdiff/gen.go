@@ -355,6 +355,18 @@ func (r *gen) create() Snip {
 	return a.snip(kind)
 }
 
+// missing tells how many bytes of data the last PUSH of some code lacks.
+func missing(code []byte) int {
+	i := 0
+	for i < len(code) {
+		if op := code[i]; op >= 0x60 && op <= 0x7f {
+			i += int(op) - 0x5f
+		}
+		i++
+	}
+	return i - len(code)
+}
+
 func (r *gen) corner() Snip {
 	a := &asm{}
 	switch r.IntN(6) {
@@ -384,6 +396,11 @@ func (r *gen) corner() Snip {
 					a.b[i] = 0x5b
 				}
 			}
+		}
+		// A PUSH at the end must have all its data here. Else it takes bytes of the next snip, the
+		// rest of that snip means something else, and the data 0x4a becomes the instruction 0x4a.
+		for n := missing(a.b); n > 0; n-- {
+			a.raw(0x5b)
 		}
 		return a.snip("random bytes")
 	case 4:
